@@ -1,0 +1,23 @@
+FX6.1 移动版验证
+
+命令：env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE electron mobile/verify.js
+结果：MOBILE_VERIFY PASS=405 FAIL=0
+
+六视口缩放（scale / rect / viewport）：
+- phonePortrait  0.8728  [0,126,398,600]   398x852   portrait  触屏
+- phoneLandscape 0.6017  [321,0,274,414]   916x414   landscape 触屏
+- fullOn         0.6017  [321,0,274,414]   916x414   landscape 沉浸
+- fullOff        0.6017  [321,0,274,414]   916x414   landscape 普通
+- tabletPortrait 1.7544  [0,36,800,1207]   800x1280  portrait  平板
+- tabletLandscape1.1628  [375,0,530,800]  1280x800  landscape 平板
+
+版本：6.1.0 / FX6.1 / versionCode 610
+新增层：data61.js / ui61.js / style61.css
+verChip：FX6.1，由 DATA.FX61_VERSION 前缀驱动。
+新增断言：fx61Version（6.1.0）、fx61Loaded（UI61._init.label 与 tab）。
+
+构建：python mobile/build.py
+WWW rebuilt: 282 files, 282 precache entries, cache=xingluogu-mobile-cc8a3a72427a
+构建期桌面 is-full 规则已隔离 190 处，改成 desk-full-off。
+
+说明：本机无 adb / 模拟器，APK 未做真机验证。

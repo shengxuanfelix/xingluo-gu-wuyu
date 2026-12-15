@@ -1,0 +1,34 @@
+/* FX6.2 按钮可见性与布局修正。纯静态，零禁用属性。 */
+
+/* FIX-1 角色卡按钮裁切修复：内容自适应高度，同行卡片等高，防再次裁切。
+   FX6.1 加了「上次见面」行 + 26px 按钮后，原 188px 写死高度把按钮裁掉 24px。
+   实测内容需要 212px，给 214px 留余量；height:auto 让内容增长时不再顶破。 */
+.fx58-card{
+  min-height:214px;
+  height:auto;
+}
+
+/* FIX-2 场景导航分两行：主场景滑动区独占首行全宽，快捷入口常驻 chip 落到第二行。
+   原来 7 张常驻 chip 挤在滑动区旁，把 #sceneBar 压到 83px，希望峰/网吧入口难找。
+   order:-1 让滑动区排在最前；flex-wrap 允许常驻 chip 换行。 */
+.fx17-bar-row{
+  flex-wrap:wrap;
+}
+#sceneBar{
+  flex:1 1 100%;
+  min-width:100%;
+  order:-1;
+}
+.fx17-bar-row > .scene-chip{
+  flex:0 0 auto;
+}
+
+/* FIX-3 按钮态与间距一致性：第二行常驻 chip 之间留清晰间距，避免贴在一起。 */
+.fx17-bar-row > .scene-chip + .scene-chip{
+  margin-left:2px;
+}
+
+/* 场景导航按钮最小点击高度，保证各分辨率下可点区一致。 */
+.fx17-bar-row > .scene-chip{
+  min-height:22px;
+}

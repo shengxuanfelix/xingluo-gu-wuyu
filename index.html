@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>星洛谷狂想曲</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="style15.css" />
+<link rel="stylesheet" href="style15-art.css" />
+<link rel="stylesheet" href="style16.css" />
+<link rel="stylesheet" href="style17.css" />
+<link rel="stylesheet" href="style18.css" />
+<link rel="stylesheet" href="style19.css" />
+<link rel="stylesheet" href="style20.css" />
+<link rel="stylesheet" href="style21.css" />
+<link rel="stylesheet" href="style21-art.css" />
+<link rel="stylesheet" href="style22.css" />
+<link rel="stylesheet" href="style23.css" />
+<link rel="stylesheet" href="style24.css" />
+<link rel="stylesheet" href="style25.css" />
+<link rel="stylesheet" href="style26.css" />
+<link rel="stylesheet" href="style27.css" />
+<link rel="stylesheet" href="style28.css" />
+<link rel="stylesheet" href="style29.css" />
+<link rel="stylesheet" href="style30.css" />
+<link rel="stylesheet" href="style31.css" />
+<link rel="stylesheet" href="style32.css" />
+<link rel="stylesheet" href="style33.css" />
+<link rel="stylesheet" href="style34.css" />
+<link rel="stylesheet" href="style35.css" />
+<link rel="stylesheet" href="style36.css" />
+<link rel="stylesheet" href="style37.css" />
+<link rel="stylesheet" href="style38.css" />
+<link rel="stylesheet" href="style39.css" />
+<link rel="stylesheet" href="style40.css" />
+<link rel="stylesheet" href="style41.css" />
+<link rel="stylesheet" href="style44.css" />
+<link rel="stylesheet" href="style45.css" />
+<link rel="stylesheet" href="style46.css" />
+<link rel="stylesheet" href="style47.css" />
+<link rel="stylesheet" href="style48.css" />
+<link rel="stylesheet" href="style49.css" />
+<link rel="stylesheet" href="style50.css" />
+<link rel="stylesheet" href="style51.css" />
+<link rel="stylesheet" href="style53.css" />
+<link rel="stylesheet" href="style54.css" />
+<link rel="stylesheet" href="style55.css" />
+<link rel="stylesheet" href="style56.css" />
+<link rel="stylesheet" href="style57.css" />
+<link rel="stylesheet" href="style58.css" />
+<link rel="stylesheet" href="style60.css" />
+<link rel="stylesheet" href="style61.css" />
+<link rel="stylesheet" href="style62.css" />
+<link rel="stylesheet" href="style65.css" />
+<link rel="stylesheet" href="style66.css" />
+<link rel="stylesheet" href="style68.css" />
+<link rel="stylesheet" href="style71.css" />
+<link rel="stylesheet" href="style72.css" />
+<link rel="stylesheet" href="style73.css" />
+<link rel="stylesheet" href="style74.css" />
+<link rel="stylesheet" href="style98.css" />
+<link rel="stylesheet" href="style99.css" />
+<link rel="stylesheet" href="style100.css" />
+</head>
+<body>
+<div id="app" class="season-0">
+  <div id="nightMask"></div>
+
+  <!-- 标题栏 -->
+  <div class="titlebar">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <div class="win-title">星洛谷狂想曲 · 山谷物语 <span class="ver-chip">FX8.0</span></div>
+    <button class="mini-btn" id="storyBtn" title="主线剧情">📖</button>
+    <button class="mini-btn" id="fx14RecordsBtn" title="山谷记录 · 八卦 / 残页 / 相册">📔</button>
+    <button class="mini-btn" id="pauseBtn" title="暂停 / 继续（P）">⏸</button>
+    <button class="mini-btn" id="fullBtn" title="全屏 / 小窗（F）">⤢</button>
+    <button class="mini-btn" id="hideBtn" title="收起到后台（Ctrl+Alt+F 召回）">—</button>
+    <button class="mini-btn" id="setBtn" title="设置">⚙</button>
+    <button class="mini-btn" id="soundBtn" title="开关音效">🔔</button>
+  </div>
+
+  <!-- 状态栏：两组（数值 / 情境），不再平铺七个 chip -->
+  <div class="hud">
+    <div class="hud-row">
+      <div class="hud-group hud-stats">
+        <div class="coin" title="金币 · 卖作物、交订单、社区心愿都能赚"><span>🪙</span><b id="coins">0</b></div>
+        <div class="pcoin" id="petCoins" title="爪印币 · 宠物与收藏玩法用">🐾 30</div>
+        <div class="hcoin" id="happy" title="幸福指数 · 影响体力上限 / 经验 / 售价">😊 50</div>
+        <span class="pet-follow hidden" id="petFollow"></span>
+      </div>
+      <div class="hud-group hud-meta">
+        <span class="player-name" id="playerName" title="点一下改名字">👤 阿禾</span>
+        <div class="dayinfo" title="天数 · 季节 · 天气"><span id="weatherIcon">☀️</span><span id="dayLabel">第 1 天 · 春</span></div>
+        <div class="clock" id="clock" title="游戏内时间">06:00</div>
+        <button class="mini-btn hud-ico" id="hudRelations" data-act="fx15Relations" title="关系 · 相处进度">💞</button>
+      </div>
+    </div>
+    <div class="bars">
+      <div class="bar stamina" title="体力 · 挖矿、砍树、钓鱼都要花，睡一觉回满"><i id="staminaFill"></i><span id="staminaTxt">体力 100</span></div>
+      <div class="bar exp" title="等级与经验 · 升级解锁新作物"><i id="expFill"></i><span id="lvTxt">Lv.1</span></div>
+    </div>
+    <div class="noticebar hidden" id="noticeBar"></div>
+  </div>
+
+  <!-- 标签页 -->
+  <div class="tabs">
+    <button class="tab active" data-tab="farm">🌾 农场</button>
+    <button class="tab" data-tab="world">🌍 世界</button>
+    <button class="tab" data-tab="focus">🍅 专注</button>
+    <button class="tab" data-tab="notes">📝 记录</button>
+  </div>
+
+  <!-- ============ 农场页 ============ -->
+  <div class="page" id="page-farm">
+    <div class="orderbar">
+      <span>📜</span>
+      <span class="otxt" id="orderText">订单加载中…</span>
+      <span class="oprog" id="orderProg">0/0</span>
+      <span class="oreward" id="orderReward">+0</span>
+    </div>
+
+    <div class="farm-scroll" id="farmScroll">
+      <div class="farm" id="farm">
+        <div class="critters" id="critters"></div>
+      </div>
+    </div>
+
+    <div class="quickbar">
+      <button class="qb" id="btnSellMode">💰 自动出售</button>
+      <button class="qb" id="btnQuickSell">🧺 出售作物</button>
+      <span class="qb-info" id="bagCount">背包 0 件</span>
+    </div>
+
+    <div class="seedbar" id="seedbar"></div>
+
+    <div class="farmfoot">
+      <button id="btnShop">🏪 商店</button>
+      <button id="btnSleep">🌙 睡一觉</button>
+      <button id="btnHelp">❓ 玩法</button>
+    </div>
+  </div>
+
+  <!-- ============ 世界页 ============ -->
+  <div class="page hidden" id="page-world">
+    <div class="scene-bar" id="sceneBar"></div>
+    <div class="scene-wrap">
+      <div class="scene-head" id="sceneHead"></div>
+      <div class="scene-body" id="sceneBody"></div>
+    </div>
+  </div>
+
+  <!-- ============ 专注页 ============ -->
+  <div class="page hidden" id="page-focus">
+    <div class="segmented">
+      <button class="seg active" data-mode="pomo">🍅 番茄钟</button>
+      <button class="seg" data-mode="timer">⏱️ 计时器</button>
+    </div>
+
+    <div class="ring-wrap">
+      <svg class="ring-svg" viewBox="0 0 200 200">
+        <circle class="ring-track" cx="100" cy="100" r="86"></circle>
+        <circle class="ring-prog" id="ringProg" cx="100" cy="100" r="86"></circle>
+      </svg>
+      <div class="ring-center">
+        <div class="ring-mode" id="ringMode">专注时间</div>
+        <div class="ring-time" id="ringTime">25:00</div>
+        <div class="ring-sub" id="ringSub">完成一个番茄，作物全部长一截</div>
+      </div>
+    </div>
+
+    <div class="focus-ctrl">
+      <button id="btnStart">开始专注</button>
+      <button id="btnTimerReset">重置</button>
+    </div>
+
+    <div class="preset" id="presetRow"></div>
+
+    <div class="stats" id="stats">今日 🍅 0 个 · 专注 0 分钟</div>
+  </div>
+
+  <!-- ============ 便签 / 待办页 ============ -->
+  <div class="page hidden" id="page-notes">
+    <div class="segmented">
+      <button class="seg active" data-notes="todo">📋 待办</button>
+      <button class="seg" data-notes="note">📝 便签</button>
+    </div>
+
+    <div class="notes-pane" id="pane-todo">
+      <div class="addbar">
+        <input id="todoInput" maxlength="60" placeholder="加一件要做的事，回车添加…" />
+        <button id="todoAdd">＋</button>
+      </div>
+      <div class="listbox" id="todoList"></div>
+      <div class="listfoot">
+        <span id="todoStat">0 / 0 完成</span>
+        <button id="todoClear">清除已完成</button>
+      </div>
+    </div>
+
+    <div class="notes-pane hidden" id="pane-note">
+      <div class="addbar">
+        <input id="noteInput" maxlength="30" placeholder="新便签标题，回车添加…" />
+        <button id="noteAdd">＋</button>
+      </div>
+      <div class="listbox" id="noteList"></div>
+      <div class="listfoot">
+        <span id="noteStat">0 条便签</span>
+        <button id="noteClear">清空便签</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹层 -->
+  <div class="scrim hidden" id="scrim"></div>
+
+  <div class="sheet hidden" id="shop">
+    <div class="sheet-head"><b>🏪 村口种子铺</b><button class="sheet-x">✕</button></div>
+    <div class="shop-list" id="shopList"></div>
+  </div>
+
+  <div class="sheet hidden" id="help">
+    <div class="sheet-head"><b>❓ 山谷指南</b><button class="sheet-x">✕</button></div>
+    <div class="help-body">
+      <div class="help-ver">星洛谷狂想曲 · <b>FX8.0</b></div>
+      <h4>🏡 村长家与晟轩</h4>
+      村长晟轩住在村东头，屋子一半是村务文件，一半是洛天依的海报和票根。<br>
+      他时不时会来找你聊两句，讲一些游戏里的小知识、窍门和彩蛋；讲过的都记进「手写攻略本」，可以反复翻。<br>
+      他也是洛天依的狂热粉丝——如果你和天依走得近，他会有很多话想说。
+      <h4>💍 婚姻：一个人只能有一位伴侣</h4>
+      求婚只是登记。真正的婚礼要在<b>村长家</b>办，由晟轩主持；过不下去要分开，也去村长家，由他把茶倒上。<br>
+      如果你和洛天依以外的人结婚，三天后，晟轩会在村长家办一场婚礼——新娘是洛天依。<br>
+      从那以后，天依仍然可以听歌、聊天、送礼，但不能再约会、告白或结婚。
+      <h4>🌱 种地只需点一下</h4>
+      选好种子点空地：自动开垦 + 播种 + 浇水。成熟后镶金边，再点一下收获。<br>
+      「💰 自动出售」点一下切成「🧺 留作原料」，收成就进背包，可以酿酒、献祭、送礼。
+      <h4>🌍 二十三个场景，各有各的活</h4>
+      🏘️ 小镇：主线、居民、木匠扩建、出售、料理、每日委托<br>
+      ⛏️ 矿洞：矿石 / 古物 / 晶洞，越深越好<br>
+      🔨 铁匠铺：熔炼、工具、敲晶洞、打造求婚戒指<br>
+      🍷 酒窖：作物入桶，陈得越久品质越高<br>
+      🏛️ 陈列室：282 件图鉴、陈列、线性献祭包、支线包、生涯阶梯<br>
+      💌 广场：八位可攻略角色、约会、心事件、告白、伴侣日常<br>
+      🎣 钓场：四季鱼池、时机判定小游戏、鱼王与钓竿升级<br>
+      🐾 宠物小屋：领养、养成、派遣、宠物秀与爪印币<br>
+      ⚗️ 作坊街：八座作坊做糖、粉、油、酱、乳品、点心、茶与布<br>
+      🍜 饭馆：点菜回体力、带增益，还能接客单赚小费<br>
+      🏪 集市：每日换货架，稀罕货与节令限定，办木牌打九折<br>
+      🎲 娱乐室：三转铃 / 廿一点 / 转盘 / 翻牌配等六种玩法<br>
+      🏡 家园：九座建筑、五件装饰、建材铺与每日访客<br>
+      🎭 星海剧院：八位虚拟歌姬、点歌台、应援小卖部与跨次元婚礼<br>
+      🏡 村长家：村长晟轩、小知识攻略本、婚礼与离婚
+      <h4>🎭 星海剧院（一开始就能进）</h4>
+      八位虚拟歌姬只在剧院出现，广场和小镇的名单里不会有人。<br>
+      洛天依（主推）、初音未来、重音 Teto、乐正绫、言和、墨清弦、乐正龙牙、徵羽摩柯，每人一种应援色，头像按各自标志性外形画的。<br>
+      🎼 点播台：八个人三十三首曲子，可以点播，旋律现场合成，歌词跟着走。<br>
+      她们按顺序开演：先认识洛天依，再一位一位往后；好感、听歌、聊天、约会、告白、结婚全在剧院里完成。<br>
+      听一场会加「😊 幸福指数」和体力。幸福越高，体力上限、经验和售价都会跟着涨。<br>
+      好感到 10 心、手里有「次元通行证」才能告白；结婚要再打一枚「次元戒」（银锭 + 星砂 + 月光石）。<br>
+      和洛天依约会时可以带她去潮汐岛看第一次海；下雨天约她出去，她也会说一句只在那时说出口的话。
+      <h4>😊 幸福指数</h4>
+      顶部状态栏那个笑脸就是。听歌、约会、和伴侣待着都会涨；一个人闷头干活会慢慢掉。<br>
+      每 25 点加 2 点体力上限，最多 +8；经验最多 +20%，售价最多 +17%。
+      <h4>💞 伴侣陪伴</h4>
+      有伴侣以后，屏幕左下角会出现一个头像挂件：好感、心情、还有她随时冒出来的一句话。<br>
+      种地、挖矿、钓鱼、专注、下雨、夜里，她都会说点什么，偶尔还会拉着你停下来说件事。<br>
+      村里的伴侣和跨越次元的伴侣可以同时存在，但她们都知道对方的存在。
+      <h4>📈 线性成长怎么走</h4>
+      剧情一章章推进 → 解锁场景 → 挖矿熔炼 → 完成献祭包 → 解锁更深的矿脉、酒桶、扩建与新配方。<br>
+      六个主线献祭包必须按顺序做，支线包随意。
+      <h4>💛 感情线</h4>
+      每人一条完整故事：心结 → 并肩 → 转折 → 告白，共 30 段心事件，选项会真实改变好感。<br>
+      8♥ 送花束解锁上限，10♥ 带戒指求婚；婚后有纪念日剧情、每日礼物与农场协助。
+      <h4>🐾 爪印币怎么转</h4>
+      领养 / 喂食 / 玩耍 / 训练 / 孵蛋 / 扩建花 🐾；宠物产出、委托、宠物秀、成就再把 🐾 赚回来。<br>
+      15 只伙伴各有来路：领养、蛋、钓鱼偶遇、深层矿脉、星夜节、剧情与终章。
+      <h4>🎣 钓鱼怎么玩</h4>
+      抛竿等咬钩 → 游标进金色区域时收竿（或按空格）→ 越靠中心品质越高。<br>
+      鱼受季节 / 天气 / 时段 / 水域影响，鱼王要特定条件加好鱼饵。
+      <h4>🍳 料理</h4>
+      小镇厨房把作物、鱼和宠物产出做成菜：吃了回体力，送人也讨喜。
+      <h4>🍅 番茄钟才是加速器</h4>
+      完成一个番茄：作物全田 +1 生长日 + 自动浇水 + 金币。专注越久农场越快。
+      <h4>🗓️ 节气 · 天气 · 现实节日</h4>
+      顶部时令条按真实日历走：二十四节气各有农事提示与加成（点「农时」看全年日历）。<br>
+      天气按季节概率抽：晴 / 多云 / 阴 / 小雨 / 雷阵雨 / 晨雾 / 大风 / 彩虹 / 落雪 / 霜冻 / 冰雹，
+      雨雪天自动浇水，大风天作坊提速，霜冻会让苗停一天；睡觉时兑现「明日预报」。<br>
+      春节、元宵、清明、端午、七夕、中秋、重阳、冬至、除夕等按真实日期到来，
+      有压岁钱、限定纪念品和当日加成。
+      <h4>⚗️ 二次加工</h4>
+      作坊街八座坊（糖 / 磨 / 榨油 / 酱 / 乳品 / 烘焙 / 茶 / 织），四十多张配方把原料一层层做成更值钱的成品；
+      开工后按真实分钟自动出料，可扩建槽位。
+      <h4>🍜 饮食与饭馆</h4>
+      十五道菜：吃了回体力，还带一阵子增益（售价、鱼运、手快、专心…）。<br>
+      饭馆每天有客单，招牌菜与客人喜好都影响结算，做满一整天能收小费、把字号升上去。
+      <h4>🏪 集市与 🎲 娱乐室</h4>
+      集市每天换货架，稀罕货与节令限定限量供应，办张赊账木牌全场九折。<br>
+      娱乐室六种玩法（三转铃 / 猜大小 / 廿一点 / 转盘 / 翻牌配 / 赛鸡），
+      筹码换纪念品与稀有种子；每日换筹码有上限，连输有保底，输了也不至于伤筋动骨。
+      <h4>🎪 游戏内季节与节日</h4>
+      每 10 天换一季，第 8/18/28/38 天有山谷自己的节日，和上面的现实节日互不冲突。
+      <h4>🏡 家园基建</h4>
+      家园页有九座建筑：农舍（体力上限）、谷仓（售价）、温室（生长）、厨房（每日食材）、
+      工坊（加工速度）、宠物乐园（心情与产出）、观星台（幸运）、木码头（钓鱼与鱼价）、花园（舒适度）。<br>
+      建筑等级加起来算家园等级，舒适度够了会有客人来串门，留下礼物和爪印币；
+      装饰只加舒适度，建材不够可以直接跟木匠买。
+      <h4>🪨 矿石与矿市</h4>
+      浅层铜锡、水晶洞窟的银铂、熔岩裂谷的秘银焰晶、陨星坑的陨星铁，一层比一层深。<br>
+      矿石有四条去处：直接卖、熔成锭、打成工具、拿去盖家园。铁匠铺的收购价每天浮动，
+      最高能多卖三成，急用钱时点「矿石清仓」就行。
+      <h4>🐾 宠物陪伴</h4>
+      每只伙伴第一次见面会抽两个性子（早起 / 夜猫 / 贪吃 / 怕生 / 爱捡东西 / 慢吞吞 / 会看家 / 爱哼歌），
+      一辈子不变。每天可以摸、聊、投喂，亲密度分六阶，每跨一阶都给一条真实加成：
+      20♥ 会叼回小东西、40♥ 采集 +1、60♥ 跟随 +10 体力、80♥ 收获金币 +5%、100♥ 每天带 10🐾 回家。<br>
+      还能用爪印币给它们买铃铛、围巾、小帽和护符。跟随的伙伴会出现在农场里，点它就能说话。
+      <h4>💛 村里的人</h4>
+      除了可攻略角色，七位村民也有自己的好感与生日，每天能聊一次；生日当天送礼翻倍。
+      广场的生日簿会告诉你最近谁的生日要到了。
+      <h4>⏸ 暂停 · ⛶ 全屏 · 后台</h4>
+      标题栏的 ⏸ 会停住游戏时间：日进度、宠物产出、酒桶、作坊、孵蛋、增益全都静止，恢复后接着走，
+      不会出现「暂停两小时回来全熟了」。番茄钟不受影响，它是现实里的工具。<br>
+      ⛶ 或按 F 进入全屏，世界页与家园铺成双列；Esc 退出。<br>
+      关掉窗口默认留在托盘，农场继续运行，托盘图标或 Ctrl+Alt+F 召回；托盘菜单里也能暂停、全屏和真正退出。
+      <h4>🗺️ 六张新地图</h4>
+      苔原林场（Lv.3）、苇岸河谷（Lv.5）、长风草原（Lv.7）、潮汐岛（Lv.9）、霜岭雪原（Lv.12）、赤沙绿洲（Lv.15）。<br>
+      每张地图有自己的田块、限定作物、渔场、两位新邻居和三章主线。地图作物不会出现在农场的种子栏里，
+      只能到当地买种、当地种。<br>
+      和伴侣一起去地图，还能触发只属于两个人的短剧情，带回一件地图纪念。
+      <h4>🐄 农庄：牧场 / 禽舍 / 林场 / 鱼塘 / 加工坊</h4>
+      牧场养牛、羊、羊驼和马，出奶出毛；禽舍养鸽子、雉鸡、孔雀、天鹅、翠鸟和雪鸮，鸟可以跟随并给加成；<br>
+      林场种杉木、枫树、白桦和竹林，出木材、松脂、枫糖和竹材；鱼塘投两条同种鱼就会自己繁殖、长大；<br>
+      加工坊能把奶做成奶酪、羊毛纺成线、原木锯成板、作物揉成鱼饵、秸秆沤成堆肥。
+      <h4>📏 鱼的尺寸</h4>
+      每条鱼都有体长，分幼/小/中/大/巨/王六级。钓到更大的会刷新个人纪录并额外奖励，
+      鱼种的最大纪录还会提高这种鱼的售价。钓场页面有完整的尺寸图鉴，鱼塘起塘也会记进去。
+      <h4>📒 账房</h4>
+      记录每天、每月和总账的收入、支出、结余，以及获取物品的种类和数量。
+      所有零钱都会归入「其他」，所以「收入 − 支出」永远等于当天金币的实际变化。
+      <h4>💬 交心</h4>
+      每位居民每天可以深聊三个话题：家常、心事、打听。对话会看天气、季节、时段、你的名字、
+      上次聊过什么，以及你现在在哪张地图。心事有回答选项，回答会真的改变关系。
+      <h4>🎲 随机事件</h4>
+      每天可能遇到路边摊、走失的孩子、沙暴、退潮的石路、没有落款的信……每个事件都有两三个选择，
+      会给钱、物品、好感、增益，也可能什么都得不到。
+      <h4>⚙ 设置里有什么</h4>
+      窗口置顶、开机自启、后台运行、全屏、打包导出存档（农场、图鉴、剧情、背包、节气、作坊、饭馆、赌场、家园全都在一个 .json 里）。
+      <h4>⌨️ 快捷键</h4>
+      Ctrl + Alt + F 显示 / 隐藏小窗；Ctrl + Alt + P 暂停 / 继续；Ctrl + Alt + Enter 全屏。<br>
+      P 暂停、F 全屏、Esc 退出全屏或继续；空格在专注页开始 / 暂停。
+    </div>
+  </div>
+
+  <div class="sheet hidden" id="settings">
+    <div class="sheet-head"><b>⚙️ 设置</b><button class="sheet-x">✕</button></div>
+    <div class="set-body">
+      <div class="set-row">
+        <div><div class="set-t">你的名字</div><div class="set-d">镇上的人、地图邻居和事件都会这样叫你</div></div>
+        <button class="set-btn name-btn" id="btnName">阿禾</button>
+      </div>
+      <div class="set-row">
+        <div><div class="set-t">窗口置顶</div><div class="set-d">始终浮在其它窗口上方</div></div>
+        <button class="switch" id="swTop" data-on="1"></button>
+      </div>
+      <div class="set-row">
+        <div><div class="set-t">开机自启</div><div class="set-d">开机后自动挂出这个小窗</div></div>
+        <button class="switch" id="swAuto" data-on="0"></button>
+      </div>
+      <div class="set-row">
+        <div><div class="set-t">后台运行</div><div class="set-d">关闭窗口后留在托盘，农场继续走</div></div>
+        <button class="switch" id="swTray" data-on="1"></button>
+      </div>
+      <div class="set-row">
+        <div><div class="set-t">全屏模式</div><div class="set-d">铺满屏幕，世界页与家园变成宽屏布局</div></div>
+        <button class="switch" id="swFull" data-on="0"></button>
+      </div>
+      <div class="set-sep">存档 · 换设备</div>
+      <button class="set-btn" id="btnExport">📦 打包导出存档</button>
+      <button class="set-btn" id="btnImport">📥 导入存档文件</button>
+      <div class="set-hint" id="saveHint"></div>
+      <div class="set-sep">危险操作</div>
+      <button class="set-btn danger" id="btnWipe">🗑 清除全部存档数据</button>
+      <div class="set-hint">清空后无法恢复，建议先用上面的「打包导出存档」备份。</div>
+    </div>
+  </div>
+
+  <!-- FX1.2 通用二次确认（不依赖原生 confirm，避免无边框置顶窗遮挡） -->
+  <div class="sheet hidden" id="confirmSheet">
+    <div class="sheet-head"><b id="cfTitle">确认操作</b><button class="sheet-x">✕</button></div>
+    <div class="cf-body">
+      <div class="cf-warn" id="cfWarn"></div>
+      <div class="cf-text" id="cfText"></div>
+      <div class="cf-btns">
+        <button class="set-btn" id="cfCancel">再想想</button>
+        <button class="set-btn danger" id="cfOk">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用选择 / 详情弹层 -->
+  <div class="sheet hidden" id="picker">
+    <div class="sheet-head"><b id="pickerTitle">选择</b><button class="sheet-x">✕</button></div>
+    <div class="picker-body" id="pickerBody"></div>
+  </div>
+
+  <!-- 剧情弹层 -->
+  <div class="sheet hidden" id="story">
+    <div class="sheet-head"><b id="storyTitle">📖 山谷物语</b><button class="sheet-x">✕</button></div>
+    <div class="story-body" id="storyBody"></div>
+  </div>
+
+  <!-- 心事件 / 告白弹层 -->
+  <div class="sheet hidden" id="event">
+    <div class="sheet-head"><b id="eventTitle">💛 心事件</b><button class="sheet-x">✕</button></div>
+    <div class="story-body" id="eventBody"></div>
+  </div>
+
+  <!-- 钓鱼小游戏 -->
+  <div class="fishgame hidden" id="fishgame">
+    <div class="fg-head"><b id="fgTitle">🎣 钓鱼</b><button class="fg-x">✕</button></div>
+    <div class="fg-body" id="fgBody"></div>
+  </div>
+
+  <div class="pause-veil hidden" id="pauseVeil">
+    <div class="pause-card">
+      <div class="pause-icon">⏸</div>
+      <div class="pause-title">已经暂停</div>
+      <div class="pause-sub" id="pauseSub">游戏时间停住了</div>
+      <button class="btn-m gold" id="pauseResume">继续农场</button>
+      <div class="pause-tip">番茄钟仍在计时 · 按 P 或 Ctrl+Alt+P 继续</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/data2.js"></script>
+<script src="js/story.js"></script>
+<script src="js/data3.js"></script>
+<script src="js/data4.js"></script>
+<script src="js/data5.js"></script>
+<script src="js/data6.js"></script>
+<script src="js/data7.js"></script>
+<script src="js/data7b.js"></script>
+<script src="js/data8.js"></script>
+<script src="js/data9.js"></script>
+<script src="js/data10.js"></script>
+<script src="js/data11.js"></script>
+<script src="js/data12.js"></script>
+<script src="js/data13.js"></script>
+<script src="js/data15.js"></script>
+<script src="js/data16.js"></script>
+<script src="js/data17.js"></script>
+<script src="js/data18.js"></script>
+<script src="js/data19.js"></script>
+<script src="js/data20.js"></script>
+<script src="js/data21.js"></script>
+<script src="js/data22.js"></script>
+<script src="js/data23.js"></script>
+<script src="js/data24.js"></script>
+<script src="js/data25.js"></script>
+<script src="js/data26.js"></script>
+<script src="js/data27.js"></script>
+<script src="js/data28.js"></script>
+<script src="js/data29.js"></script>
+<script src="js/data30.js"></script>
+<script src="js/data31.js"></script>
+<script src="js/data32.js"></script>
+<script src="js/data33.js"></script>
+<script src="js/data34.js"></script>
+<script src="js/data39.js"></script>
+<script src="js/data40.js"></script>
+<script src="js/data41.js"></script>
+<script src="js/data44.js"></script>
+<script src="js/data45.js"></script>
+<script src="js/data46.js"></script>
+<script src="js/data47.js"></script>
+<script src="js/data48.js"></script>
+<script src="js/data49.js"></script>
+<script src="js/data50.js"></script>
+<script src="js/data51.js"></script>
+<script src="js/data52.js"></script>
+<script src="js/data53.js"></script>
+<script src="js/data54.js"></script>
+<script src="js/data55.js"></script>
+<script src="js/data56.js"></script>
+<script src="js/data56b.js"></script>
+<script src="js/data56b2.js"></script>
+<script src="js/data56b3.js"></script>
+<script src="js/data57.js"></script>
+<script src="js/data57b.js"></script>
+<script src="js/data57b2.js"></script>
+<script src="js/data58.js"></script>
+<script src="js/data59.js"></script>
+<script src="js/data60.js"></script>
+<script src="js/data61.js"></script>
+<script src="js/data62.js"></script>
+<script src="js/data63.js"></script>
+<script src="js/data64.js"></script>
+<script src="js/data65.js"></script>
+<script src="js/data66.js"></script>
+<script src="js/data67.js"></script>
+<script src="js/data68.js"></script>
+<script src="js/data69.js"></script>
+<script src="js/data70.js"></script>
+<script src="js/data71.js"></script>
+<script src="js/data72.js"></script>
+<script src="js/data73.js"></script>
+<script src="js/data74.js"></script>
+<script src="js/data75.js"></script>
+<script src="js/data76.js"></script>
+<script src="js/data77.js"></script>
+<script src="js/data78.js"></script>
+<script src="js/data83.js"></script>
+<script src="js/data94.js"></script>
+<script src="js/data97.js"></script>
+<script src="js/data79.js"></script>
+<script src="js/data103.js"></script>
+<script src="js/core.js"></script>
+<script src="js/world.js"></script>
+<script src="js/world2.js"></script>
+<script src="js/world3.js"></script>
+<script src="js/world4.js"></script>
+<script src="js/world5.js"></script>
+<script src="js/world6.js"></script>
+<script src="js/world7.js"></script>
+<script src="js/world8.js"></script>
+<script src="js/world9.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/ui2.js"></script>
+<script src="js/ui3.js"></script>
+<script src="js/ui4.js"></script>
+<script src="js/ui5.js"></script>
+<script src="js/ui6.js"></script>
+<script src="js/ui7.js"></script>
+<script src="js/ui8.js"></script>
+<script src="js/ui9.js"></script>
+<script src="js/card_engine.js"></script>
+<script src="js/portrait14.js"></script>
+<script src="js/portrait15.js"></script>
+<script src="js/fx14.js"></script>
+<script src="js/world10.js"></script>
+<script src="js/ui10.js"></script>
+<script src="js/world12.js"></script>
+<script src="js/ui12.js"></script>
+<script src="js/world13.js"></script>
+<script src="js/ui13.js"></script>
+<script src="js/ui14.js"></script>
+<script src="js/world15.js"></script>
+<script src="js/ui15.js"></script>
+<script src="js/world16.js"></script>
+<script src="js/ui16.js"></script>
+<script src="js/world17.js"></script>
+<script src="js/ui17.js"></script>
+<script src="js/world18.js"></script>
+<script src="js/ui18.js"></script>
+<script src="js/world19.js"></script>
+<script src="js/ui19.js"></script>
+<script src="js/world20.js"></script>
+<script src="js/ui20.js"></script>
+<script src="js/world21.js"></script>
+<script src="js/world22.js"></script>
+<script src="js/world23.js"></script>
+<script src="js/world24.js"></script>
+<script src="js/world25.js"></script>
+<script src="js/world26.js"></script>
+<script src="js/world27.js"></script>
+<script src="js/ui21.js"></script>
+<script src="js/ui22.js"></script>
+<script src="js/ui23.js"></script>
+<script src="js/ui24.js"></script>
+<script src="js/ui25.js"></script>
+<script src="js/ui26.js"></script>
+<script src="js/ui27.js"></script>
+<script src="js/world28.js"></script>
+<script src="js/ui28.js"></script>
+<script src="js/world29.js"></script>
+<script src="js/ui29.js"></script>
+<script src="js/world30.js"></script>
+<script src="js/ui30.js"></script>
+<script src="js/world31.js"></script>
+<script src="js/ui31.js"></script>
+<script src="js/world32.js"></script>
+<script src="js/ui36.js"></script>
+<script src="js/world33.js"></script>
+<script src="js/ui37.js"></script>
+<script src="js/world34.js"></script>
+<script src="js/ui38.js"></script>
+<script src="js/world39.js"></script>
+<script src="js/ui39.js"></script>
+<script src="js/world40.js"></script>
+<script src="js/ui40.js"></script>
+<script src="js/world41.js"></script>
+<script src="js/ui41.js"></script>
+<script src="js/world44.js"></script>
+<script src="js/ui44.js"></script>
+<script src="js/world45.js"></script>
+<script src="js/ui45.js"></script>
+<script src="js/world46.js"></script>
+<script src="js/world47.js"></script>
+<script src="js/world48.js"></script>
+<script src="js/world49.js"></script>
+<script src="js/world50.js"></script>
+<script src="js/world51.js"></script>
+<script src="js/world53.js"></script>
+<script src="js/world54.js"></script>
+<script src="js/world55.js"></script>
+<script src="js/world56.js"></script>
+<script src="js/world57.js"></script>
+<script src="js/world58.js"></script>
+<script src="js/world59.js"></script>
+<script src="js/world64.js"></script>
+<script src="js/world65.js"></script>
+<script src="js/world66.js"></script>
+<script src="js/world67.js"></script>
+<script src="js/world70.js"></script>
+<script src="js/world71.js"></script>
+<script src="js/world72.js"></script>
+<script src="js/world73.js"></script>
+<script src="js/world74.js"></script>
+<script src="js/world75.js"></script>
+<script src="js/world76.js"></script>
+<script src="js/world77.js"></script>
+<script src="js/world78.js"></script>
+<script src="js/ui46.js"></script>
+<script src="js/ui47.js"></script>
+<script src="js/ui48.js"></script>
+<script src="js/ui49.js"></script>
+<script src="js/ui50.js"></script>
+<script src="js/ui51.js"></script>
+<script src="js/ui53.js"></script>
+<script src="js/ui54.js"></script>
+<script src="js/ui55.js"></script>
+<script src="js/ui56.js"></script>
+<script src="js/ui57.js"></script>
+<script src="js/ui58.js"></script>
+<script src="js/ui60.js"></script>
+<script src="js/ui61.js"></script>
+<script src="js/ui63.js"></script>
+<script src="js/ui64.js"></script>
+<script src="js/ui65.js"></script>
+<script src="js/ui66.js"></script>
+<script src="js/ui67.js"></script>
+<script src="js/ui68.js"></script>
+<script src="js/ui70.js"></script>
+<script src="js/ui71.js"></script>
+<script src="js/ui72.js"></script>
+<script src="js/ui73.js"></script>
+<script src="js/ui74.js"></script>
+<script src="js/ui75.js"></script>
+<script src="js/ui76.js"></script>
+<script src="js/ui78.js"></script>
+<script src="js/world79.js"></script>
+<script src="js/world80.js"></script>
+<script src="js/world81.js"></script>
+<script src="js/world82.js"></script>
+<script src="js/world83.js"></script>
+<script src="js/ui83.js"></script>
+<script src="js/ui87.js"></script>
+<script src="js/ui88.js"></script>
+<script src="js/world84.js"></script>
+<script src="js/world85.js"></script>
+<script src="js/world96.js"></script>
+<script src="js/world101.js"></script>
+<script src="js/world102.js"></script>
+<script src="js/world103.js"></script>
+<script src="js/world94.js"></script>
+<script src="js/world97.js"></script>
+<script src="js/ui94.js"></script>
+<script src="js/ui97.js"></script>
+<script src="js/ui100.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>

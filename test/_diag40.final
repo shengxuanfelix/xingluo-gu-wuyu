@@ -1,0 +1,142 @@
+
+DIAG40_RESULT={
+  "bugs": [
+    {
+      "id": "ECON.intradayArbitrage",
+      "extra": {
+        "buyOk": true,
+        "sellOk": true,
+        "net": 118,
+        "maxTrades": 30,
+        "buyRes": {
+          "ok": true,
+          "n": 20,
+          "cost": 3079.4,
+          "first": true,
+          "text": "买入 20 股 · -3080🪙"
+        },
+        "sellRes": {
+          "ok": true,
+          "n": 20,
+          "gain": 3197,
+          "first": true,
+          "win": true,
+          "text": "卖出 20 股 · +3197🪙 · 当日",
+          "sameDay": 20,
+          "settleBack": 617
+        },
+        "lot": {
+          "n": 0,
+          "avg": 0
+        },
+        "log": [
+          {
+            "day": 1,
+            "at": 1794565888698,
+            "t": "sell",
+            "sym": "DEEP",
+            "n": 20,
+            "price": 184.08,
+            "amount": 3681.6,
+            "fee": 18
+          },
+          {
+            "day": 1,
+            "at": 1794565888697,
+            "t": "buy",
+            "sym": "DEEP",
+            "n": 20,
+            "price": 153.22,
+            "amount": 3064.4,
+            "fee": 15
+          }
+        ],
+        "settled": 617,
+        "netTrade": 117.6
+      }
+    }
+  ],
+  "info": {
+    "arb": {
+      "sym": "DEEP",
+      "i": 0,
+      "j": 54,
+      "buy": 153.22,
+      "sell": 184.08,
+      "gain": 0.201409737632163,
+      "trade": {
+        "buyOk": true,
+        "sellOk": true,
+        "net": 118,
+        "maxTrades": 30,
+        "buyRes": {
+          "ok": true,
+          "n": 20,
+          "cost": 3079.4,
+          "first": true,
+          "text": "买入 20 股 · -3080🪙"
+        },
+        "sellRes": {
+          "ok": true,
+          "n": 20,
+          "gain": 3197,
+          "first": true,
+          "win": true,
+          "text": "卖出 20 股 · +3197🪙 · 当日",
+          "sameDay": 20,
+          "settleBack": 617
+        },
+        "lot": {
+          "n": 0,
+          "avg": 0
+        },
+        "log": [
+          {
+            "day": 1,
+            "at": 1794565888698,
+            "t": "sell",
+            "sym": "DEEP",
+            "n": 20,
+            "price": 184.08,
+            "amount": 3681.6,
+            "fee": 18
+          },
+          {
+            "day": 1,
+            "at": 1794565888697,
+            "t": "buy",
+            "sym": "DEEP",
+            "n": 20,
+            "price": 153.22,
+            "amount": 3064.4,
+            "fee": 15
+          }
+        ],
+        "settled": 617,
+        "netTrade": 117.6
+      }
+    },
+    "dividendCoins": 1000,
+    "abyss": {
+      "startStep": 1,
+      "hp": 80,
+      "stalled": 39,
+      "after": {
+        "badHp": 0,
+        "threw": 0,
+        "step": 1
+      }
+    },
+    "nanami": {
+      "ev": true,
+      "life": false,
+      "ann": false,
+      "evList": 12,
+      "lifeList": 12,
+      "annivList": 3
+    },
+    "unregisteredActs": 12
+  },
+  "consoleErrors": []
+}
+DIAG40_SUMMARY bugs=1 consoleErrors=0

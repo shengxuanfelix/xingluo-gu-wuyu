@@ -1,0 +1,211 @@
+/* =========================================================
+   style15.css —— FX1.5 新增样式
+   ---------------------------------------------------------
+   由主理人挂在 index.html（必须在 style.css 之后）。
+   只新增 .fx15-* / #fx15* 命名空间，复用既有 .card / .btn-s /
+   .prog.fx-bar / .fx-dialog / .fxd-* 视觉语言，不覆盖任何旧规则。
+   ========================================================= */
+
+/* ---------- 餐厅头：标题升级 + 副标题 ---------- */
+.fx15-hd-chip{
+  display:inline-block; margin-left:6px; padding:1px 6px; border-radius:8px;
+  font-size:10px; font-weight:700; letter-spacing:.4px; vertical-align:middle;
+  color:#7a4b18; background:linear-gradient(180deg,#ffe3a8,#f5c268);
+  border:1px solid rgba(160,105,40,.35); box-shadow:0 1px 2px rgba(107,74,40,.18);
+}
+.fx15-hd-sub{
+  margin-top:3px; font-size:10.5px; line-height:1.5; color:rgba(107,74,40,.72);
+  white-space:normal; overflow:visible;   /* 餐厅 desc 约 46 字，允许折行，不裁字 */
+}
+
+/* ---------- 通用卡片 / 小组件 ---------- */
+.fx15-card{ border-left:3px solid #e8a24a; }
+.fx15-note{ color:#8a5f2c !important; font-style:italic; }
+.fx15-chip{
+  display:inline-block; margin-left:5px; padding:1px 6px; border-radius:8px;
+  font-size:10px; font-weight:600; color:#8a5b22;
+  background:rgba(240,190,110,.22); border:1px solid rgba(200,140,60,.3);
+}
+.fx15-acts{ display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+.fx15-acts .btn-s{ flex:0 1 auto; }
+.fx15-bond-line{
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px;
+  margin-top:8px; font-size:11px; color:#7a4b18;
+}
+.fx15-bond-line .prog{ flex-basis:100%; }
+
+/* ---------- 餐厅前台 ---------- */
+.fx15-front-card{ background:linear-gradient(135deg,#fffaf0,#fff4e0 70%); }
+.fx15-front{ display:flex; gap:11px; align-items:flex-start; }
+.fx15-front-em{
+  flex:none; width:52px; height:52px; border-radius:14px; font-size:28px;
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(160deg,#ffe1ac,#f3b566);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 2px 6px rgba(160,105,40,.2);
+}
+.fx15-front-main{ flex:1; min-width:0; }
+
+/* ---------- 今日菜单 ---------- */
+.fx15-menu{ display:flex; flex-direction:column; gap:6px; margin-top:8px; }
+.fx15-dish{
+  display:flex; align-items:center; gap:8px; padding:7px 8px; border-radius:10px;
+  background:rgba(255,255,255,.62); border:1px solid rgba(190,150,90,.22);
+}
+.fx15-dish:hover{ background:rgba(255,247,226,.9); }
+.fx15-dish-em{
+  flex:none; width:34px; height:34px; display:flex; align-items:center; justify-content:center;
+  font-size:22px; overflow:hidden; border-radius:8px; background:rgba(240,214,160,.32);
+}
+.fx15-dish-em svg{ width:30px; height:30px; }
+.fx15-dish-m{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.fx15-dish-m b{ font-size:12px; color:#5a3c18; }
+.fx15-dish-m span{ font-size:10px; color:#8b6a42; }
+.fx15-dish-b{ flex:none; display:flex; gap:4px; }
+.fx15-dish-b .btn-s{ padding:3px 7px; font-size:10.5px; min-width:0; }
+
+/* ---------- 主厨香菱 ---------- */
+.fx15-chef{ display:flex; gap:10px; align-items:flex-start; }
+.fx15-chef-pt{ flex:none; width:96px; }
+.fx15-chef-pt .fx-pt-frame{ width:96px; height:126px; margin:0; }
+.fx15-chef-main{ flex:1; min-width:0; }
+.fx15-chef-name{ font-size:13.5px; font-weight:700; color:#8a4a12; margin-bottom:5px; }
+
+/* ---------- 在店里的人 ---------- */
+.fx15-people{ display:flex; flex-direction:column; gap:6px; margin-top:8px; }
+.fx15-person{
+  display:flex; align-items:center; gap:8px; padding:7px 8px; border-radius:10px;
+  background:rgba(255,255,255,.58); border:1px solid rgba(190,150,90,.2);
+}
+.fx15-person.locked{ opacity:.62; }
+.fx15-p-em{
+  flex:none; width:32px; height:32px; border-radius:50%; font-size:19px;
+  display:flex; align-items:center; justify-content:center; background:rgba(240,214,160,.4);
+}
+.fx15-p-m{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.fx15-p-m b{ font-size:11.5px; color:#5a3c18; }
+.fx15-p-m span{ font-size:10px; line-height:1.45; color:#8b6a42; }
+.fx15-p-b{ flex:none; }
+.fx15-p-b .btn-s{ padding:3px 7px; font-size:10.5px; }
+
+/* ---------- 关系面板 ---------- */
+.fx15-rel-group{ margin-top:10px; }
+.fx15-rel-h{
+  font-size:11.5px; font-weight:700; color:#8a5b22; padding:4px 0 6px;
+  border-bottom:1px dashed rgba(190,150,90,.4); margin-bottom:6px;
+}
+.fx15-rel-row{
+  display:flex; gap:8px; padding:6px 4px; border-radius:8px;
+}
+.fx15-rel-row:hover{ background:rgba(255,247,226,.65); }
+.fx15-rel-em{
+  flex:none; width:28px; height:28px; border-radius:50%; font-size:17px;
+  display:flex; align-items:center; justify-content:center; background:rgba(240,214,160,.35);
+}
+.fx15-rel-m{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.fx15-rel-m b{ font-size:11.5px; color:#5a3c18; }
+.fx15-rel-sub{ font-size:10px; color:#7a4b18; }
+.fx15-rel-need{ font-size:10px; color:#9a7040; }
+.fx15-rel-m .prog{ height:6px; margin-top:2px; }
+
+/* ---------- 朋友们 ---------- */
+.fx15-friend{
+  margin-top:8px; padding:8px 10px; border-radius:10px;
+  background:rgba(255,250,238,.8); border:1px solid rgba(200,150,80,.25);
+}
+.fx15-friend-t{ font-size:12px; font-weight:700; color:#7a4b18; margin-bottom:5px; }
+.fx15-friend-l{ font-size:11px; line-height:1.7; color:#5a4026; }
+.fx15-friends-entry{ margin-top:10px; padding-top:8px; border-top:1px dashed rgba(190,150,90,.4); }
+.fx15-gift-list{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.fx15-gift-list .btn-s{ flex:1 1 44%; }
+
+/* ---------- 事件弹层（FX15 统一队列） ---------- */
+.fx15-dialog .fxd-line{ line-height:1.75; }
+.fx15-dialog .fxd-note{ font-size:10.5px; color:#9a7040; }
+.fx15-dialog .fxd-portrait .fx-pt-frame{ width:96px; height:126px; margin:0; }
+/* 不反向覆盖 art 层的尺寸：调用方显式传 opts.size='sm'（96×126），
+   这里只归零外边距，与 style15-art.css 的加载顺序无关 */
+.fx15-chef-pt .art-pt-frame,
+.fx15-dialog .fxd-portrait .art-pt-frame{ margin:0; }
+/* 菜品缩略图：采用 art 层原生横向变体 .art-dish-thumb-icon（style15-art.css:327）。
+   这条与 art 层同签名、同特异性，只为本文件自包含——T5 挂载 style15-art.css 之前，
+   菜单也不能退化成 100%×76px 竖版。不使用高特异性选择器，无任何覆盖方向冲突。
+   居中 / 圆角 / 配色 / svg 尺寸由上方 .fx15-dish-em 提供，不触碰其它 .art-* 选择器。 */
+.art-dish-thumb.art-dish-thumb-icon{ width:34px; height:34px; flex:none; }
+/* Portrait15 缺失且 Portrait14 不认识该 id 时的中文兜底框，绝不暴露英文 id */
+.fx15-pt-fallback{
+  box-sizing:border-box; width:96px; height:126px; border-radius:12px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  background:rgba(255,248,232,.9); border:1px solid rgba(226,205,167,.9);
+  color:#7a4b18; font-size:10.5px; text-align:center;
+}
+.fx15-pt-fallback .fx15-pt-em{ font-size:30px; line-height:1; }
+/* art 类名落在我方容器上的微调：只调间距，绝不动 line-height / white-space /
+   overflow / 固定高度，长文本（关系网 42 字、邀请函 36 字）保持自然折行 */
+.fx15-rel-group .art-rel-card{ margin-bottom:6px; }
+.fx15-friend.art-rel-card{ margin-top:8px; }
+.fx15-chef .art-aff-bar-scale{ flex-wrap:wrap; gap:4px; }
+.fx15-dialog .art-invite-line{ white-space:normal; overflow:visible; line-height:1.7; }
+.fx15-front-card .art-rc-sub{ white-space:normal; overflow:visible; }
+
+/* ---------- 行内相处进度（afterRender 幂等追加） ---------- */
+.fx15-bond-line-inline{
+  margin-top:5px; padding:4px 6px; border-radius:7px;
+  background:rgba(255,236,196,.5); border-left:2px solid #e8a24a;
+}
+.fx15-bond-t{ display:block; font-size:10px; line-height:1.5; color:#8a5b22; }
+.fx15-bond-line-inline .prog{ height:5px; margin:3px 0 0; }
+
+/* ---------- 常驻 HUD 入口 / 婚礼提醒 ---------- */
+/* z-index 62：高于 #app::after 的装饰阴影(60)，低于 scrim(65)/sheet(70)，
+   保证清晰可见又不会浮在弹层按钮上方 */
+.fx15-hud-entry{
+  position:absolute; right:6px; top:38px; z-index:62;
+}
+.fx15-hud-btn{
+  width:26px; height:26px; padding:0; font-size:14px; line-height:1;
+  background:linear-gradient(180deg,#ffe6b4,#f3bd6c);
+  border:1px solid rgba(160,105,40,.4); border-radius:8px;
+  box-shadow:0 2px 5px rgba(107,74,40,.22); cursor:pointer;
+}
+.fx15-hud-btn:hover{ transform:translateY(-1px); }
+.fx15-reminder{
+  position:absolute; left:50%; transform:translateX(-50%); bottom:110px; z-index:62;
+  display:flex; align-items:center; gap:8px; max-width:88%;
+  padding:7px 10px; border-radius:12px;
+  background:linear-gradient(135deg,#fff5e0,#ffe2b0);
+  border:1px solid rgba(190,130,60,.5);
+  box-shadow:0 4px 14px rgba(107,74,40,.28);
+}
+.fx15-reminder.hidden{ display:none; }
+.fx15-rem-t{ font-size:10.5px; line-height:1.5; color:#7a4b18; }
+.fx15-reminder .btn-s{ flex:none; padding:3px 9px; font-size:10.5px; }
+.fx15-village-card{
+  margin:8px 0; padding:9px 10px; border-radius:10px;
+  background:linear-gradient(135deg,#fffaf0,#fff1d8);
+  border:1px solid rgba(200,150,80,.32);
+}
+.fx15-rem-inline{
+  margin-top:7px; padding:5px 7px; border-radius:7px; font-size:10.5px;
+  color:#8a5b22; background:rgba(255,226,176,.6);
+}
+
+/* ---------- 枫叶粒子降级：一次性 CSS 动画，替代长时 rAF/无限动画 ---------- */
+.fx15-leaves-soft{ pointer-events:none; }
+.fx15-leaves-soft i{
+  animation:fx15LeafOnce 3.2s ease-in forwards !important;
+  animation-iteration-count:1 !important;
+}
+@keyframes fx15LeafOnce{
+  0%   { transform:translateY(0) rotate(0deg); opacity:0; }
+  14%  { opacity:.85; }
+  100% { transform:translateY(430px) rotate(220deg); opacity:0; }
+}
+
+/* ---------- 动效降级 ---------- */
+@media (prefers-reduced-motion: reduce){
+  .fx15-leaves-soft i,
+  .fx15-hud-btn,
+  .fx15-dish,
+  .fx15-rel-row{ animation:none !important; transition:none !important; }
+  .fx15-hud-btn:hover{ transform:none; }
+}

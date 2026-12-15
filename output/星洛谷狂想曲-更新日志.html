@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>星洛谷狂想曲 · 更新日志</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#232636; --ink-soft:#5a6072; --paper:#fdfaf4;
+    --navy:#151a35; --navy2:#222a55; --blue:#6cc9ff; --gold:#f4cf88;
+    --line:#e2dccf; --add:#2f7d63; --opt:#2b6ea8; --fix:#a8532a;
+  }
+  html,body{ background:var(--paper); color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+    font-size:12.5px; line-height:1.75; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+  .sheet{ padding:20mm 17mm 16mm; position:relative; }
+
+  /* ---------- 封面 ---------- */
+  .cover{ background:radial-gradient(circle at 22% 18%, #2b3568 0%, rgba(43,53,104,0) 42%),
+                  radial-gradient(circle at 82% 74%, #1d2a5c 0%, rgba(29,42,92,0) 45%),
+                  linear-gradient(155deg,#0f1430 0%,#151a35 55%,#10132a 100%);
+          color:#eef3ff; height:297mm; padding:0; overflow:hidden; }
+  .cover .stars{ position:absolute; inset:0; opacity:.55;
+    background-image:radial-gradient(1.6px 1.6px at 12% 22%,#fff 50%,transparent 51%),
+      radial-gradient(1.3px 1.3px at 28% 12%,#cfe6ff 50%,transparent 51%),
+      radial-gradient(1.9px 1.9px at 68% 16%,#fff 50%,transparent 51%),
+      radial-gradient(1.2px 1.2px at 84% 30%,#ffe9bd 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 74% 58%,#fff 50%,transparent 51%),
+      radial-gradient(1.2px 1.2px at 18% 66%,#cfe6ff 50%,transparent 51%),
+      radial-gradient(1.7px 1.7px at 46% 78%,#fff 50%,transparent 51%),
+      radial-gradient(1.3px 1.3px at 90% 82%,#ffe9bd 50%,transparent 51%),
+      radial-gradient(1.1px 1.1px at 34% 90%,#fff 50%,transparent 51%),
+      radial-gradient(1.6px 1.6px at 60% 38%,#fff 50%,transparent 51%); }
+  .cover .ring{ position:absolute; width:120mm; height:120mm; border-radius:50%;
+    left:50%; top:88mm; transform:translateX(-50%);
+    border:1px solid rgba(108,201,255,.22); box-shadow:0 0 0 12mm rgba(108,201,255,.035), inset 0 0 40mm rgba(108,201,255,.05); }
+  .cover .ring2{ position:absolute; width:78mm; height:78mm; border-radius:50%;
+    left:50%; top:109mm; transform:translateX(-50%);
+    border:1px dashed rgba(244,207,136,.25); }
+  .cover-top{ position:absolute; top:26mm; left:0; right:0; text-align:center; letter-spacing:.5em;
+    font-size:12px; color:var(--blue); }
+  .cover-body{ position:absolute; left:0; right:0; top:120mm; text-align:center; }
+  .cover h1{ font-size:52px; letter-spacing:.14em; font-weight:800; text-indent:.14em;
+    text-shadow:0 4px 26px rgba(108,201,255,.35); }
+  .cover .en{ margin-top:10px; font-size:13px; letter-spacing:.62em; color:#9fb4e8; text-indent:.62em; }
+  .cover .badge{ display:inline-block; margin-top:30px; padding:9px 26px; border:1px solid rgba(244,207,136,.55);
+    border-radius:40px; color:var(--gold); font-size:15px; letter-spacing:.16em; text-indent:.16em;
+    background:rgba(244,207,136,.06); }
+  .cover .since{ margin-top:16px; color:#b9c6ea; font-size:13px; letter-spacing:.2em; }
+  .cover-foot{ position:absolute; left:0; right:0; bottom:24mm; text-align:center; }
+  .cover-foot .quote{ font-size:14px; color:#dbe6ff; line-height:2; }
+  .cover-foot .meta{ margin-top:22px; font-size:11px; color:#8194c4; letter-spacing:.12em; }
+
+  /* ---------- 通用页 ---------- */
+  .h-deco{ display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+  .h-deco .bar{ width:26px; height:3px; background:var(--blue); border-radius:2px; }
+  .h-deco span{ font-size:11px; letter-spacing:.28em; color:var(--blue); font-weight:700; }
+  h2.sec{ font-size:24px; letter-spacing:.04em; margin-bottom:6px; color:var(--navy); }
+  .sec-sub{ color:var(--ink-soft); font-size:12px; margin-bottom:20px; }
+  .divider{ height:1px; background:linear-gradient(90deg,var(--line),transparent); margin:14px 0 20px; }
+
+  .intro p{ margin-bottom:12px; color:#3c4152; font-size:12.5px; }
+  .intro .lead{ font-size:13.5px; color:var(--navy); }
+
+  /* ---------- 时间线表 ---------- */
+  table.tl{ width:100%; border-collapse:collapse; font-size:11.5px; }
+  table.tl th{ text-align:left; padding:7px 9px; background:var(--navy); color:#dbe6ff; font-weight:600; letter-spacing:.06em; }
+  table.tl td{ padding:6px 9px; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.tl tr:nth-child(even) td{ background:#f6f2ea; }
+  table.tl td.v{ color:var(--navy2); font-weight:700; width:66px; white-space:nowrap; }
+  table.tl td.d{ color:#9a8f7e; width:74px; white-space:nowrap; }
+  table.tl td.t{ color:#3c4152; }
+
+  /* ---------- 版本卡 ---------- */
+  .ver{ page-break-inside:avoid; margin-bottom:20px; border:1px solid var(--line);
+        border-radius:9px; overflow:hidden; background:#fffefb; }
+  .ver-head{ display:flex; align-items:center; gap:12px; padding:10px 14px;
+    background:linear-gradient(100deg,var(--navy),var(--navy2)); color:#eef3ff; }
+  .ver-tag{ background:var(--blue); color:#0e1533; font-weight:800; font-size:12px;
+    padding:3px 10px; border-radius:5px; white-space:nowrap; }
+  .ver-name{ font-size:16px; font-weight:700; letter-spacing:.02em; flex:1; }
+  .ver-date{ font-size:11px; color:#9fb0dd; white-space:nowrap; }
+  .ver-body{ padding:11px 16px 13px; }
+  .ver-sum{ color:#4b5162; font-size:12px; margin-bottom:9px; font-style:italic; }
+  .items{ list-style:none; }
+  .items li{ position:relative; padding:3px 0 3px 15px; font-size:12px; color:#333849; line-height:1.65; }
+  .items li:before{ content:""; position:absolute; left:2px; top:11px; width:5px; height:5px;
+    border-radius:50%; background:var(--blue); }
+  .lab{ display:inline-block; font-size:10px; font-weight:700; padding:0 6px; border-radius:3px;
+    margin-right:5px; vertical-align:1px; color:#fff; }
+  .lab.add{ background:var(--add); } .lab.opt{ background:var(--opt); } .lab.fix{ background:var(--fix); }
+  .ver-note{ margin-top:8px; padding:7px 10px; background:#f3f7fb; border-left:3px solid var(--blue);
+    color:#45506a; font-size:11.5px; border-radius:0 5px 5px 0; }
+
+  /* ---------- 内容总览 ---------- */
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .card{ border:1px solid var(--line); border-radius:8px; padding:12px 14px; background:#fffefb; page-break-inside:avoid; }
+  .card h3{ font-size:14px; color:var(--navy); margin-bottom:7px; display:flex; align-items:center; gap:7px; }
+  .card h3 .ic{ width:22px; height:22px; border-radius:6px; background:var(--navy); color:var(--gold);
+    font-size:12px; display:flex; align-items:center; justify-content:center; }
+  .card p{ font-size:11.5px; color:#4b5162; line-height:1.7; }
+  .card .nums{ margin-top:6px; color:var(--navy2); font-weight:700; font-size:11.5px; }
+  .stat-row{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
+  .stat{ flex:1; min-width:70px; background:var(--navy); color:#eef3ff; border-radius:8px; padding:10px 8px; text-align:center; }
+  .stat .n{ font-size:22px; font-weight:800; color:var(--gold); }
+  .stat .l{ font-size:10.5px; color:#aebde4; margin-top:2px; }
+
+  .foot-note{ margin-top:18px; font-size:11px; color:#8a8274; border-top:1px solid var(--line); padding-top:10px; }
+  .page-break{ page-break-before:always; }
+</style>
+</head>
+<body>
+
+<!-- ============ 封面 ============ -->
+<section class="cover">
+  <div class="stars"></div>
+  <div class="ring"></div>
+  <div class="ring2"></div>
+  <div class="cover-top">S T A R V A L L E Y　F A N T A S I A</div>
+  <div class="cover-body">
+    <h1>星洛谷狂想曲</h1>
+    <div class="en">UPDATE LOG · 更新日志</div>
+    <div class="badge">版本历程 FX1.5 → FX5.2</div>
+    <div class="since">从第一块田，到谷底第十二层</div>
+  </div>
+  <div class="cover-foot">
+    <div class="quote">这里记着每一次改动。<br />你今日看见的小镇，是许多个版本一点点长出来的。</div>
+    <div class="meta">更新总览 · 全版本 · 2026 年 11 月</div>
+  </div>
+</section>
+
+<!-- ============ 前言 + 时间线 ============ -->
+<section class="sheet page-break">
+  <div class="h-deco"><div class="bar"></div><span>PREFACE</span></div>
+  <h2 class="sec">写在前面</h2>
+  <div class="divider"></div>
+  <div class="intro">
+    <p class="lead">《星洛谷狂想曲》是一款可以住在电脑桌面和手机里的小镇养成游戏。种田、钓鱼、挖矿、交友、下深渊、看盘面，也能在网吧坐一会儿，听人把话说到一半。</p>
+    <p>这份日志从 FX1.5 一路记到当前的 FX5.2。每一个版本都写清楚三件事：加了什么、顺手改了什么、修好了什么。技术上的大小写给测试报告，这里只写你在游戏里能碰到、能看见、能感觉到的变化。</p>
+    <p>想直接了解当下的游戏全貌，可以翻到最后的《现在的星洛谷》。日志按版本从新到旧排列，最新的在最前面。</p>
+  </div>
+
+  <div style="height:24px"></div>
+  <div class="h-deco"><div class="bar"></div><span>VERSION TIMELINE</span></div>
+  <h2 class="sec">版本一览</h2>
+  <div class="sec-sub">三十八个版本，一条完整的成长线。</div>
+  <table class="tl">
+    <thead><tr><th>版本</th><th>日期</th><th>这一版的关键词</th></tr></thead>
+    <tbody>
+      <tr><td class="v">FX5.2</td><td class="d">11-16</td><td class="t">上线体检 · 存档安全</td></tr>
+      <tr><td class="v">FX5.1</td><td class="d">11-16</td><td class="t">安全审计 · 脏档自愈</td></tr>
+      <tr><td class="v">FX5.0</td><td class="d">11-15</td><td class="t">盘面便签 · 谷底回响</td></tr>
+      <tr><td class="v">FX4.9</td><td class="d">11-15</td><td class="t">夜谈与后台 · 二十章剧情</td></tr>
+      <tr><td class="v">FX4.8</td><td class="d">11-15</td><td class="t">河湾石阶 · 镇口广场</td></tr>
+      <tr><td class="v">FX4.7</td><td class="d">11-14</td><td class="t">闲话不再剧透 · 观星封顶</td></tr>
+      <tr><td class="v">FX4.6</td><td class="d">11-14</td><td class="t">谷口夜市</td></tr>
+      <tr><td class="v">FX4.5</td><td class="d">11-14</td><td class="t">星尘 · 路牌 · 观星台</td></tr>
+      <tr><td class="v">FX4.4</td><td class="d">11-13</td><td class="t">图鉴集齐 · 坏档救援</td></tr>
+      <tr><td class="v">FX4.3</td><td class="d">11-13</td><td class="t">酒馆修复 · 彩蛋正片</td></tr>
+      <tr><td class="v">FX4.2</td><td class="d">11-13</td><td class="t">第二次进彩蛋的四套本</td></tr>
+      <tr><td class="v">FX4.1</td><td class="d">11-13</td><td class="t">酒馆</td></tr>
+      <tr><td class="v">FX4.0</td><td class="d">11-13</td><td class="t">交割 · 钱袋 · 小酒馆</td></tr>
+      <tr><td class="v">FX3.9</td><td class="d">11-12</td><td class="t">视角改成「你」</td></tr>
+      <tr><td class="v">FX3.8</td><td class="d">11-12</td><td class="t">彩蛋重写 · 立绘抠图</td></tr>
+      <tr><td class="v">FX3.7</td><td class="d">11-12</td><td class="t">七海系统重做</td></tr>
+      <tr><td class="v">FX3.6</td><td class="d">11-12</td><td class="t">网吧 · 山谷作证婚礼</td></tr>
+      <tr><td class="v">FX3.5</td><td class="d">11-12</td><td class="t">网吧与七海 · 深夜彩蛋</td></tr>
+      <tr><td class="v">FX3.4</td><td class="d">11-12</td><td class="t">日 K 走势 · 杠杆爆仓</td></tr>
+      <tr><td class="v">FX3.3</td><td class="d">11-12</td><td class="t">盘面顺手 · 连刮五张</td></tr>
+      <tr><td class="v">FX3.2</td><td class="d">11-12</td><td class="t">稳定性打磨</td></tr>
+      <tr><td class="v">FX3.1</td><td class="d">11-12</td><td class="t">补账 · 涨跌榜 · 账本</td></tr>
+      <tr><td class="v">FX3.0</td><td class="d">11-12</td><td class="t">赌场 · 证券 · 深渊</td></tr>
+      <tr><td class="v">FX2.9</td><td class="d">11-12</td><td class="t">镇上的小事 · 五幕支线</td></tr>
+      <tr><td class="v">FX2.8</td><td class="d">11-11</td><td class="t">回响延续</td></tr>
+      <tr><td class="v">FX2.7</td><td class="d">11-11</td><td class="t">回响 · 证券交易所</td></tr>
+      <tr><td class="v">FX2.6</td><td class="d">11-10</td><td class="t">纸条来敲门 · 手机横屏</td></tr>
+      <tr><td class="v">FX2.5</td><td class="d">11-10</td><td class="t">新面孔手札</td></tr>
+      <tr><td class="v">FX2.4</td><td class="d">11-10</td><td class="t">登场演出 · 林场的人</td></tr>
+      <tr><td class="v">FX2.3</td><td class="d">11-09</td><td class="t">出门 · 岔路 · 三日之约</td></tr>
+      <tr><td class="v">FX2.2</td><td class="d">11-09</td><td class="t">纸条系统 · 五十五段剧情</td></tr>
+      <tr><td class="v">FX2.1</td><td class="d">11-09</td><td class="t">深渊与界面打磨</td></tr>
+      <tr><td class="v">FX2.0</td><td class="d">11-09</td><td class="t">结构加固 · 头像不压字</td></tr>
+      <tr><td class="v">FX1.9</td><td class="d">11-08</td><td class="t">卡池六十 · 立绘特写</td></tr>
+      <tr><td class="v">FX1.8</td><td class="d">11-08</td><td class="t">步步要选的深渊</td></tr>
+      <tr><td class="v">FX1.7</td><td class="d">11-08</td><td class="t">把人画对 · 深渊能打</td></tr>
+      <tr><td class="v">FX1.6</td><td class="d">11-08</td><td class="t">基础成型</td></tr>
+      <tr><td class="v">FX1.5</td><td class="d">11-08</td><td class="t">最初的集成</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 版本详情 ============ -->
+<section class="sheet page-break">
+  <div class="h-deco"><div class="bar"></div><span>CHANGELOG</span></div>
+  <h2 class="sec">更新日志</h2>
+  <div class="sec-sub">从新到旧。每个版本写了什么，一眼可见。</div>
+
+  <!-- FX5.2 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX5.2</span><span class="ver-name">上线前的最后一道体检</span><span class="ver-date">2026-11-16</span></div>
+    <div class="ver-body">
+      <div class="ver-sum">不加新玩法，只把存档和界面里可能咬人的地方挨个按住。八处修复，两处关系到数据安全。</div>
+      <ul class="items">
+        <li><span class="lab fix">修复</span>导入存档失败时，不再覆盖你原来的进度。就算中途出错，强杀重启后读到的仍是原来那份档。</li>
+        <li><span class="lab fix">修复</span>玩家名字和显示天数做了过滤。外部存档里塞进来的奇怪标签，不会再跑进农庄、账本和村镇的界面。</li>
+        <li><span class="lab fix">修复</span>存档天数异常时（第 0 天、第 -3 天、第无穷天）会自动修正为第 1 天，季节名和整页配色不再失灵；睡一觉也不会把天数算成无效值。</li>
+        <li><span class="lab fix">修复</span>一条坏掉的便签不会再把整个界面卡住。标签页、设置、自动保存照常能用。</li>
+        <li><span class="lab fix">修复</span>存档等级字段丢失时，已开垦的田和种下的作物不再被误删回初始的二十块。</li>
+        <li><span class="lab opt">优化</span>读档和导入存档现在走同一套清洗规则，缺字段的档尽量保住进度，不再一个能修一个直接失败。</li>
+        <li><span class="lab fix">修复</span>木桶里存着已经下架的配方会自动清空并给出提示，不再永久占着桶。快速双击睡觉也不会一次跳过两天。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX5.1 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX5.1</span><span class="ver-name">上线前的安全审计</span><span class="ver-date">2026-11-16</span></div>
+    <div class="ver-body">
+      <div class="ver-sum">把外部输入和异常存档当成重点，宁可信其有地做守卫。</div>
+      <ul class="items">
+        <li><span class="lab opt">优化</span>脏档自愈：读档时按字段逐个修复异常值，不再因为一处坏数据丢掉整个存档。</li>
+        <li><span class="lab opt">优化</span>挂单价格被夹在合理区间，异常报价不会再扰乱盘面。</li>
+        <li><span class="lab fix">修复</span>每日深渊临时接管随机数后，若中途退出，随机源会还原，不再影响之后的游戏。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX5.0 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX5.0</span><span class="ver-name">柜台上的便签，谷底的回响</span><span class="ver-date">2026-11-15</span></div>
+    <div class="ver-body">
+      <div class="ver-sum">久留美的柜台多了一张纸，压在铜板底下，隔天换一张。纸不给钱，只让你在按下去之前，知道自己在看什么。</div>
+      <ul class="items">
+        <li><span class="lab add">新增</span>今日盘面便签。天气、节庆、下潜深度、持仓天数拼成一条能读的线索，只提供信息，不直接给钱。</li>
+        <li><span class="lab add">新增</span>下潜和交易所终于连了起来。从谷底带回来的刻痕会写进深井的基本面，下次开盘看得见。</li>
+        <li><span class="lab add">新增</span>路上打了什么开始算数。游荡的、盘踞的、守层的敌人分别给结晶，图鉴能一格格填满，绕不绕精英成了自己的选择。</li>
+        <li><span class="lab add">新增</span>第十二层通关后不再反复领奖，改成一页回响，记着最深到过第几层、认得几种敌人、走通几回。</li>
+        <li><span class="lab opt">优化</span>下潜准备页补上四条路线的实际影响，稳着走、往深处、边走边听、见什么拿什么，各多什么少什么写清楚。</li>
+        <li><span class="lab fix">修复</span>八处真问题：卖单双花、交割记录缺失、通关重复发奖、结算重复计数、强平押金不退回、脏档跳层、深井联动失效、买单重复计数。</li>
+      </ul>
+      <div class="ver-note">新增内容金币产出恒为零，没有多开一条能刷钱的口子。</div>
+    </div>
+  </div>
+
+  <!-- FX4.9 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX4.9</span><span class="ver-name">夜谈与后台</span><span class="ver-date">2026-11-15</span></div>
+    <div class="ver-body">
+      <div class="ver-sum">网吧第三台机一直开着。剧院后台那条走廊，灯也亮着。三条剧情链，一共二十章。</div>
+      <ul class="items">
+        <li><span class="lab add">新增</span>七海千秋「深夜频道」八章、洛天依「后台手记」七章、剧院群像「后台走廊」五章，一天只走一段。</li>
+        <li><span class="lab add">新增</span>看完摊开两三个选项，选的不是对错，是那天你想怎么待在那儿。选完留一句回声，隔天开头会接着上次那句写。</li>
+        <li><span class="lab add">新增</span>读过的段名随时能回看，不占当天次数，也不会改掉当初的选择。卡片上不显总数、不写触发条件。</li>
+        <li><span class="lab opt">优化</span>顺手润色二十一句旧台词。改得最多的是洛天依的档案，拆成三短句，落在「她把这句记了很久」这个动作上。</li>
+      </ul>
+      <div class="ver-note">剧情只记读过和选过什么，金币、好感、心数、解锁、婚姻、歌词一律不动。七海那条线仍是短句、第二人称、拿游戏打比方。</div>
+    </div>
+  </div>
+
+  <!-- FX4.8 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX4.8</span><span class="ver-name">河湾的石头，广场的闲话</span><span class="ver-date">2026-11-15</span></div>
+    <div class="ver-body">
+      <div class="ver-sum">镇上多了两处不用专门去的地方。挂在原有的节庆历上，逢年过节才热闹。</div>
+      <ul class="items">
+        <li><span class="lab add">新增</span>河湾石阶：翻石寻物，雨天和夜里撞见的东西不一样。</li>
+        <li><span class="lab add">新增</span>镇口广场：灯谜对答、节庆事件、街角闲话，还有一页岁时手札记着经过的事。</li>
+        <li><span class="lab opt">优化</span>活动答案不进存档，金币每日封顶六十，纯粹图个新鲜，不打破账本。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX4.7 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX4.7</span><span class="ver-name">把闲话还给闲话</span><span class="ver-date">2026-11-14</span></div>
+    <div class="ver-body">
+      <div class="ver-sum">赛前那句闲话太准，等于白送冠军。这版把它改回真正的闲话。</div>
+      <ul class="items">
+        <li><span class="lab fix">修复</span>萝卜杯的赛前闲话不再剧透赢家，赔率本身没问题，堵的是消息来源。</li>
+        <li><span class="lab opt">优化</span>观星台的赔付加上封顶，灯亮得越久越不该白送钱。</li>
+        <li><span class="lab fix">修复</span>兑换道具时不再白扣印花；无效兑换、重复兑换都给出正确回执。</li>
+        <li><span class="lab add">新增</span>手札补回五页缺失的说明文案。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX4.6 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX4.6</span><span class="ver-name">谷口夜市</span><span class="ver-date">2026-11-14</span></div>
+    <div class="ver-body">
+      <div class="ver-sum">谷口那块空地，逢晚支起三张摊子。灯是旧的，摊主话不多。赢来的东西只进柜子和手札，换不回钱。</div>
+      <ul class="items">
+        <li><span class="lab add">新增</span>布偶机：三台手感不同，摊主那句「这台手松些」不是装饰。十二件布偶分四套，凑齐摊主会多说一句。</li>
+        <li><span class="lab add">新增</span>萝卜杯：谷里常见的四只动物赛跑，四拍开奖，冷门赔得多，每晚最多三场。</li>
+        <li><span class="lab add">新增</span>滚球摊：九格木球，可押一格也可分三格。分得散不容易空手，但不会因此多赚。</li>
+        <li><span class="lab add">新增</span>印花兑换：只换摊主一句话、柜子衬布、或退回一次布偶机次数。印花每日封顶十二枚。</li>
+      </ul>
+      <div class="ver-note">三摊共用同一套赔率，怎么押的期望都一样，挑的是风险偏好，不是找漏洞。</div>
+    </div>
+  </div>
+
+  <!-- FX4.5 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX4.5</span><span class="ver-name">星尘、路牌与两处去处</span><span class="ver-date">2026-11-14</span></div>
+    <div class="ver-body">
+      <div class="ver-sum">只加了一条叫星尘的资源，却把四件原本各说各话的事接成了一条线。</div>
+      <ul class="items">
+        <li><span class="lab add">新增</span>星尘技艺：三条手艺不能全点满，先顾哪一头得自己拿主意。</li>
+        <li><span class="lab add">新增</span>谷底路牌：每层打完不再自动进钱，三张牌里挑一张；不选也能走，不卡人。</li>
+        <li><span class="lab add">新增</span>委托行：货单要的是背包里的东西，得去种、去钓、去挖，交完那人回一句。</li>
+        <li><span class="lab add">新增</span>观星台：今晚看星，明早听结果。亮的那颗不是必中，但值得跟。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX4.4 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX4.4</span><span class="ver-name">图鉴与坏档</span><span class="ver-date">2026-11-13</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab fix">修复</span>图鉴永远集不齐的问题。同一条鱼被重复算进物品表，导致分母比格子多，进度条卡在九成多，现在分母对齐了。</li>
+        <li><span class="lab fix">修复</span>坏档不再被静默清空，尽量保住能救的进度。</li>
+        <li><span class="lab fix">修复</span>七海彩蛋线七处零散的小问题。</li>
+        <li><span class="lab add">新增</span>图鉴里程碑，收集到一定阶段会留下纪念。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX4.3 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX4.3</span><span class="ver-name">酒馆修复与彩蛋正片</span><span class="ver-date">2026-11-13</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab fix">修复</span>酒馆三个真堵死的问题。</li>
+        <li><span class="lab opt">优化</span>七海彩蛋正片重写，从一百零六拍扩到一百五十八拍。</li>
+        <li><span class="lab opt">优化</span>后续拥抱的画面对照换图。</li>
+        <li><span class="lab add">新增</span>一批沿街的小内容。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX4.2 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX4.2</span><span class="ver-name">第二次进彩蛋的那点割裂</span><span class="ver-date">2026-11-13</span></div>
+    <div class="ver-body">
+      <div class="ver-sum">原来第二次起所有人都用同一段台词，她一边问「你眼睛红了」，一边蹦出「欢迎回来」，中间缺了一份「她记得你」。</div>
+      <ul class="items">
+        <li><span class="lab add">新增</span>彩蛋按「第几次来 × 关系亲疏」分成四套本，第二回和第三回各说各的话，不再一遍遍重复同一句。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX4.1 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX4.1</span><span class="ver-name">酒馆</span><span class="ver-date">2026-11-13</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab add">新增</span>路口小酒馆的开张。坐下来喝一杯，听邻里闲谈，镇上的消息在这里慢慢流动。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX4.0 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX4.0</span><span class="ver-name">交割与酒馆</span><span class="ver-date">2026-11-13</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab fix">修复</span>股市不再是提款机。交割规则补上，来回转手套利的路被堵住。</li>
+        <li><span class="lab add">新增</span>钱袋：金币的进项和外出一笔笔看得见，钱花在哪不再是一笔糊涂账。</li>
+        <li><span class="lab opt">优化</span>久留美柜台的话终于有了用，盘面信息和实际行情对得上。</li>
+        <li><span class="lab add">新增</span>深渊失败也留下点东西，不再空手而归。</li>
+        <li><span class="lab add">新增</span>七海有了靠窗那张桌；新场景路口小酒馆登场。</li>
+        <li><span class="lab opt">优化</span>全线深度体检，把之前攒下的边角问题一起收拾。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX3.9 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX3.9</span><span class="ver-name">视角，从「他」改成「你」</span><span class="ver-date">2026-11-12</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab opt">优化</span>彩蛋叙事从第三人称改成第二人称，站在房间里的人变成你自己。</li>
+        <li><span class="lab add">新增</span>一批新内容。</li>
+        <li><span class="lab opt">优化</span>晟轩与伊洛的立绘主体抠了出来，画面更干净。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX3.8 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX3.8</span><span class="ver-name">彩蛋剧本重写</span><span class="ver-date">2026-11-12</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab opt">优化</span>彩蛋剧本重写，台词节奏和留白重新打磨。</li>
+        <li><span class="lab add">新增</span>晟轩与伊洛的立绘。</li>
+        <li><span class="lab opt">优化</span>播片背景重画，立绘抠图再修一轮。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX3.7 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX3.7</span><span class="ver-name">七海系统重做</span><span class="ver-date">2026-11-12</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab fix">修复</span>两个确实碍事的体验问题。</li>
+        <li><span class="lab add">新增</span>七海系统整体重做，进出网吧的演绎重新组织。</li>
+        <li><span class="lab opt">优化</span>播片背景与抠图，文本质感一并调整。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX3.6 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX3.6</span><span class="ver-name">网吧与山谷作证</span><span class="ver-date">2026-11-12</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab fix">修复</span>网吧进不去的问题。</li>
+        <li><span class="lab add">新增</span>特殊婚礼「山谷作证」，整座谷替你们见证。</li>
+        <li><span class="lab opt">优化</span>两处刻意的设计调整，让重要时刻更像那么回事。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX3.5 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX3.5</span><span class="ver-name">网吧与七海</span><span class="ver-date">2026-11-12</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab add">新增</span>网吧场景与七海千秋登场，那台一直开着的机子第一次有了主人。</li>
+        <li><span class="lab add">新增</span>深夜彩蛋，扫雷等网吧里能做的零碎事。</li>
+        <li><span class="lab opt">优化</span>一批美术资源更新。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX3.4 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX3.4</span><span class="ver-name">走势图与杠杆</span><span class="ver-date">2026-11-12</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab add">新增</span>证券走势图，日 K 与折线两种看法。</li>
+        <li><span class="lab add">新增</span>杠杆与爆仓，做多做空都能放大输赢。</li>
+        <li><span class="lab add">新增</span>久留美放贷，手头紧的时候多一个去处。</li>
+        <li><span class="lab opt">优化</span>一批文案调整，顺手修掉若干体验问题。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX3.3 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX3.3</span><span class="ver-name">把盘面捋顺</span><span class="ver-date">2026-11-12</span></div>
+    <div class="ver-body">
+      <div class="ver-sum">先跑了一遍全流程确认基线干净，再把证券和赌场里别扭的地方顺手改掉。</div>
+      <ul class="items">
+        <li><span class="lab opt">优化</span>赌场取回条挪到最上面，不用滚到底；挂单会记住上次的股票、数量和价格。</li>
+        <li><span class="lab opt">优化</span>持仓按盈亏排序，亏得最多的排最前；空单可以一键全平。</li>
+        <li><span class="lab add">新增</span>刮刮乐可连刮五张，一次看合计；券商任务扩到八种，另有持仓概览。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX3.2 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX3.2</span><span class="ver-name">稳定性打磨</span><span class="ver-date">2026-11-12</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab opt">优化</span>版本链中的过渡更新，集中处理稳定性与细节，为后续证券、赌场的大改铺路。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX3.1 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX3.1</span><span class="ver-name">回头补账</span><span class="ver-date">2026-11-12</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab fix">修复</span>券商任务会被刷完成、廿一点和局吞本金、指数口径与说明不符、做空强平不扣钱。</li>
+        <li><span class="lab fix">修复</span>每次操作都跳回顶部的问题，现在会记住滚动位置。</li>
+        <li><span class="lab add">新增</span>今日涨跌榜、涨跌家数、一键清仓、券商任务扩到六种。</li>
+        <li><span class="lab add">新增</span>盘面账本，证券、赌场、刮刮乐的赚亏一个合计，近五天归档。</li>
+        <li><span class="lab opt">优化</span>「筹码」统一改成金币，标题也改成赌桌。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX3.0 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX3.0</span><span class="ver-name">赌场、证券、深渊</span><span class="ver-date">2026-11-12</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab add">新增</span>赌场玩法登场，镇上多了能押上几枚金币的地方。</li>
+        <li><span class="lab add">新增</span>证券交易所进一步成型，看盘、买卖、挂单成了一门正经营生。</li>
+        <li><span class="lab add">新增</span>深渊系统继续扩建，谷底的路越走越深。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX2.9 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX2.9</span><span class="ver-name">镇上的小事</span><span class="ver-date">2026-11-12</span></div>
+    <div class="ver-body">
+      <div class="ver-sum">田埂上多出的一垄、雨里没收的竹匾、剧院侧门那把没人领的伞，路过撞见，听完就走。</div>
+      <ul class="items">
+        <li><span class="lab add">新增</span>随机事件从二十四条扩到六十四条，散在田里、雨天、夜里、矿洞、剧院后巷、河湾、林场、雪原、绿洲、社区和深渊入口。</li>
+        <li><span class="lab add">新增</span>镇上碎语从十八条扩到四十八条，其中六条是自言自语，站在边上听完就行。</li>
+        <li><span class="lab add">新增</span>六条五幕支线：旧水桶、没人领的伞、被挪的界桩、打坏的刀、被撕的公告角、柜台底下的旧账。一天一幕，有的要等雨天或夜里。</li>
+        <li><span class="lab opt">优化</span>五十八条说明文案重写，把 HUD、卡牌、深渊、宠物、铁匠那些提醒式小字换成游戏里本该有的语气。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX2.8 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX2.8</span><span class="ver-name">回响延续</span><span class="ver-date">2026-11-11</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab opt">优化</span>延续「回响」系统，把居民记得上次聊过什么这件事铺到更多对话里，并做完整回归验证。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX2.7 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX2.7</span><span class="ver-name">回响与证券交易所</span><span class="ver-date">2026-11-11</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab add">新增</span>回响：他们记得上次聊过什么，闲谈有了前后。</li>
+        <li><span class="lab add">新增</span>证券交易所：山谷里多了个盯盘的地方，久留美在柜台后报行情。</li>
+        <li><span class="lab add">新增</span>小地图与地点搜索，找地方不再绕圈。</li>
+        <li><span class="lab add">新增</span>深渊通关后谷底会记住你，留下走过的痕迹。</li>
+        <li><span class="lab fix">修复</span>几处天天遇到的别扭，以及老功能之间的冲突。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX2.6 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX2.6</span><span class="ver-name">纸条来敲门</span><span class="ver-date">2026-11-10</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab add">新增</span>纸条系统续篇：第二天，人会顺着昨天的话来敲门。</li>
+        <li><span class="lab fix">修复</span>手机上的「全屏」改成横屏沉浸，不再调用浏览器的全屏接口。</li>
+        <li><span class="lab add">新增</span>平板适配，不同尺寸的屏幕都能好好摆下。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX2.5 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX2.5</span><span class="ver-name">新面孔手札</span><span class="ver-date">2026-11-10</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab add">新增</span>新面孔手札，认识的人一页页记下来。</li>
+        <li><span class="lab opt">优化</span>自我优化一轮，细节打磨。</li>
+        <li><span class="lab opt">优化</span>继续坚持不剧透，没登场的人不提前露面。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX2.4 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX2.4</span><span class="ver-name">登场演出与林场的人</span><span class="ver-date">2026-11-10</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab add">新增</span>登场演出，人物第一次出现有了自己的节奏。</li>
+        <li><span class="lab add">新增</span>林场里的人，枫哥一带的角色和地盘补上。</li>
+        <li><span class="lab fix">修复</span>名字不再被误伤：没解锁的人物只显示问号，不露出脸和线索。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX2.3 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX2.3</span><span class="ver-name">出门、岔路与三日之约</span><span class="ver-date">2026-11-09</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab opt">优化</span>一趟出门的完整流程重新梳理，路上遇见什么更像样。</li>
+        <li><span class="lab add">新增</span>十八条岔路，每条选项不同，走法不同。</li>
+        <li><span class="lab add">新增</span>三日之约，冷淡时只换一句话，不粗暴罚数值。</li>
+        <li><span class="lab add">新增</span>天依的六道岔路。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX2.2 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX2.2</span><span class="ver-name">纸条系统与五十五段剧情</span><span class="ver-date">2026-11-09</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab add">新增</span>纸条系统：镇上的人会留下纸条，故事从一张纸开始。</li>
+        <li><span class="lab add">新增</span>爽约也只给剧情、不罚数值。</li>
+        <li><span class="lab add">新增</span>五十五段剧情，其中洛天依占了六段。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX2.1 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX2.1</span><span class="ver-name">深渊与界面打磨</span><span class="ver-date">2026-11-09</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab fix">修复</span>一批体验问题，把上一版的尾巴收干净。</li>
+        <li><span class="lab add">新增</span>深渊内容补充，界面细节调整。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX2.0 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX2.0</span><span class="ver-name">结构加固</span><span class="ver-date">2026-11-09</span></div>
+    <div class="ver-body">
+      <div class="ver-sum">这一版没有新玩法，改的是层叠和排版的地基。</div>
+      <ul class="items">
+        <li><span class="lab fix">修复</span>结构性加固：图片不许压住文字，头像不许溢出边框。</li>
+        <li><span class="lab add">新增</span>枫哥立绘替换。</li>
+        <li><span class="lab fix">修复</span>这一轮修掉的真问题，让后面加内容不再拆东墙补西墙。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX1.9 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX1.9</span><span class="ver-name">不确定与代价</span><span class="ver-date">2026-11-08</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab add">新增</span>卡池从三十四张扩到六十张，先加随机效果，再加代价。</li>
+        <li><span class="lab add">新增</span>六张诅咒会让牌组变脏，十四层内事件每个都有取舍。</li>
+        <li><span class="lab add">新增</span>问号节点、四类服务的商店、五种精英词缀，还有升级、撕牌、磨牌。</li>
+        <li><span class="lab add">新增</span>九位角色的立绘按投稿图逐个替换，新增脸特写头像。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX1.8 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX1.8</span><span class="ver-name">每一步都要选</span><span class="ver-date">2026-11-08</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab add">新增</span>深渊从「打赢就下一层」改成「每一步都要选」，路线开始有意义。</li>
+        <li><span class="lab add">新增</span>难度分级，卡组从十四张扩到三十四张。</li>
+        <li><span class="lab add">新增</span>十三件遗物、十八个层内事件。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX1.7 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX1.7</span><span class="ver-name">把人画对，把深渊做顺手</span><span class="ver-date">2026-11-08</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab fix">修复</span>五个人的头像终于换了：晟轩、伊洛、枫哥、菜包、橘子小黑，之前是图在包里没人去取。</li>
+        <li><span class="lab fix">修复</span>深渊面板从「点进去一片空白」到能打，面板重排成六块，淡入动画去掉。</li>
+        <li><span class="lab opt">优化</span>手感调整；没解锁的人物只显示问号，不再漏脸。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX1.6 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX1.6</span><span class="ver-name">基础成型</span><span class="ver-date">2026-11-08</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab opt">优化</span>早期集成版本，把种田、角色、界面这些地基拼到一起，为后面的大规模加内容打底。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FX1.5 -->
+  <div class="ver">
+    <div class="ver-head"><span class="ver-tag">FX1.5</span><span class="ver-name">最初的集成</span><span class="ver-date">2026-11-08</span></div>
+    <div class="ver-body">
+      <ul class="items">
+        <li><span class="lab add">新增</span>一切的开始。多个模块初次合并，游戏从零散的部件变成一个能跑起来的小镇。</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ 现版本内容总览 ============ -->
+<section class="sheet page-break">
+  <div class="h-deco"><div class="bar"></div><span>NOW IN GAME</span></div>
+  <h2 class="sec">现在的星洛谷</h2>
+  <div class="sec-sub">截至 FX5.2，你打开游戏能看到的全部内容。</div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="n">25</div><div class="l">场景</div></div>
+    <div class="stat"><div class="n">28</div><div class="l">角色身份</div></div>
+    <div class="stat"><div class="n">383</div><div class="l">道具物品</div></div>
+    <div class="stat"><div class="n">294</div><div class="l">收集品</div></div>
+    <div class="stat"><div class="n">60</div><div class="l">深渊卡牌</div></div>
+    <div class="stat"><div class="n">8</div><div class="l">歌姬</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3><span class="ic">田</span>种田与采集</h3>
+      <p>二十块起步、可扩建到五十块的农田，随季节轮转的作物；钓鱼、挖矿、砍树、采集、酿造、冶炼、锻造一应俱全。天气与四十天节庆历牵动着镇上的一切。</p>
+      <div class="nums">383 件物品 · 13 类图鉴 · 294 件收集品</div>
+    </div>
+    <div class="card">
+      <h3><span class="ic">镇</span>小镇与居民</h3>
+      <p>二十位常驻 NPC、八位可攻略对象、二十八种身份与人格。纸条、邀约、回响、好感、心数串起关系；可以结婚，也会有人记得你上次说过的话。</p>
+      <div class="nums">25 个场景 · 20 位 NPC · 8 位可攻略</div>
+    </div>
+    <div class="card">
+      <h3><span class="ic">渊</span>深渊十二层</h3>
+      <p>十二层、每层三步的卡牌战斗。四条路线、五个契约、六类诅咒、二十九件遗物、十八个层内事件。谷底路牌让你每层三选一，通关后留一页回响。</p>
+      <div class="nums">12 层 · 4 路线 · 5 契约 · 60 张卡</div>
+    </div>
+    <div class="card">
+      <h3><span class="ic">盘</span>证券与赌场</h3>
+      <p>久留美的交易所有日 K 与折线、涨跌榜、挂单、做空、杠杆与爆仓、券商任务和盘面账本；赌场有廿一点、滚球、刮刮乐等多种玩法，还有谷口夜市的布偶机、萝卜杯与滚球摊。</p>
+      <div class="nums">盘面便签 · 今日涨跌榜 · 谷口夜市</div>
+    </div>
+    <div class="card">
+      <h3><span class="ic">歌</span>歌姬与剧场</h3>
+      <p>八位歌姬线性登场，只在星海剧场见面。三十五段歌姬事件、六首原创曲、告白与誓约各有条件。应援色、应援物和后台手记都在这里。</p>
+      <div class="nums">8 位歌姬 · 35 段事件 · 6 首原创曲</div>
+    </div>
+    <div class="card">
+      <h3><span class="ic">剧</span>剧情与彩蛋</h3>
+      <p>十条主线段章、三十六项成就。彩蛋线里，七海千秋的「深夜频道」八章、洛天依的「后台手记」七章、剧院群像「后台走廊」五章，一天一段，选过的会留下回声。</p>
+      <div class="nums">20 章剧情链 · 36 项成就 · 16 张立绘</div>
+    </div>
+    <div class="card">
+      <h3><span class="ic">俗</span>节庆与岁时</h3>
+      <p>四十年一轮的节庆历里，河湾石阶翻石寻物、镇口广场灯谜闲话逢节开场；谷口夜市入夜支摊，印花能换摊主一句话。赢来的东西只进柜子，不换钱。</p>
+      <div class="nums">7 个节庆 · 岁时手札 · 夜市印花</div>
+    </div>
+    <div class="card">
+      <h3><span class="ic">记</span>手札与记录</h3>
+      <p>图鉴、手札、成就、纪念相册记下你走过的日子。集齐一套布偶、填满深渊图鉴、走通十二层，摊主和镇上的人都会有反应。</p>
+      <div class="nums">13 类图鉴 · 纪念相册 · 图鉴里程碑</div>
+    </div>
+  </div>
+
+  <div class="ver-note" style="margin-top:16px">
+    双端同版本。Windows 安装包与 Android APK 均为 FX5.2 / v5.2.0；手机端为横屏沉浸的全屏体验，桌面端可以住在你的电脑屏幕上。
+  </div>
+
+  <div class="foot-note">
+    本更新日志依据各版本更新总览与质量门报告整理，覆盖 FX1.5 至 FX5.2。文中数据以当前版本实测为准。阴暗角落里的 bug 已被反复排查，祝你在星洛谷玩得开心。
+  </div>
+</section>
+
+</body>
+</html>

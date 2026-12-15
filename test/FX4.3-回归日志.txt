@@ -1,0 +1,90 @@
+# FX4.3 回归日志
+
+执行环境
+- 平台 Windows 10.0.26200 x64
+- Electron 33.4.11 / Node 22.22.2
+- 命令 `env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE ./node_modules/.bin/electron test/regressionNN.js`
+- 批量 `bash test/_runall.sh`
+
+## 一、全量 36 套
+
+```
+regression     TOTAL=67    PASS=67    FAIL=0
+regression6    TOTAL=       PASS=49    FAIL=0
+regression7    TOTAL=83    PASS=83    FAIL=0    CONSOLE_ERRORS=0
+regression8    TOTAL=94    PASS=94    FAIL=0    CONSOLE_ERRORS=0
+regression9    TOTAL=67    PASS=67    FAIL=0    CONSOLE_ERRORS=0
+regression10   TOTAL=46    PASS=46    FAIL=0    CONSOLE_ERRORS=0
+regression11   TOTAL=44    PASS=44    FAIL=0    CONSOLE_ERRORS=0
+regression12   TOTAL=66    PASS=66    FAIL=0    CONSOLE_ERRORS=0
+regression13   TOTAL=130   PASS=130   FAIL=0    CONSOLE_ERRORS=0
+regression15   TOTAL=157   PASS=157   FAIL=0    CONSOLE_ERRORS=0
+regression16   TOTAL=83    PASS=83    FAIL=0    CONSOLE_ERRORS=0
+regression17   TOTAL=57    PASS=57    FAIL=0    CONSOLE_ERRORS=0
+regression18   TOTAL=104   PASS=104   FAIL=0    CONSOLE_ERRORS=0
+regression19   TOTAL=103   PASS=103   FAIL=0
+regression20   TOTAL=26    PASS=26    FAIL=0
+regression21   TOTAL=211   PASS=211   FAIL=0    CONSOLE_ERRORS=0
+regression22   TOTAL=131   PASS=131   FAIL=0    CONSOLE_ERRORS=0
+regression23   TOTAL=111   PASS=111   FAIL=0    CONSOLE_ERRORS=0
+regression24   TOTAL=104   PASS=104   FAIL=0    CONSOLE_ERRORS=0
+regression25   TOTAL=119   PASS=119   FAIL=0    CONSOLE_ERRORS=0
+regression26   TOTAL=95    PASS=95    FAIL=0    CONSOLE_ERRORS=0
+regression27   TOTAL=135   PASS=135   FAIL=0    CONSOLE_ERRORS=0
+regression28   TOTAL=119   PASS=119   FAIL=0    CONSOLE_ERRORS=0
+regression29   TOTAL=185   PASS=185   FAIL=0    CONSOLE_ERRORS=0
+regression30   TOTAL=114   PASS=114   FAIL=0    CONSOLE_ERRORS=0
+regression31   TOTAL=124   PASS=124   FAIL=0    CONSOLE_ERRORS=0
+regression32   TOTAL=186   PASS=186   FAIL=0    CONSOLE_ERRORS=0
+regression33   TOTAL=101   PASS=101   FAIL=0    CONSOLE_ERRORS=0
+regression34   TOTAL=66    PASS=66    FAIL=0    CONSOLE_ERRORS=0
+regression35   TOTAL=68    PASS=68    FAIL=0    CONSOLE_ERRORS=0
+regression36   TOTAL=75    PASS=75    FAIL=0    CONSOLE_ERRORS=0
+regression37   TOTAL=125   PASS=125   FAIL=0    CONSOLE_ERRORS=0
+regression38   TOTAL=235   PASS=235   FAIL=0    CONSOLE_ERRORS=0
+regression39   TOTAL=99    PASS=99    FAIL=0    CONSOLE_ERRORS=0
+regression40   TOTAL=98    PASS=98    FAIL=0    CONSOLE_ERRORS=0
+regression41   TOTAL=123   PASS=123   FAIL=0    CONSOLE_ERRORS=0
+===================
+ALL TOTAL=3751  PASS=3800  FAIL=0
+BAD: none
+```
+
+注：`ALL TOTAL` 少算 regression6 的 49 项（该套只输出 PASS/FAIL，不输出 TOTAL），以 PASS=3800 为准。
+
+## 二、移动版六视口
+
+```
+MOBILE_VERIFY PASS=230 FAIL=0
+phonePortrait  scale 0.8728  rect 398x600  viewport 398x852
+phoneLandscape scale 0.6017  rect 274x414  viewport 916x414
+fullOn         scale 0.6017  full=true
+fullOff        scale 0.6017  full=false
+tabletPortrait scale 1.7544  rect 800x1207 viewport 800x1280
+tabletLandscape scale 1.1628 rect 530x800  viewport 1280x800
+```
+
+## 三、打包 asar 实机
+
+```
+PKG_TOTAL=45 PASS=45 FAIL=0
+CONSOLE_ERRORS=0
+```
+
+`_pkgcheck38.js` 直接 `loadFile(app.asar/index.html)`，独立 partition `pkg38` + 清 localStorage，未触碰用户真实存档。
+
+## 四、正片逐拍走查
+
+```
+_probe63  打开成功 / beats=158 / 空白 0 / 控制台错误 0
+_probe64  拥抱拍 CG 命中 chiaki_hug.jpg 900x1202，渲染 429x526
+_probe66  说话人 日向 可见 / 七海千秋 可见 / 立绘 352x406 居中
+```
+
+## 五、产物
+
+```
+NSIS  build-FX4.3/星洛谷狂想曲-FX4.3-安装包.exe   99,634,177 B
+APK   output/星洛谷狂想曲-FX4.3-Android.apk      13,036,007 B
+APK 条目 205 / assets/www 193 / versionCode 430 / versionName 4.3.0
+```

@@ -1,0 +1,224 @@
+/* =========================================================
+   style38.css —— FX3.5 网吧 / 七海千秋 / 扫雷 / 深夜彩蛋
+   纪律：无 !important、无 @keyframes、无 animation、无 transition、
+        无 transform、无 opacity、无 is-full。类名统一 fx38- 前缀。
+   ========================================================= */
+
+/* ---------------- 柜台 ---------------- */
+.fx38-counter { background: linear-gradient(180deg,#fff7f9,#f7e8ee); border-color: #e6c3d2; }
+.fx38-shop { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+.fx38-pt { flex: none; width: 104px; max-width: 33%; overflow: hidden; border-radius: 8px; }
+.fx38-pt img, .fx38-pt .art-pt-img, .fx38-pt .dva-img { display: block; width: 100%; height: auto; }
+.fx38-pt-fallback {
+  display: flex; align-items: center; justify-content: center;
+  height: 138px; font-size: 42px; background: #f7e8ee; border-radius: 8px;
+}
+.fx38-main { min-width: 0; flex: 1; }
+.fx38-name {
+  font-weight: 700; color: #6b3f52; font-size: 14px;
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+}
+.fx38-badge {
+  display: inline-block; font-size: 10px; font-weight: 400; color: #a3537b;
+  background: #fbe9f1; border: 1px solid #eab8cf; border-radius: 10px; padding: 1px 7px;
+}
+.fx38-tag {
+  margin-left: 6px; font-size: 10px; font-weight: 400; color: #c2447a;
+  background: #ffeaf3; border: 1px solid #f0bcd2; border-radius: 9px; padding: 1px 6px;
+}
+.fx38-bio { font-size: 11px; line-height: 1.6; color: #7d6270; margin-top: 5px; }
+.fx38-line {
+  font-size: 12px; line-height: 1.75; color: #4a3038; margin-top: 7px;
+  background: #fffafc; border-left: 3px solid #d9578e; padding: 6px 8px; border-radius: 0 6px 6px 0;
+}
+.fx38-btns { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.fx38-btns .btn-s { font-size: 11px; padding: 4px 9px; }
+.fx38-btns .btn-s.on { background: #6b3f52; border-color: #6b3f52; color: #fdf3f6; font-weight: 600; }
+.fx38-btns .btn-s.off { color: #b0a6ac; border-color: #e6dee2; background: #f8f4f6; }
+
+.fx38-aff {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; color: #8a6a78; margin-top: 9px;
+  padding-top: 8px; border-top: 1px dashed #eccfdb;
+}
+.fx38-bar { flex: 1; height: 7px; background: #f0dfe6; border-radius: 4px; overflow: hidden; }
+.fx38-bar i { display: block; height: 100%; background: #d9578e; border-radius: 4px; }
+.fx38-aff b { color: #6b3f52; font-size: 12px; }
+.fx38-aff em { font-style: normal; color: #d9578e; letter-spacing: 1px; font-size: 11px; }
+
+/* ---------------- 信物 ---------------- */
+.fx38-keeps {
+  display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
+  margin-top: 8px; padding-top: 8px; border-top: 1px dashed #eccfdb;
+}
+.fx38-keeps-t { font-size: 10px; color: #a3537b; margin-right: 2px; }
+.fx38-keep {
+  font-size: 10.5px; color: #6b3f52; background: #fff4f8;
+  border: 1px solid #f0c9dc; border-radius: 9px; padding: 2px 7px;
+}
+
+/* 镇子里的入口 */
+.fx38-town { background: linear-gradient(180deg,#fff9f4,#f8ece2); border-color: #e6d2bd; }
+.fx38-town .fx38-btns { margin-top: 7px; }
+
+/* 进度 */
+.fx38-prog { display: flex; gap: 10px; font-size: 10.5px; color: #8a6a78; margin-top: 6px; }
+
+/* 故事 / 约会列表 */
+.fx38-scenes { display: flex; flex-direction: column; gap: 5px; }
+.fx38-scene {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 6px 8px; border-radius: 6px;
+  background: #f9f4ee; border: 1px solid #e6dcc8;
+}
+.fx38-scene-t { display: flex; align-items: baseline; gap: 8px; }
+.fx38-scene-t b { font-size: 12px; color: #4a4133; }
+.fx38-scene-t span { margin-left: auto; font-size: 10.5px; color: #8c8172; }
+.fx38-scene-b { display: flex; justify-content: flex-end; }
+.fx38-scene.off { background: #f6f2ea; border-color: #e8e0d2; }
+.fx38-scene.off .fx38-scene-t b { color: #9a8f7d; }
+.fx38-scene.done { background: #eef4e8; border-color: #c9d9bd; }
+.fx38-scene.done .fx38-scene-t b { color: #3b5230; }
+
+/* ---------------- 扫雷 ---------------- */
+.fx38-mine { background: linear-gradient(180deg,#fffdf6,#f6efe0); border-color: #ded3bb; }
+.fx38-mstat { float: right; font-size: 10px; font-weight: 400; color: #8a7a5c; }
+.fx38-board {
+  display: grid; gap: 2px; margin: 6px 0 4px;
+  background: #e7dcc6; padding: 4px; border-radius: 7px;
+}
+.fx38-cell {
+  aspect-ratio: 1 / 1; width: 100%; padding: 0; border: 0;
+  border-radius: 3px; background: #efe4cd; color: #6b5a3c;
+  font-size: 11px; font-weight: 700; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.fx38-cell.open { background: #fbf6ea; cursor: default; }
+.fx38-cell.flag { background: #f6e2c8; font-size: 13px; }
+.fx38-cell.mine { background: #f3d3cd; font-size: 13px; }
+.fx38-cell.n1 { color: #1f6fb2; }
+.fx38-cell.n2 { color: #2e8b57; }
+.fx38-cell.n3 { color: #c0392b; }
+.fx38-cell.n4 { color: #7a3d9a; }
+.fx38-cell.n5 { color: #a3532b; }
+.fx38-cell.n6 { color: #2b8a8a; }
+.fx38-cell.n7 { color: #4a4133; }
+.fx38-cell.n8 { color: #8a8172; }
+.fx38-mops { margin-top: 4px; }
+.fx38-result {
+  font-size: 11px; line-height: 1.7; padding: 6px 8px; border-radius: 6px; margin-top: 5px;
+}
+.fx38-result.win { background: #eef4e8; border: 1px solid #c9d9bd; color: #3b5230; }
+.fx38-result.lose { background: #fbf0ec; border: 1px solid #e6c2b6; color: #8a4a30; }
+.fx38-empty {
+  font-size: 12px; color: #8a8172; padding: 10px 0;
+  border: 1px dashed #ded4c2; border-radius: 6px; text-align: center;
+}
+
+/* ---------------- 记录 ---------------- */
+.fx38-record .fx38-rlist { display: flex; flex-direction: column; gap: 3px; }
+.fx38-rrow {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 11px; color: #7f7466; padding: 3px 7px;
+  background: #f7f3ea; border-radius: 5px;
+}
+.fx38-rrow b { color: #4a4133; font-size: 12px; }
+
+/* ---------------- 弹层内 ---------------- */
+.fx38-pick { display: flex; flex-direction: column; gap: 6px; }
+.fx38-pick .btn-m { width: 100%; justify-content: flex-start; }
+.fx38-pick-foot { display: flex; gap: 6px; margin-top: 8px; }
+.fx38-say {
+  font-size: 12.5px; line-height: 1.85; color: #4a3524;
+  background: #fffaf1; border-left: 3px solid #e7a6b8;
+  padding: 7px 9px; border-radius: 0 6px 6px 0;
+}
+.fx38-gifts { display: flex; flex-direction: column; gap: 4px; }
+.fx38-grow {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; padding: 5px 7px; border-radius: 6px;
+  background: #f7f3ea; border: 1px solid #e2d8c6;
+}
+.fx38-grow b { flex: 1; min-width: 0; color: #4a4133; font-size: 12px; }
+.fx38-grow i { font-style: normal; color: #8c8172; }
+
+/* ---------------- 深夜彩蛋 ---------------- */
+.fx38-cine {
+  position: absolute; inset: 0; z-index: 140;
+  display: flex; flex-direction: column;
+  padding: 12px 11px 13px; box-sizing: border-box; cursor: pointer;
+  background-color: #0d0a09;
+  background-image: linear-gradient(180deg, rgba(8,7,12,.02), rgba(6,5,9,.34)),
+                    url(assets/bg/nightcafe.jpg);
+  background-size: cover; background-position: center 44%; background-repeat: no-repeat;
+}
+.fx38-cine.is-wedding {
+  background-image: linear-gradient(180deg, rgba(74,44,26,.18), rgba(18,12,9,.46)),
+                    url(assets/bg/nightcafe.jpg);
+}
+.fx38-cine-top {
+  flex: none; display: flex; align-items: center; justify-content: space-between;
+  font-size: 10px; color: #8f7f70; letter-spacing: 1px;
+  border-bottom: 1px solid #241c17; padding-bottom: 6px;
+}
+.fx38-cine-skip { font-size: 10px; padding: 2px 8px; }
+.fx38-cine-stage {
+  flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: center;
+  padding: 8px 0 4px;
+}
+.fx38-cine-pt {
+  display: block; max-height: 100%; max-width: 82%; object-fit: contain;
+  /* 立绘底部是渐隐出来的毛边，压一层软遮罩，别让裙摆像被剪断 */
+  -webkit-mask-image: linear-gradient(to bottom, #000 86%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(to bottom, #000 86%, rgba(0,0,0,0) 100%);
+}
+.fx38-cine-stage.dim .fx38-cine-pt { filter: brightness(.72) saturate(.92); }
+.fx38-cine-card {
+  display: none; width: 152px; border-radius: 10px; overflow: hidden;
+  background: #1a1512; border: 2px solid #4a3b30;
+  box-shadow: 0 8px 20px rgba(0,0,0,.55);
+}
+.fx38-cine-card img {
+  display: block; width: 100%; height: 196px;
+  object-fit: cover; object-position: 50% 50%;
+}
+.fx38-cine-card-nm {
+  display: block; text-align: center; font-size: 10.5px;
+  color: #e7c7a6; padding: 3px 0 4px; background: #241b16; letter-spacing: 1px;
+}
+
+.fx38-cine-cg {
+  display: none; flex: 1; min-height: 0;
+  align-items: center; justify-content: center; padding: 4px 0;
+}
+.fx38-cine-cg img {
+  display: block; max-width: 100%; max-height: 100%;
+  object-fit: contain; border-radius: 6px; border: 1px solid #2a211b;
+}
+.fx38-cine-box {
+  flex: none; background: #171210; border: 1px solid #2e2620;
+  border-radius: 10px; padding: 9px 11px 7px; min-height: 108px; box-sizing: border-box;
+}
+.fx38-cine-who { font-size: 11px; font-weight: 700; color: #e7a6b8; margin-bottom: 4px; }
+.fx38-cine-txt {
+  font-size: 13px; line-height: 1.9; color: #f1e7db;
+  min-height: 3.6em; word-break: break-word;
+}
+.fx38-cine-txt.narr { color: #bfae9c; font-style: italic; }
+.fx38-cine-txt.cap { color: #dccaba; }
+.fx38-cine-txt.big {
+  font-size: 16px; font-weight: 800; text-align: center;
+  line-height: 1.9; letter-spacing: 2px; color: #ffe9f1;
+  padding: 8px 2px;
+}
+.fx38-cine-tip { font-size: 9.5px; color: #7a6c5e; text-align: right; margin-top: 3px; }
+
+@media (max-width: 420px) {
+  .fx38-pt { width: 92px; }
+  .fx38-cell { font-size: 10px; }
+  .fx38-cine-txt { font-size: 12.5px; }
+}
+
+/* 客座（晟轩 / 伊洛）按半身立绘处理，比七海收一点，别顶到对话框 */
+.fx38-cine-pt.is-guest { max-width: 66%; max-height: 88%; }

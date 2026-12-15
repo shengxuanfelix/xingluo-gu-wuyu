@@ -1,0 +1,403 @@
+/* =========================================================
+   星洛谷狂想曲 FX2.1 · 谷底深渊「下潜前的打算」· 样式
+   ---------------------------------------------------------
+   纪律（与 style18/19/21 一致）：
+     · 不使用 opacity / transform 入场动画 —— 后台 rAF 被节流时
+       animation-fill-mode:both 会把元素永久钉在 opacity:0。
+     · 不使用 important 覆盖，全部靠选择器权重压过去。
+     · 配色沿用深渊那一套暗紫 + 铜金，别把纸色卡片塞进来。
+   ========================================================= */
+
+/* =========================================================
+   一、准备页外壳
+   ========================================================= */
+/* 深渊场景头是「ui10 原生头 + FX2.0 追加的那块」两段。
+   .scene-head 本身是 display:flex 且不换行，两块挤在一行里，
+   原生头的「谷底深渊」会被压成竖排 —— 这里让它换行，各占一行。
+   其它场景只有一块子元素，加 wrap 没有副作用。 */
+.scene-head{ flex-wrap:wrap; }
+.scene-head > .scene-head-inner{ flex:1 1 auto; min-width:0; }
+.scene-head > .fx21-abyss-head{ flex:1 1 100%; min-width:0; }
+
+.card.fx22-prep{
+  background:linear-gradient(165deg,#2c2242,#1d1731 72%);
+  border:1px solid #4a3766;
+  box-shadow:0 4px 0 #130d20, inset 0 1px 0 rgba(255,255,255,.07);
+  border-radius:13px;
+  padding:11px 11px 12px;
+  color:#efe7ff;
+}
+.fx22-prep > .card-t{
+  color:#f6efff;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.2px;
+  margin-bottom:7px;
+}
+.fx22-prep > .card-t .ct-x{
+  color:#b9a6d6;
+  font-weight:800;
+  font-size:8.5px;
+}
+.fx22-prep .card-d{
+  color:#c8b9e0;
+  font-size:9.5px;
+  line-height:1.5;
+  margin-bottom:7px;
+}
+
+.fx22-h{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  margin:11px 0 6px;
+  font-size:10.5px;
+  font-weight:900;
+  color:#E8C06A;
+  letter-spacing:.3px;
+}
+.fx22-h::after{
+  content:"";
+  flex:1 1 auto;
+  height:1px;
+  background:linear-gradient(90deg,#5c457f,transparent);
+}
+
+/* 顶部数值速览 */
+.fx22-sum{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin:0 0 4px;
+}
+.fx22-sum > span{
+  padding:3px 7px;
+  border-radius:7px;
+  background:#1b152c;
+  border:1px solid #443162;
+  font-size:8.5px;
+  font-weight:800;
+  color:#c3b2de;
+  white-space:nowrap;
+}
+.fx22-sum > span b{
+  color:#E8C06A;
+  font-size:9.5px;
+  margin-left:2px;
+}
+
+/* =========================================================
+   二、路线
+   ========================================================= */
+.fx22-routes{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
+}
+.fx22-route{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  grid-template-areas:"em name" "line line" "desc desc";
+  gap:2px 6px;
+  align-items:center;
+  padding:8px 9px;
+  border-radius:10px;
+  background:linear-gradient(170deg,#372a52,#241c3a);
+  border:1px solid #4d3a6d;
+  box-shadow:0 2px 0 #150f22;
+  text-align:left;
+  color:#e7dcf8;
+  cursor:pointer;
+  transition:background .16s ease, border-color .16s ease;
+}
+.fx22-route:active{ transform:translateY(1px); }
+.fx22-route .fx22-em{
+  grid-area:em;
+  font-size:15px;
+  line-height:1;
+}
+.fx22-route b{
+  grid-area:name;
+  font-size:10.5px;
+  font-weight:900;
+  color:#f4ecff;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.fx22-route b em{
+  font-style:normal;
+  font-size:8px;
+  color:#E8C06A;
+  font-weight:900;
+}
+.fx22-route i{
+  grid-area:line;
+  font-style:normal;
+  font-size:8.5px;
+  line-height:1.4;
+  color:#b9a8d6;
+}
+.fx22-route u{
+  grid-area:desc;
+  text-decoration:none;
+  font-size:8.5px;
+  line-height:1.4;
+  color:#8fd7c0;
+  font-weight:800;
+}
+.fx22-route.on{
+  background:linear-gradient(170deg,#4a3768,#312549);
+  border-color:#E8C06A;
+  box-shadow:0 0 0 1px rgba(232,192,106,.45), 0 2px 0 #150f22;
+}
+.fx22-route.on b{ color:#FFE6B0; }
+
+/* =========================================================
+   三、旧物
+   ========================================================= */
+.fx22-carries{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.fx22-carry{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:5px 9px;
+  border-radius:999px;
+  background:#241c3a;
+  border:1px solid #4d3a6d;
+  color:#ddd0f2;
+  font-size:9px;
+  font-weight:800;
+  cursor:pointer;
+  max-width:100%;
+  transition:background .16s ease, border-color .16s ease;
+}
+.fx22-carry > span{ font-size:11px; line-height:1; }
+.fx22-carry em{
+  font-style:normal;
+  font-size:7.5px;
+  color:#E8C06A;
+  font-weight:900;
+}
+.fx22-carry.on{
+  background:#3d2f57;
+  border-color:#E8C06A;
+  color:#FFE6B0;
+}
+.fx22-carry.ghost{
+  background:transparent;
+  border-style:dashed;
+  color:#9c8bb9;
+}
+
+/* =========================================================
+   四、契约
+   ========================================================= */
+.fx22-pacts{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
+}
+.fx22-pact{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  grid-template-areas:"em name" "line line" "desc desc";
+  gap:2px 6px;
+  align-items:center;
+  padding:7px 9px;
+  border-radius:10px;
+  background:linear-gradient(170deg,#33243c,#221728);
+  border:1px solid #5a3a55;
+  box-shadow:0 2px 0 #140d18;
+  text-align:left;
+  color:#eddff0;
+  cursor:pointer;
+  transition:background .16s ease, border-color .16s ease;
+}
+.fx22-pact > span{ grid-area:em; font-size:14px; line-height:1; }
+.fx22-pact b{
+  grid-area:name;
+  font-size:10px;
+  font-weight:900;
+  color:#f2e6f6;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.fx22-pact i{
+  grid-area:line;
+  font-style:normal;
+  font-size:8.5px;
+  line-height:1.4;
+  color:#bda6c4;
+}
+.fx22-pact u{
+  grid-area:desc;
+  text-decoration:none;
+  font-size:8.5px;
+  line-height:1.4;
+  color:#e79a8f;
+  font-weight:800;
+}
+.fx22-pact.on{
+  background:linear-gradient(170deg,#4a2f4a,#2f1d31);
+  border-color:#E8887A;
+  box-shadow:0 0 0 1px rgba(232,136,122,.4), 0 2px 0 #140d18;
+}
+.fx22-pact.none{
+  grid-column:1 / -1;
+  display:block;
+  text-align:center;
+  font-size:9px;
+  font-weight:900;
+  padding:6px 9px;
+  color:#b9a8d6;
+}
+.fx22-pact.none.on{
+  color:#FFE6B0;
+  border-color:#E8C06A;
+  background:#3a2d52;
+}
+
+/* =========================================================
+   五、声望 / 今日深渊 / 上一趟
+   ========================================================= */
+.fx22-rank,
+.fx22-daily,
+.fx22-last{
+  background:linear-gradient(165deg,#2a2140,#1b1529 75%);
+  border:1px solid #463361;
+  border-radius:12px;
+  padding:10px 11px;
+  color:#e6dcf6;
+  box-shadow:0 3px 0 #130d20;
+}
+.fx22-rank > .card-t,
+.fx22-daily > .card-t,
+.fx22-last > .card-t{
+  color:#f2eaff;
+  font-size:11px;
+  font-weight:900;
+  margin-bottom:6px;
+}
+.fx22-rank .ct-x,
+.fx22-daily .ct-x{
+  color:#b3a0d0;
+  font-weight:800;
+  font-size:8.5px;
+}
+.fx22-rank .card-d,
+.fx22-daily .card-d,
+.fx22-last .card-d{
+  color:#c4b5dc;
+  font-size:9.5px;
+  line-height:1.5;
+  margin-bottom:5px;
+}
+.fx22-rank .card-d:last-child,
+.fx22-daily .card-d:last-child,
+.fx22-last .card-d:last-child{ margin-bottom:0; }
+
+.fx22-bar{
+  position:relative;
+  height:14px;
+  border-radius:7px;
+  background:#151022;
+  border:1px solid #3b2b52;
+  overflow:hidden;
+  margin:2px 0 7px;
+}
+.fx22-bar > i{
+  position:absolute;
+  left:0; top:0; bottom:0;
+  display:block;
+  border-radius:7px;
+  background:linear-gradient(90deg,#8a6bc0,#E8C06A);
+  transition:width .3s ease;
+}
+.fx22-bar > b{
+  position:relative;
+  z-index:2;
+  display:block;
+  text-align:center;
+  font-size:8.5px;
+  line-height:14px;
+  font-weight:900;
+  color:#fff;
+  text-shadow:0 1px 1px rgba(0,0,0,.5);
+}
+
+.card-d.fx22-dim{ color:#9a89b6; }
+.card-d.fx22-hint{ color:#a596c0; }
+.card-d.fx22-off{
+  color:#e79a8f;
+  font-weight:800;
+}
+.fx22-acts{
+  display:flex;
+  gap:7px;
+  margin-top:7px;
+}
+.fx22-go{
+  flex:1 1 auto;
+  padding:8px 10px;
+  border-radius:10px;
+  border:1px solid #C79A4A;
+  background:linear-gradient(180deg,#E8C06A,#C79A4A);
+  color:#3a2a10;
+  font-size:10.5px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 2px 0 #7b6038;
+  transition:filter .16s ease;
+}
+.fx22-go:active{ transform:translateY(1px); box-shadow:0 1px 0 #7b6038; }
+.fx22-go.ghost{
+  background:transparent;
+  color:#9c8bb9;
+  border-style:dashed;
+  border-color:#5c457f;
+  box-shadow:none;
+}
+.fx22-go[disabled]{
+  cursor:default;
+  filter:grayscale(.5);
+}
+
+/* =========================================================
+   六、走进深渊之后：本局规则条
+   ========================================================= */
+.fx22-runbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin:0 0 8px;
+  padding:6px 8px;
+  border-radius:10px;
+  background:#1c1630;
+  border:1px solid #3f2f5b;
+}
+.fx22-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:2px 7px;
+  border-radius:999px;
+  background:#2b2140;
+  border:1px solid #4a3766;
+  font-size:8.5px;
+  font-weight:800;
+  color:#cbbbe4;
+  white-space:nowrap;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.fx22-chip > span{ font-size:10px; line-height:1; }
+.fx22-chip.r{ border-color:#5f7fb0; color:#bcd3f0; }
+.fx22-chip.p{ border-color:#b06f66; color:#f0cdc7; }
+.fx22-chip.c{ border-color:#C79A4A; color:#F0D8A6; }
+.fx22-chip.d{ border-color:#7f66b0; color:#d8cbf0; }
+.fx22-chip.x{ margin-left:auto; border-style:dashed; color:#9482b2; }

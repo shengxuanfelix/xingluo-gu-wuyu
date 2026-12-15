@@ -1,0 +1,14 @@
+FX6.7 移动版六视口验证
+========================
+执行时间：2026-11-23
+命令：env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE ./node_modules/.bin/electron mobile/verify.js
+结果：MOBILE_VERIFY PASS=416 FAIL=0
+
+说明：
+- 本版为架构整合（单源化/去双执行/缓存指纹/门禁升级），剧本文本与 FX6.6 逐字一致。
+- 移动版 www 重建后 300 个文件、sw.js 预缓存清单无备份垃圾（旧版误把 62KB 的
+  _data65.backup.js 打进 APK，本版已修：build.py 过滤下划线文件）。
+- 六视口（手机/平板 × 竖屏/横屏 + 桌面）全过；is-full 桌面全屏规则隔离 190 处。
+- 验证中途因沙盒拒绝 build.py 的 assets 删除重建，www 一度回退到未转换状态
+  （41 FAIL），已用等价的幂等转换脚本恢复步骤 1b+2 与 sw.js，复跑 416/0。
+- APK 本机无 adb/模拟器，未真机验证。

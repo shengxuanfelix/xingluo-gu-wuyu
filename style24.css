@@ -1,0 +1,142 @@
+/* =========================================================
+   星洛谷狂想曲 FX2.3 · 「岔路」· 样式
+   ---------------------------------------------------------
+   纪律（与 style18/19/21/22/23 一致，回归会静态检查）：
+     · 零 !important
+     · 零 @keyframes / 零入场动画（后台 rAF 被节流会钉死 opacity）
+     · 零 opacity 声明
+     · 零 transition:all（all 会带上 visibility，后台留残影）
+   配色沿用 style23：深紫底 + 铜金边。岔路卡用琥珀调区分「路上」。
+   ========================================================= */
+
+/* =========================================================
+   一、岔路卡
+   ---------------------------------------------------------
+   480×720 里它排在门口卡上面，占「一句问题 + 两个选项」的篇幅。
+   选项按钮必须整行铺满、高度够 34px，手指点得中。
+   ========================================================= */
+.card.fx24-branch{
+  background:linear-gradient(165deg,#33241f,#201622 74%);
+  border:1px solid #6b4a33;
+  border-radius:12px;
+  padding:9px 10px 10px;
+  color:#ffeede;
+  box-shadow:0 4px 0 #140d14, inset 0 1px 0 rgba(255,214,160,.08);
+}
+.card.fx24-branch > .card-t{
+  color:#ffeedd;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.2px;
+  margin-bottom:6px;
+}
+.card.fx24-branch > .card-t .ct-x{
+  color:#d8b48c;
+  font-weight:800;
+  font-size:8.5px;
+}
+
+.fx24-who{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  min-width:0;
+}
+.fx24-em{
+  flex:none;
+  width:28px;
+  height:28px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  background:#241a1c;
+  border:1px solid #6b4a33;
+  font-size:15px;
+  line-height:1;
+}
+.fx24-q{
+  flex:1 1 auto;
+  min-width:0;
+  font-size:10.5px;
+  line-height:1.5;
+  color:#f3e2d2;
+  word-break:break-word;
+}
+
+.fx24-hint{
+  margin-top:5px;
+  font-size:8.5px;
+  line-height:1.4;
+  color:#b99a80;
+}
+
+.fx24-opts{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  margin-top:7px;
+}
+.fx24-opt{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  width:100%;
+  min-height:34px;
+  padding:7px 9px;
+  border-radius:9px;
+  border:1px solid #7a5636;
+  background:linear-gradient(180deg,#3a2a22,#2a1d1c);
+  color:#ffe9d2;
+  font-size:10.5px;
+  font-weight:800;
+  text-align:left;
+  cursor:pointer;
+  box-shadow:0 2px 0 #150e0f;
+}
+.fx24-opt:hover{
+  border-color:#a3763f;
+  background:linear-gradient(180deg,#4a3527,#33241f);
+}
+.fx24-opt:active{
+  box-shadow:0 1px 0 #150e0f;
+  transform:translateY(1px);
+}
+.fx24-opt .fx24-no{
+  flex:none;
+  width:17px;
+  height:17px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:5px;
+  background:#5c3f24;
+  color:#ffe2b8;
+  font-size:9px;
+  font-weight:900;
+}
+.fx24-opt .fx24-lb{
+  flex:1 1 auto;
+  min-width:0;
+  word-break:break-word;
+}
+
+/* =========================================================
+   二、门口下方「上次」
+   ========================================================= */
+.fx24-last{
+  margin-top:-4px;
+  padding:0 3px 3px;
+  font-size:8.5px;
+  line-height:1.5;
+  color:#a998c4;
+  text-align:right;
+}
+
+/* =========================================================
+   三、窄窗兜底（480 宽下按钮字多会挤，允许换行）
+   ========================================================= */
+@media (max-width:420px){
+  .fx24-q{ font-size:10px; }
+  .fx24-opt{ font-size:10px; }
+}

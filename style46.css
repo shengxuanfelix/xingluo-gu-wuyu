@@ -1,0 +1,85 @@
+/* =========================================================
+   style46.css —— FX4.6 最后一张样式表
+   纯静态布局与配色，无强制标记、无关键帧、无淡入、无动效、
+   无位移，也不碰桌面全屏规则。
+   ========================================================= */
+
+.fx46-head{display:flex;flex-direction:column;gap:3px;padding:2px 0 8px;}
+.fx46-head-t{display:flex;align-items:center;font-size:13px;font-weight:600;color:#4a3b2a;}
+.fx46-head>.fx46-sub{font-size:11px;color:#8a7a63;line-height:1.5;}
+.fx46-buzz{font-size:10px;color:#8a7a63;line-height:1.5;margin:2px 0;}
+.fx46-head-n{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;}
+.fx46-card{margin:8px 0;}
+.fx46-tag{display:inline-block;margin-left:5px;padding:1px 7px;border-radius:9px;
+  font-size:10px;font-weight:400;background:#efe6d5;border:1px solid #ddd0b8;color:#6d5c43;}
+.fx46-tag.gold{background:#f4e4bd;border-color:#d8bd83;color:#7a5a20;}
+.fx46-tag.up{background:#f7dedb;border-color:#e4b4ad;color:#a83c2c;}
+.fx46-tag.down{background:#dceee3;border-color:#b3d6bf;color:#26724b;}
+.fx46-note{font-size:11px;color:#7d6c55;line-height:1.6;margin:4px 0;}
+.fx46-dim{font-size:10px;color:#a3937c;}
+.fx46-line{font-size:11px;color:#5c4b36;line-height:1.7;margin:5px 0 2px;
+  padding-left:8px;border-left:2px solid #e0cdaa;}
+.fx46-row{display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font-size:11px;color:#6b5a43;padding:4px 0;}
+.fx46-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.fx46-last{margin:6px 0;padding:7px 9px;border-radius:9px;border:1px dashed #d8bd83;
+  background:#fdf5e3;font-size:11px;color:#5c4b36;line-height:1.6;}
+
+/* ---- 摊位页签 ---- */
+.fx46-tabs{display:flex;gap:4px;margin:6px 0 10px;overflow-x:auto;scrollbar-width:none;}
+.fx46-tabs::-webkit-scrollbar{height:0;display:none;}
+.fx46-tab{flex:0 0 auto;padding:5px 10px;border:1px solid #ddd0b8;border-radius:9px;
+  background:#fffdf8;color:#6b5a43;font-size:11px;cursor:pointer;white-space:nowrap;}
+.fx46-tab.on{background:#c9a661;border-color:#b08c46;color:#fff;}
+
+/* ---- 布偶机 ---- */
+.fx46-machines{display:flex;flex-direction:column;gap:6px;margin:8px 0;}
+.fx46-machine{padding:7px 9px;border:1px solid #e6d8c1;border-radius:9px;background:#fffdf8;}
+.fx46-machine.on{border-color:#d8bd83;background:#fdf5e3;}
+.fx46-machine-t{display:flex;align-items:center;font-size:12px;font-weight:600;color:#4a3b2a;}
+.fx46-streak{display:flex;align-items:center;font-size:11px;color:#8a7a63;margin:5px 0;}
+.fx46-cabinet{margin-top:10px;padding:9px 10px;border:1px solid #e3d3bb;border-radius:10px;
+  background:#fdf7ec;}
+.fx46-cabinet.themed{border-color:#c58b7a;background:#fbf0e9;}
+.fx46-plush-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:7px 0;}
+.fx46-plush{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;
+  border:1px solid #e6d8c1;border-radius:8px;background:#fffdf8;min-width:0;}
+.fx46-plush-e{font-size:19px;line-height:1.2;}
+.fx46-plush-n{font-size:10px;color:#6b5a43;text-align:center;word-break:break-all;}
+
+/* ---- 竞速 / 滚球共用 ---- */
+.fx46-stakes{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0;
+  font-size:11px;color:#7d6c55;}
+.fx46-stake{padding:3px 9px;border:1px solid #ddd0b8;border-radius:8px;
+  background:#fffdf8;color:#6b5a43;font-size:11px;cursor:pointer;}
+.fx46-stake.on{background:#c9a661;border-color:#b08c46;color:#fff;}
+.fx46-result{margin:8px 0;padding:8px 10px;border:1px solid #e3d3bb;border-radius:9px;
+  background:#fdf7ec;}
+.fx46-result.hit{border-color:#dcc0b2;background:#fcf1ec;}
+.fx46-beats{margin-top:6px;padding-left:8px;border-left:2px solid #e0cdaa;
+  font-size:11px;color:#6b5a43;line-height:1.8;}
+.fx46-gossip{margin:8px 0;padding:8px 10px;border:1px dashed #d8bd83;border-radius:9px;
+  background:#fdf5e3;}
+.fx46-runner{display:flex;align-items:center;gap:6px;padding:6px 0;
+  border-top:1px dashed #e6d8c1;flex-wrap:wrap;}
+.fx46-runner-n{flex:1 1 96px;min-width:0;font-size:12px;font-weight:600;color:#4a3b2a;}
+.fx46-odds{font-size:11px;color:#a83c2c;font-variant-numeric:tabular-nums;}
+
+/* ---- 九宫格 ---- */
+.fx46-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:8px 0;}
+.fx46-cell{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px;
+  border:1px solid #e6d8c1;border-radius:9px;background:#fffdf8;cursor:pointer;min-width:0;}
+.fx46-cell.on{border-color:#c58b7a;background:#fbe9e2;}
+.fx46-cell-e{font-size:16px;line-height:1.2;}
+.fx46-cell-n{font-size:10px;color:#6b5a43;}
+.fx46-cell-o{font-size:10px;color:#a83c2c;font-variant-numeric:tabular-nums;}
+
+/* ---- 兑换 / 手札 ---- */
+.fx46-journal{margin-top:10px;padding:9px 10px;border:1px solid #e3d3bb;border-radius:10px;
+  background:#fffdf8;}
+.fx46-booth .fx46-row{border-bottom:1px dashed #e6d8c1;}
+
+/* ---- 常驻入口 / 小镇卡片 ---- */
+.fx46-chip-festival{flex:0 0 auto;position:static;white-space:nowrap;font-size:11px;}
+.fx46-chip-festival.active{background:#e9d3a9;border-color:#a8804f;color:#5a3f1e;}
+.fx46-town{margin:8px 0;}

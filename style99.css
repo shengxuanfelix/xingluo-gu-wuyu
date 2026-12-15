@@ -1,0 +1,49 @@
+/* =========================================================
+   style99.css —— FX9.9 设计感收口 · 第二层（农场工具条 token 统一 / 字号对比）
+   承接 style98 的六色 token 与四级圆角阶梯。只收口每屏可见的高频组件，
+   不动各功能层的特殊组件（50 层既有布局保持）。
+   纯静态，零动效属性。
+   ========================================================= */
+
+/* ---- 农场工具条三件套：圆角统一 8px，描边统一 1px 奶油系，字号提到 10px ---- */
+.qb{
+  border:1px solid #C9B48F;
+  border-radius:8px;
+  background:#FFF9EC;
+  color:#4A3018;
+  font-size:10px;
+  box-shadow:0 2px 0 rgba(138,90,53,.35);
+}
+.qb:hover{background:#FFF9EC;border-color:#8A5A35;}
+.qb.on{border-color:#6FA34A;background:#EAF3DC;color:#6FA34A;}
+.qb-info{font-size:10px;color:#6A5238;}
+
+.seedbar{
+  border-radius:10px;
+  background:rgba(255,249,236,.55);
+  padding:5px 6px;
+}
+/* 种子格：只统一圆角到 6px 小控件级；不碰 border/background，
+   保留主样式 .seed.active / .seed.locked 的状态反馈 */
+.seedbar .seed{border-radius:6px;}
+.seed .se-name{color:#4A3018;}
+.seed .se-cnt{color:#6FA34A;border-radius:4px;}
+
+.farmfoot button{
+  border:2px solid #8A5A35;
+  border-radius:8px;
+  background:#F3E4C4;
+  color:#4A3018;
+  font-size:11px;
+  box-shadow:0 2px 0 #8A5A35;
+}
+.farmfoot button:hover{background:#FFF9EC;}
+/* 主操作（睡一觉）用主色底，与次级按钮拉开重量 */
+.farmfoot #btnSleep{background:#8A5A35;color:#FFF9EC;border-color:#4A3018;box-shadow:0 2px 0 #4A3018;}
+.farmfoot #btnSleep:hover{background:#6E4425;}
+
+/* ---- 浅底浅字对比：通用辅助文字加深，保证小窗可读 ---- */
+.dayinfo,.clock{font-size:11.5px;}
+.bar span{font-size:10px;}
+.orderbar{font-size:11px;color:#4A3018;}
+.qb-info,.seedbar .seed{font-variant-numeric:tabular-nums;}

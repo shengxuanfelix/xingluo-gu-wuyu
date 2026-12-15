@@ -1,0 +1,87 @@
+/* =========================================================
+   style40.css —— FX4.0「交割」
+   最后一张样式表。纯静态：无 !important / 动画 / 透明度 / 过渡。
+   红涨绿跌沿用国内看盘习惯。
+   ========================================================= */
+
+.fx40-wallet,
+.fx40-settle,
+.fx40-tip,
+.fx40-cafe,
+.fx40-abyss {
+  border-left: 3px solid #b98b52;
+}
+
+.fx40-tag {
+  float: right;
+  font-size: 11px;
+  font-weight: 700;
+  color: #8a6234;
+  background: #f3e7d6;
+  border-radius: 9px;
+  padding: 1px 8px;
+  margin-top: 1px;
+}
+
+.fx40-line {
+  font-size: 12px;
+  line-height: 1.75;
+  color: #5c4a38;
+}
+
+.fx40-foot {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.65;
+  color: #907962;
+}
+
+.fx40-net {
+  margin-top: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.fx40-net.up { color: #c0392b; }
+.fx40-net.down { color: #21845a; }
+
+.fx40-btns {
+  margin-top: 8px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.fx40-tip-head {
+  font-size: 11px;
+  color: #907962;
+  margin-bottom: 4px;
+}
+
+.fx40-tip-line {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #4b3b2c;
+  background: #faf3e8;
+  border: 1px solid #e6d5bd;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.fx40-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fx40-r {
+  font-size: 12px;
+  color: #5c4a38;
+  font-variant-numeric: tabular-nums;
+}
+
+.fx40-cafe { border-left-color: #7e9bb5; }
+.fx40-abyss { border-left-color: #7a6a94; }
+.fx40-tip { border-left-color: #a9784a; }
+.fx40-settle { border-left-color: #9a8d6f; }

@@ -1,0 +1,36 @@
+# 依赖与工具链（不该进仓库）
+node_modules/
+mobile-apk/toolchain/
+
+# 打包产物：每版约 450MB，历史 40+ 个目录占了 34GB
+build/
+build-*/
+mobile-apk/out/
+output/*.exe
+output/*.apk
+output/*.zip
+output/*.blockmap
+*.exe.blockmap
+
+# 生成物（由 build.py / build-apk.sh 重建，改源码即可还原）
+mobile/www/
+mobile-apk/app/assets/www/
+
+# 打包校验的临时解包目录
+test/_asar40_tmp/
+
+# 截图、探针临时输出、日志
+test/artshots/
+test/_shot*/
+test/_probe*/
+test/*.log
+test/_runall.log
+
+# WorkBuddy 工作区内部状态
+.workbuddy/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp

@@ -1,0 +1,38 @@
+/* FX6.0 体验样式：统一焦点规则与完成态边界，零禁用属性。 */
+
+:root{
+  --fx6-ink:#2b2438;
+  --fx6-paper:#f7f3ec;
+  --fx6-moss:#5aa83c;
+  --fx6-iris:#6557a8;
+  --fx6-night:#2c2636;
+  --fx6-amber:#c08a3e;
+}
+
+.fx58-btn:focus-visible,
+.fx58-chip:focus-visible,
+.fx56-btn:focus-visible,
+.fx57-btn:focus-visible,
+.fx57-opt:focus-visible,
+.fx56-opt:focus-visible,
+.fx55-card button:focus-visible,
+.fx58-back:focus-visible{
+  outline:2px solid var(--fx6-amber);
+  outline-offset:2px;
+}
+
+.fx56-card.fx58-card .fx56-prog-done{
+  border-left:2px solid var(--fx6-iris);
+  padding-left:6px;
+}
+
+.fx57-meet-go{
+  margin-left:6px;
+  border-color:var(--fx6-moss);
+  background:#2f3d2b;
+  color:#eaf6e5;
+}
+
+.fx55-card.fx55-open{
+  background:var(--fx6-paper);
+}

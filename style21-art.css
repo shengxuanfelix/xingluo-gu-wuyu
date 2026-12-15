@@ -1,0 +1,426 @@
+/* =========================================================
+   style21-art.css —— FX2.0 视觉增强层（美术侧）
+   ---------------------------------------------------------
+   挂在 style21.css 之后，由 team-lead 挂到 index.html。
+   基线：窗口 480×720（main.js WIN_W=480 / WIN_H=720，resizable:false）。
+   铁律：默认态即最终可见态；禁止透明度 / 位移入场、
+        禁止带 fill-mode 的入场动画、禁止关键帧入场。
+        本层只用 filter / border-color / background-color /
+        box-shadow / width 的 ≤500ms transition。
+   作用域：所有选择器以 .art21- 开头，不裸覆盖已有全局类，
+        不使用优先级强制覆盖；不触碰 style20.css 的头像层级加固。
+   ========================================================= */
+
+/* ========== 0. 设计令牌（只在本层元素上继承） ========== */
+.art21-homes,
+.art21-letter,
+.art21-abyss-card,
+.art21-abyss-prep{
+  --art21-accent:#C88A3C;
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+}
+.art21-abyss-card{ --art21-h:266; }
+
+/* ========== 1. 社区「每家每户」 ========== */
+.art21-homes{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));
+  gap:8px;
+  align-items:start;
+}
+/* 宽屏 3 列：全屏态由 ui17.js 加 art21-homes-wide 修饰类；
+   也可由 style21.css 直接给行容器写 3 列，两种落法等价。 */
+.art21-homes.art21-homes-wide{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.art21-home{
+  position:relative;
+  isolation:isolate;
+  box-sizing:border-box;
+  min-width:0;
+  padding:9px 10px 10px;
+  border:1px solid #E8D7B8;
+  border-radius:12px;
+  background:#FFFDF6;
+  box-shadow:0 2px 8px rgba(120,85,45,.07);
+  transition:border-color .22s ease, background-color .22s ease,
+             box-shadow .22s ease, filter .22s ease;
+}
+.art21-home:hover{
+  border-color:#D9BE8E;
+  box-shadow:0 3px 12px rgba(120,85,45,.12);
+  filter:brightness(1.015);
+}
+
+.art21-home-head{
+  position:relative;
+  z-index:2;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-bottom:7px;
+  font-size:10.5px;
+  font-weight:800;
+  color:#5A3A18;
+  line-height:1.4;
+  white-space:normal;
+  overflow:visible;
+}
+
+/* 门牌徽标：形状（实心/空心圆）+ HTML 文字「在家 / 不在家」+ 颜色，三重编码 */
+.art21-home-door{
+  position:relative;
+  z-index:2;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  flex:none;
+  margin-left:auto;
+  box-sizing:border-box;
+  padding:1px 5px 1px 4px;
+  border:1px solid #DFD2BB;
+  border-radius:999px;
+  background:#FBF6EC;
+  font-size:8px;
+  font-weight:800;
+  color:#7A6242;
+  white-space:nowrap;
+}
+.art21-home-door::before{
+  content:'';
+  width:7px; height:7px;
+  box-sizing:border-box;
+  border:1.5px solid #A08A6A;
+  border-radius:50%;
+  background:transparent;
+  flex:none;
+}
+.art21-home.art21-home-open .art21-home-door{
+  border-color:#D9BE8E;
+  background:#FFF3DF;
+  color:#5A3A18;
+}
+.art21-home.art21-home-open .art21-home-door::before{
+  border-color:var(--art21-accent,#C88A3C);
+  background:var(--art21-accent,#C88A3C);
+}
+
+/* 好感：数值文本留在 DOM，伪元素只画轨道与填充 */
+.art21-home-meta{
+  position:relative;
+  z-index:2;
+  min-width:0;
+  padding-bottom:9px;
+  font-size:8.5px;
+  font-weight:700;
+  color:#8A7355;
+  line-height:1.5;
+  white-space:normal;
+  overflow:visible;
+}
+.art21-home-meta::after{
+  content:'';
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height:6px;
+  border-radius:999px;
+  background:#EFE3CB;
+  box-shadow:inset 0 1px 2px rgba(90,58,24,.13);
+}
+.art21-home-meta::before{
+  content:'';
+  position:absolute;
+  left:0; bottom:0;
+  z-index:1;
+  width:min(var(--art21-progress,0%),100%);
+  height:6px;
+  border-radius:999px;
+  background:var(--art21-accent,#C88A3C);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4);
+  transition:width .42s cubic-bezier(.22,.61,.36,1);
+}
+
+/* 未达标：克制表达，不用醒目警示、不降透明度 */
+.art21-home.art21-home-locked{
+  border-color:#DFD2BB;
+  background:#FBF6EC;
+  filter:saturate(.62);
+  box-shadow:none;
+}
+.art21-home.art21-home-locked:hover{
+  border-color:#DFD2BB;
+  box-shadow:none;
+  filter:saturate(.62);
+}
+.art21-home.art21-home-locked .art21-home-door::before{
+  border-color:#B4A48A;
+}
+
+/* 18 点后夜间暖色：行容器一处切换，或单卡修饰；
+   只改底色与阴影，不覆盖 locked 的边框与降饱和，保持克制。 */
+.art21-homes.art21-homes-night .art21-home,
+.art21-home.art21-home-night{
+  background:#FFF3DF;
+  box-shadow:0 2px 10px rgba(160,100,40,.10);
+}
+
+/* ========== 2. 信纸与「留张字条」 ========== */
+.art21-letter{
+  box-sizing:border-box;
+  min-width:0;
+  padding:2px 0;
+}
+
+/* picker 弹层为浅奶油底，纸面只用极淡渐变纹理，文字一律深褐，
+   避免 FX1.9 踩过的「浅字压浅底」配色坑。 */
+.art21-letter-paper{
+  box-sizing:border-box;
+  padding:13px 15px 14px;
+  border:1px solid #D9BE8E;
+  border-radius:6px;
+  background-color:#FFFBF0;
+  background-image:repeating-linear-gradient(180deg,
+    rgba(160,125,70,.028) 0 1px, transparent 1px 22px);
+  box-shadow:inset 0 0 0 4px rgba(255,251,240,.9),
+             inset 0 0 0 5px rgba(217,190,142,.5),
+             0 2px 10px rgba(120,85,45,.10);
+  color:#5A3A18;
+  font-size:10px;
+  line-height:1.7;
+  white-space:normal;
+  overflow:visible;
+}
+
+/* 8 条字条模板：原生 button + aria-pressed，选中态三重编码 */
+.art21-letter-line{
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  margin:0 0 5px;
+  padding:7px 9px;
+  text-align:left;
+  font:inherit;
+  font-size:9.5px;
+  font-weight:600;
+  line-height:1.55;
+  color:#5A3A18;
+  white-space:normal;
+  overflow:visible;
+  border:1px solid #E8D7B8;
+  border-left:3px solid transparent;
+  border-radius:8px;
+  background:#FFFDF6;
+  cursor:pointer;
+  transition:border-color .22s ease, background-color .22s ease, filter .22s ease;
+}
+.art21-letter-line:hover{
+  border-color:#D9BE8E;
+  filter:brightness(1.02);
+}
+.art21-letter-line[aria-pressed="true"],
+.art21-letter-line.art21-letter-line-on{
+  border-left-color:var(--art21-accent,#C88A3C);
+  background:#FFF3DF;
+  font-weight:800;
+  box-shadow:inset 0 0 0 1px rgba(200,138,60,.16);
+}
+
+.art21-letter-sent{
+  box-sizing:border-box;
+  padding:8px 10px;
+  border:1px dashed #C8B48F;
+  border-radius:8px;
+  background:#FBF6EC;
+  color:#7A6242;
+  font-size:9px;
+  font-weight:700;
+  line-height:1.6;
+  white-space:normal;
+  overflow:visible;
+  filter:saturate(.65);
+}
+.art21-letter-next{
+  position:relative;
+  box-sizing:border-box;
+  padding:9px 11px 9px 24px;
+  border:1px solid #C9A86A;
+  border-radius:9px;
+  background:#FFF3DF;
+  color:#5A3A18;
+  font-size:9.5px;
+  font-weight:800;
+  line-height:1.6;
+  white-space:normal;
+  overflow:visible;
+}
+.art21-letter-next::before{
+  content:'';
+  position:absolute;
+  left:9px; top:12px;
+  width:8px; height:8px;
+  box-sizing:border-box;
+  border:1.5px solid var(--art21-accent,#C88A3C);
+  border-radius:50%;
+  background:#FFF3DF;
+}
+
+/* ========== 3. 深渊第七区地图卡与场景头 ========== */
+/* 地图卡在浅色地图列表里，不照搬 style17/18 的深紫底；
+   只把 --h 色相体系收敛为 --art21-h 的小面积左边框 / 层号点缀。 */
+.art21-abyss-card{
+  position:relative;
+  isolation:isolate;
+  box-sizing:border-box;
+  min-width:0;
+  padding:9px 10px;
+  border:1px solid #E8D7B8;
+  border-left:3px solid hsl(var(--art21-h,266) 38% 56%);
+  border-radius:11px;
+  background:#FFFDF6;
+  box-shadow:0 2px 8px rgba(120,85,45,.07);
+  transition:border-color .22s ease, background-color .22s ease,
+             box-shadow .22s ease;
+}
+.art21-abyss-card:hover{
+  border-color:#D9BE8E;
+  box-shadow:0 3px 12px rgba(120,85,45,.12);
+}
+.art21-abyss-card.art21-abyss-card-now{
+  border-color:hsl(var(--art21-h,266) 34% 68%);
+  background:#FFFCF3;
+  box-shadow:inset 0 0 0 1px hsl(var(--art21-h,266) 40% 84%),
+             0 3px 12px rgba(120,85,45,.10);
+}
+
+/* 场景头：层号 + 层标语，文字列建立局部层级，长标题自然折行 */
+.art21-abyss-floor{
+  position:relative;
+  z-index:2;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:26px;
+  height:20px;
+  box-sizing:border-box;
+  padding:0 5px;
+  margin-right:6px;
+  border:1px solid #D9BE8E;
+  border-radius:5px;
+  background:#FBF6EC;
+  color:#6A5334;
+  font-size:8.5px;
+  font-weight:900;
+  line-height:1;
+  white-space:nowrap;
+}
+.art21-abyss-floor.art21-abyss-floor-now{
+  border-color:hsl(var(--art21-h,266) 38% 56%);
+  background:hsl(var(--art21-h,266) 46% 92%);
+  color:#3A2410;
+  box-shadow:inset 0 0 0 1px hsl(var(--art21-h,266) 40% 80%);
+}
+.art21-abyss-tagline{
+  position:relative;
+  z-index:2;
+  min-width:0;
+  font-size:11px;
+  font-weight:800;
+  color:#5A3A18;
+  line-height:1.5;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  overflow:visible;
+}
+
+/* 下潜前回合外选择：路线 / 遗物，子项用 button[aria-pressed] */
+.art21-abyss-prep{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr));
+  gap:6px;
+  box-sizing:border-box;
+  padding:8px;
+  border:1px solid #E8D7B8;
+  border-radius:10px;
+  background:#FFFBF0;
+}
+.art21-abyss-prep [aria-pressed]{
+  box-sizing:border-box;
+  min-width:0;
+  padding:7px 8px;
+  text-align:left;
+  font:inherit;
+  font-size:9px;
+  font-weight:700;
+  line-height:1.5;
+  color:#5A3A18;
+  white-space:normal;
+  overflow:visible;
+  border:1px solid #E8D7B8;
+  border-left:3px solid transparent;
+  border-radius:8px;
+  background:#FFFDF6;
+  cursor:pointer;
+  transition:border-color .22s ease, background-color .22s ease, filter .22s ease;
+}
+.art21-abyss-prep [aria-pressed]:hover{
+  border-color:#D9BE8E;
+  filter:brightness(1.02);
+}
+.art21-abyss-prep [aria-pressed="true"]{
+  border-left-color:var(--art21-accent,#C88A3C);
+  background:#FFF3DF;
+  font-weight:800;
+}
+
+/* ========== 4. 焦点可见（Standard） ========== */
+.art21-home:focus-visible,
+.art21-letter-line:focus-visible,
+.art21-letter-next:focus-visible,
+.art21-abyss-card:focus-visible,
+.art21-abyss-floor:focus-visible,
+.art21-abyss-prep [aria-pressed]:focus-visible{
+  outline:2px solid var(--art21-accent,#C88A3C);
+  outline-offset:2px;
+}
+
+/* ========== 5. 高对比度偏好 ========== */
+@media (prefers-contrast: more){
+  .art21-home,
+  .art21-letter-paper,
+  .art21-letter-line,
+  .art21-letter-sent,
+  .art21-letter-next,
+  .art21-abyss-card,
+  .art21-abyss-floor,
+  .art21-abyss-prep,
+  .art21-abyss-prep [aria-pressed]{
+    border-color:#8A7355;
+  }
+  .art21-home-meta,
+  .art21-letter-sent{
+    color:#3A2410;
+  }
+  .art21-home.art21-home-locked{
+    filter:none;
+  }
+}
+
+/* ========== 6. 动效减弱：全量降级 ========== */
+@media (prefers-reduced-motion: reduce){
+  .art21-home,
+  .art21-home-meta::before,
+  .art21-letter-line,
+  .art21-abyss-card,
+  .art21-abyss-prep [aria-pressed]{
+    transition:none;
+    animation:none;
+  }
+  .art21-home:hover,
+  .art21-letter-line:hover,
+  .art21-abyss-prep [aria-pressed]:hover{
+    filter:none;
+  }
+}

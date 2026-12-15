@@ -1,0 +1,103 @@
+星洛谷狂想曲 FX3.8 · 回归日志
+版本 3.8.0 / FX3.8    运行环境 Electron（contextIsolation:false, 独立 partition）
+运行脚本 test/_runall.sh（逐套串行，33 套）
+
+=================== 逐套结果 ===================
+regression      TOTAL=67    PASS=67    FAIL=0
+regression6     TOTAL=—     PASS=49    FAIL=0   （只报 PASS/FAIL，汇总 TOTAL 少算 49）
+regression7     TOTAL=83    PASS=83    FAIL=0
+regression8     TOTAL=94    PASS=94    FAIL=0
+regression9     TOTAL=67    PASS=67    FAIL=0
+regression10    TOTAL=46    PASS=46    FAIL=0
+regression11    TOTAL=44    PASS=44    FAIL=0
+regression12    TOTAL=66    PASS=66    FAIL=0
+regression13    TOTAL=130   PASS=130   FAIL=0
+regression15    TOTAL=157   PASS=157   FAIL=0
+regression16    TOTAL=83    PASS=83    FAIL=0
+regression17    TOTAL=57    PASS=57    FAIL=0
+regression18    TOTAL=104   PASS=104   FAIL=0
+regression19    TOTAL=103   PASS=103   FAIL=0
+regression20    TOTAL=26    PASS=26    FAIL=0
+regression21    TOTAL=211   PASS=211   FAIL=0
+regression22    TOTAL=131   PASS=131   FAIL=0
+regression23    TOTAL=111   PASS=111   FAIL=0
+regression24    TOTAL=104   PASS=104   FAIL=0
+regression25    TOTAL=119   PASS=119   FAIL=0
+regression26    TOTAL=95    PASS=95    FAIL=0
+regression27    TOTAL=135   PASS=135   FAIL=0   ← 释放版号硬编码（下详）
+regression28    TOTAL=119   PASS=119   FAIL=0   ← 同上
+regression29    TOTAL=185   PASS=185   FAIL=0   ← 同上
+regression30    TOTAL=114   PASS=114   FAIL=0
+regression31    TOTAL=124   PASS=124   FAIL=0   ← 同上
+regression32    TOTAL=186   PASS=186   FAIL=0
+regression33    TOTAL=101   PASS=101   FAIL=0
+regression34    TOTAL=66    PASS=66    FAIL=0
+regression35    TOTAL=68    PASS=68    FAIL=0
+regression36    TOTAL=75    PASS=75    FAIL=0
+regression37    TOTAL=125   PASS=125   FAIL=0
+regression38    TOTAL=227   PASS=227   FAIL=0   ← 212 → 227（J 组客座卡 7 条 + L 组文本质量 8 条）
+
+=================== 汇总 ===================
+ALL TOTAL=3423  PASS=3472  FAIL=0
+（TOTAL 少算 regression6 的 49 项，以 PASS 为准）
+BAD: none
+
+=================== 其他校验 ===================
+MOBILE_VERIFY PASS=205 FAIL=0       六视口 139 → 205，手机竖/横 + 平板竖/横 + 全屏开关
+mobile/build.py                      178 files / 13.47 MB / precache 178
+test/_probe41.js                     客座立绘卡：24 拍逐拍记录，卡片显示/图源/名字条/与七海剪影不叠图
+test/_probe42.js                     七海立绘居中（cxOff=0）/ 拥抱 CG / 婚礼特写行 16px 居中 / 柜台
+test/_pkgcheck38.js                  打包版 asar：PKG_TOTAL=27 PASS=27 FAIL=0
+asar 条目 184；APK 条目 190 / assets/www 178
+
+=================== 本轮改动 ===================
+1. 【内容】彩蛋 / 婚礼 / 故事 / 约会文本全面重写
+   去掉替读者总结情绪的旁白（「像在报告一个游戏数据」「重叠得严丝合缝」
+   「有一种说不清的、远远的温柔」），拆掉三段排比，清掉被动句
+   （「灯被人从外面拧亮了」→「门口那盏灯先亮了」），删除日式语气尾巴。
+   旁白人称统一为第三人称「日向」，修正 4 处混入的「你」。
+
+2. 【内容】婚礼给晟轩、伊洛补动作
+   递册子 / 压平纸边 / 把灯笼挪过来 / 合上册子擦封皮，
+   外加两句收尾（「记好了。往后要是闹起来，别来找我改。」／
+   「他嘴上这么说，回去还得再抄一份。」）。证婚台词位置未动。
+
+3. 【功能】晟轩、伊洛的立绘卡
+   不做剪影（两人画风在暗场上都塌），改走 3:4 带框胸像卡：
+   tools/portrait_card.py 各切一张 300×400 卡片裁图，
+   .fx38-cine-card 152×196 + 名字条。
+
+4. 【bug】舞台对齐失效
+   `nextBeat` 把 .fx38-cine-stage 的 display 写成 block，
+   顶掉 CSS 的 flex 居中，立绘与卡片一直贴左上角。改回 flex。
+
+5. 【bug】旁白拍卡片与七海剪影同屏重叠
+   客座卡「跟着上一拍留着」，但旁白拍又放出了七海立绘。
+   改用 _guest 记录台上是谁：旁白不换人，七海/日向开口才清空。
+   回归加 J.cardPtNoClash 守这条。
+
+6. 【美术】播片背景重画
+   tools/bg_nightcafe.py 程序化生成：吊灯 + 光锥、三台显示器三层同心冷光、
+   台面高光与屏光反照、椅背剪影、浮尘 26 粒、椭圆暗角。
+   均值亮度 21 → 31，峰值 232；压暗层 .40 → .34。
+
+7. 【美术】立绘抠图再修
+   BAND 64→96 / RIM 12→16 / 边界带 2px→5px / DROP_A .35→.40，
+   另加 alpha 腐蚀 1px 再模糊。1:1 叠纯黑复查无米色镶边。
+
+8. 【工程】版本号断言改为推导
+   regression27/28/29/31 与 _pkgcheck38 里写死 versionCode="370"、
+   DATA.FX38_VERSION === '3.7.0'，每次连锁必挂。改为从 package.json
+   的 version 推导（major*100 + minor*10 + patch）后比对，未放宽断言。
+
+=================== 基线数字（未改动） ===================
+DATA.SCENES 25 / DATA.NPCS 20 / PERSONA 28 / 立绘 16 / DATA.MAPS 9
+ITEM_LIST 407 / ITEMS 383 / collectTotal 318 / 卡 60 / 遗物 29 / 事件 50 / 歌姬 8
+Portrait15._idList 16（chiaki 三张 + 两张客座卡裁图均走运行时注入，不入表）
+故事 3 段 / 婚后约会 4 段，全部走 DATA.FX38_STORY / DATA.FX38_DATES
+彩蛋正片 106 拍 / 短版 14 拍 / 婚礼 24 拍
+
+=================== 产物 ===================
+build-FX3.8/星洛谷狂想曲-FX3.8-安装包.exe      99,087,508 B
+output/星洛谷狂想曲-FX3.8-Android.apk          12,170,658 B
+无 portable

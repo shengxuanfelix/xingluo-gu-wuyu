@@ -1,0 +1,24 @@
+/* style50.css —— FX5.0 便签、手札、回响、路线提示 */
+.fx50-card{margin:8px 0;padding:10px 12px;border:1px solid #6b5a44;border-radius:8px;background:#fbf5e8;color:#463a2c;font-size:11px;line-height:1.75;}
+.fx50-card .card-t{font-weight:700;font-size:12px;margin-bottom:6px;color:#5a4530;}
+.fx50-note-line{padding:6px 8px;border-left:3px solid #b98b4e;background:#fffaf0;white-space:normal;}
+.fx50-foot{margin-top:6px;color:#8a7a63;font-size:10px;}
+.fx50-notice{margin-top:6px;padding:4px 6px;border:1px solid #c8a46a;background:#fff4dc;color:#6b4f2a;}
+.fx50-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;}
+.fx50-grid > div{display:flex;justify-content:space-between;gap:6px;padding:2px 0;border-bottom:1px dotted #d9cbb2;}
+.fx50-grid span{color:#8a7a63;}
+.fx50-grid b{color:#4a3a28;}
+.fx50-kinds{display:flex;flex-wrap:wrap;gap:6px;}
+.fx50-kind{padding:2px 7px;border:1px solid #c9b48e;border-radius:10px;background:#fffaf0;font-size:10px;}
+.fx50-kind b{color:#8a5a2a;}
+.fx50-route{display:flex;flex-direction:column;padding:4px 0;border-bottom:1px dotted #d9cbb2;}
+.fx50-route b{color:#5a4530;font-size:11px;}
+.fx50-route span{color:#8a7a63;font-size:10px;}
+.fx50-echo-line{padding:4px 0;color:#6b5a44;}
+.fx50-btns{display:flex;gap:6px;margin-top:8px;}
+.fx50-btns .btn-s{font-size:10px;padding:3px 9px;}
+.fx50-sheet{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9300;background:rgba(30,24,18,0.72);display:flex;align-items:center;justify-content:center;}
+.fx50-panel{width:78%;max-width:360px;padding:16px;border:1px solid #6b5a44;border-radius:10px;background:#fbf5e8;color:#463a2c;font-size:12px;line-height:1.8;box-shadow:0 6px 22px rgba(20,14,8,0.4);}
+.fx50-panel .card-t{font-weight:700;font-size:13px;margin-bottom:10px;color:#5a4530;}
+.fx50-echo-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dotted #d9cbb2;}
+.fx50-echo-row span{color:#8a7a63;}

@@ -1,0 +1,396 @@
+/* =========================================================
+   星洛谷狂想曲 FX1.8 · 谷底深渊扩展 · 样式
+   ---------------------------------------------------------
+   纪律：这里不使用 opacity / transform 入场动画。
+   桌宠窗口常驻后台，rAF 被节流时 animation-fill-mode:both
+   会把元素永久钉在 opacity:0（FX1.6 / FX1.7 各踩过一次）。
+   ========================================================= */
+
+/* =========================================================
+   一、本次下潜的状态条
+   ========================================================= */
+.fx18-status{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin:0 0 8px;padding:9px 10px;border-radius:11px;
+  background:linear-gradient(160deg,#2b2140,#1c1630 70%);
+  border:1px solid #463361;box-shadow:0 3px 0 #120c1f, inset 0 1px 0 rgba(255,255,255,.06);
+}
+.fx18-status-l{flex:1 1 150px;min-width:0;}
+.fx18-status-t{
+  font-size:10px;font-weight:900;color:#f0e6ff;letter-spacing:.3px;
+  display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:5px;
+}
+.fx18-status-t .ct-x{color:#a893c9;font-weight:800;font-size:8.5px;}
+.fx18-status-r{display:flex;align-items:center;gap:7px;flex:0 0 auto;}
+
+/* 生命条 */
+.fx18-hp{
+  position:relative;height:15px;border-radius:8px;overflow:hidden;
+  background:#150f22;border:1px solid #3b2b52;min-width:96px;
+}
+.fx18-hp > i{
+  position:absolute;left:0;top:0;bottom:0;display:block;
+  background:linear-gradient(90deg,#4fbe8e,#7FD1A8);
+  border-radius:8px 0 0 8px;
+}
+.fx18-hp.mid > i{background:linear-gradient(90deg,#c99a3e,#E8C06A);}
+.fx18-hp.low > i{background:linear-gradient(90deg,#a83f3f,#E06A6A);}
+.fx18-hp > b{
+  position:relative;z-index:2;display:block;text-align:center;
+  font-size:8.5px;line-height:15px;font-weight:900;color:#fff;
+  text-shadow:0 1px 1px rgba(0,0,0,.7);letter-spacing:.4px;
+}
+
+/* 分段点 */
+.fx18-dots{display:flex;gap:4px;}
+.fx18-dot{
+  width:7px;height:7px;border-radius:50%;background:#3a2a52;border:1px solid #523b72;
+}
+.fx18-dot.done{background:#7FD1A8;border-color:#7FD1A8;}
+.fx18-dot.cur{background:#E8C06A;border-color:#ffe6a8;box-shadow:0 0 6px rgba(232,192,106,.7);}
+
+.fx18-retreat{
+  font:inherit;font-size:8.5px;font-weight:900;color:#cbb6e6;cursor:pointer;
+  padding:4px 8px;border-radius:7px;background:#2a1f3d;
+  border:1px solid #4a3568;box-shadow:0 2px 0 #150e22;
+}
+.fx18-retreat:active{transform:translateY(1px);box-shadow:none;}
+
+/* =========================================================
+   二、遗物
+   ========================================================= */
+.fx18-relics{
+  display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px;
+}
+.fx18-relics.compact{margin:0 0 8px;}
+.fx18-relic{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:8px;font-weight:900;color:#e8dcff;
+  padding:3px 7px 3px 4px;border-radius:999px;
+  background:#2a2040;border:1px solid #4a3668;
+}
+.fx18-relic i{font-style:normal;font-size:10px;line-height:1;}
+.fx18-relic.r3{border-color:#8a6cc0;background:#31234c;}
+.fx18-relic.r4{border-color:#e0b456;background:#3a2a1c;color:#ffe8b0;}
+.fx18-rel-empty{
+  font-size:8.5px;font-weight:800;color:#9c8bb5;
+  padding:4px 0;
+}
+
+/* 战斗 HUD 里的遗物行 */
+.fx18-hud-relic{
+  display:flex;align-items:center;gap:5px;flex-wrap:wrap;
+  margin-top:6px;padding-top:6px;border-top:1px dashed rgba(180,150,220,.25);
+}
+.fx18-hud-step{
+  font-size:7.5px;font-weight:900;color:#c9b3e8;
+  padding:1px 5px;border-radius:5px;background:rgba(120,90,170,.35);
+}
+.fx18-hr{font-size:11px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5));}
+
+/* =========================================================
+   三、岔路
+   ========================================================= */
+.fx18-fork{
+  margin:0 0 8px;padding:10px;border-radius:12px;
+  background:linear-gradient(170deg,#241b36,#191228 80%);
+  border:1px solid #453263;box-shadow:0 3px 0 #100a1c;
+}
+.fx18-fork-h{
+  font-size:10px;font-weight:900;color:#f2e9ff;margin-bottom:8px;
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.fx18-warn{color:#ff9b7a;font-size:8.5px;font-weight:900;}
+
+.fx18-choices{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+
+.fx18-ch{
+  position:relative;text-align:left;cursor:pointer;font:inherit;
+  display:flex;flex-direction:column;gap:2px;
+  padding:9px 9px 8px;border-radius:10px;
+  background:linear-gradient(165deg,#fdf6e6,#e8d7b7);
+  border:1px solid #a8895c;box-shadow:0 3px 0 #7b6038;
+  color:#3a2a17;overflow:hidden;
+}
+.fx18-ch:active{transform:translateY(2px);box-shadow:0 1px 0 #7b6038;}
+.fx18-ch-k{
+  position:absolute;top:5px;right:6px;
+  font-size:7.5px;font-weight:900;color:#8a6a3d;
+  width:13px;height:13px;line-height:13px;text-align:center;
+  border-radius:4px;background:rgba(255,255,255,.55);border:1px solid #c3a878;
+}
+.fx18-ch-em{font-size:15px;line-height:1.1;}
+.fx18-ch-t{font-size:9.5px;font-weight:900;line-height:1.25;}
+.fx18-ch-s{font-size:7.5px;font-weight:700;color:#7a6141;line-height:1.35;}
+.fx18-ch-tag{
+  align-self:flex-start;margin-top:3px;
+  font-size:7px;font-weight:900;letter-spacing:.5px;
+  padding:1px 5px;border-radius:4px;
+  background:#3a2a17;color:#f3e3c6;
+}
+/* 类型配色：只改边框与标签，不改文字可读性 */
+.fx18-ch.battle{border-color:#a8895c;}
+.fx18-ch.guard{border-color:#b07a3c;background:linear-gradient(165deg,#fdf2dd,#ecd7b0);}
+.fx18-ch.guard .fx18-ch-tag{background:#8a5a20;}
+.fx18-ch.elite{
+  border-color:#8b3a3a;background:linear-gradient(165deg,#fbe9e0,#e9cdbd);
+  box-shadow:0 3px 0 #6d2b2b;
+}
+.fx18-ch.elite .fx18-ch-tag{background:#7d2626;}
+.fx18-ch.event{
+  border-color:#6c6aa8;background:linear-gradient(165deg,#eeeaf9,#d8d2ea);
+  box-shadow:0 3px 0 #4a4677;
+}
+.fx18-ch.event .fx18-ch-tag{background:#443f74;}
+.fx18-ch.event .fx18-ch-s{color:#5a5478;}
+.fx18-ch.rest{
+  border-color:#b08a3a;background:linear-gradient(165deg,#fdf5e0,#ecd9b4);
+}
+.fx18-ch.rest .fx18-ch-tag{background:#7d5a18;}
+.fx18-ch.chest{
+  border-color:#7a8a5a;background:linear-gradient(165deg,#f6f4e0,#dedcc0);
+  box-shadow:0 3px 0 #55603c;
+}
+.fx18-ch.chest .fx18-ch-tag{background:#4a5530;}
+
+.fx18-foe-line{
+  display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;
+  padding-top:7px;border-top:1px dashed rgba(190,160,220,.22);
+}
+.fx18-foe{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:8px;font-weight:900;color:#d8c8f0;
+}
+.fx18-foe i{font-style:normal;font-size:11px;}
+.fx18-foe b{color:#ff9b7a;}
+
+.fx18-fork-f{margin-top:8px;}
+
+.fx18-log{margin:0 0 8px;}
+.fx18-log-r{
+  font-size:8px;font-weight:800;color:#8f7ea8;line-height:1.7;
+  padding-left:9px;position:relative;
+}
+.fx18-log-r::before{
+  content:'';position:absolute;left:0;top:6px;width:4px;height:4px;
+  border-radius:50%;background:#5c4778;
+}
+
+/* =========================================================
+   四、未下潜：开始页
+   ========================================================= */
+.fx18-start{
+  margin:0 0 9px;padding:12px;border-radius:13px;
+  background:linear-gradient(165deg,#2b2140,#171128 75%);
+  border:1px solid #4b3569;box-shadow:0 4px 0 #0f0a1a;
+}
+.fx18-start-h{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+.fx18-big{
+  font-size:26px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));
+}
+.fx18-start-h b{
+  display:block;font-size:11.5px;font-weight:900;color:#f4ecff;line-height:1.3;
+}
+.fx18-start-h span{
+  display:block;font-size:8px;font-weight:800;color:#a893c9;line-height:1.5;margin-top:2px;
+}
+.fx18-start-meta{
+  display:flex;flex-wrap:wrap;gap:5px 12px;margin-bottom:8px;
+}
+.fx18-start-meta span{font-size:8px;font-weight:800;color:#a893c9;}
+.fx18-start-meta b{color:#ffe6a8;font-weight:900;font-size:9.5px;}
+.fx18-start-note{
+  font-size:8px;font-weight:700;line-height:1.7;color:#c3b0dd;
+  padding:7px 8px;border-radius:8px;background:rgba(120,90,170,.16);
+  border-left:2px solid #6d4f9c;margin-bottom:9px;
+}
+.fx18-start-act{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.fx18-go{
+  font:inherit;font-size:11px;font-weight:900;color:#2a1c0c;cursor:pointer;
+  padding:9px 16px;border-radius:11px;
+  background:linear-gradient(170deg,#ffe08a,#e0a83e);
+  border:1px solid #a8752a;box-shadow:0 3px 0 #7d5416;
+  letter-spacing:.5px;
+}
+.fx18-go:active{transform:translateY(2px);box-shadow:0 1px 0 #7d5416;}
+.fx18-go.small{font-size:10px;padding:7px 12px;}
+.fx18-best{font-size:8px;font-weight:900;color:#9c8bb5;}
+
+/* 流派 */
+.fx18-decks{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px;}
+.fx18-deck{
+  font:inherit;text-align:left;cursor:pointer;
+  display:flex;flex-direction:column;gap:2px;
+  padding:8px;border-radius:10px;
+  background:#fdf6e6;border:1px solid #c0a578;box-shadow:0 2px 0 #97794a;
+  color:#3a2a17;
+}
+.fx18-deck > span{font-size:14px;line-height:1;}
+.fx18-deck b{font-size:9.5px;font-weight:900;}
+.fx18-deck em{
+  font-style:normal;font-size:7.5px;font-weight:700;color:#7a6141;line-height:1.4;
+}
+.fx18-deck.on{
+  background:linear-gradient(165deg,#fff4d6,#f0dcae);
+  border-color:#a8752a;box-shadow:0 2px 0 #7d5416, 0 0 0 2px rgba(255,200,90,.35) inset;
+}
+.fx18-deck.on b::after{content:' · 使用中';color:#a8752a;font-size:7px;}
+
+.fx18-mini{
+  font:inherit;font-size:8.5px;font-weight:900;cursor:pointer;
+  padding:5px 9px;border-radius:8px;color:#4a3a20;
+  background:#f3e6ca;border:1px solid #b39664;box-shadow:0 2px 0 #8a6c3c;
+}
+.fx18-mini.gold{background:linear-gradient(170deg,#ffe08a,#e0a83e);color:#2a1c0c;}
+.fx18-mini:active{transform:translateY(1px);box-shadow:none;}
+
+/* =========================================================
+   五、事件 / 营火 / 宝箱面板
+   ========================================================= */
+.fx18-ev{margin-bottom:10px;}
+.fx18-ev-em{
+  font-size:30px;line-height:1;text-align:center;margin-bottom:6px;
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));
+}
+.fx18-ev-t{
+  text-align:center;font-size:12px;font-weight:900;color:#3a2a17;margin-bottom:7px;
+  letter-spacing:.3px;
+}
+.fx18-ev-x{
+  font-size:10px;font-weight:700;line-height:1.85;color:#5a4630;
+  padding:9px 10px;border-radius:9px;
+  background:linear-gradient(170deg,#fbf3e2,#f0e3c8);
+  border-left:3px solid #b39664;
+}
+.fx18-ev-opts{display:flex;flex-direction:column;gap:7px;margin-bottom:9px;}
+.fx18-opt{
+  font:inherit;text-align:left;cursor:pointer;
+  display:flex;flex-direction:column;gap:3px;
+  padding:9px 10px;border-radius:10px;
+  background:linear-gradient(170deg,#fdf7e9,#ecdcbc);
+  border:1px solid #b99b6a;box-shadow:0 3px 0 #8a6c3c;
+  color:#3a2a17;
+}
+.fx18-opt b{font-size:10px;font-weight:900;line-height:1.3;}
+.fx18-opt span{font-size:8px;font-weight:800;color:#7a6141;line-height:1.5;}
+.fx18-opt em{
+  font-style:normal;align-self:flex-start;
+  font-size:7px;font-weight:900;padding:1px 5px;border-radius:4px;
+  background:#8a3a3a;color:#ffe8e0;margin-top:1px;
+}
+.fx18-opt.risky{border-color:#a8603a;background:linear-gradient(170deg,#fdf1e4,#ecd6ba);}
+.fx18-opt.off{opacity:.55;cursor:not-allowed;}
+.fx18-opt:active:not(.off){transform:translateY(2px);box-shadow:0 1px 0 #8a6c3c;}
+.fx18-ev-foot{
+  font-size:8px;font-weight:900;color:#8a7550;text-align:center;
+}
+
+/* 事件结果 */
+.fx18-res{margin-bottom:10px;}
+.fx18-res-em{font-size:28px;line-height:1;text-align:center;margin-bottom:6px;}
+.fx18-res-x{
+  font-size:10px;font-weight:700;line-height:1.9;color:#5a4630;
+  padding:10px;border-radius:9px;
+  background:linear-gradient(170deg,#fbf3e2,#f0e3c8);
+  border-left:3px solid #7FA86A;
+}
+.fx18-res-g{
+  display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;
+}
+.fx18-res-g span{
+  font-size:8px;font-weight:900;color:#2f4a22;
+  padding:3px 7px;border-radius:999px;
+  background:#dcecc8;border:1px solid #a8c48a;
+}
+.fx18-res-f{display:flex;justify-content:center;}
+
+/* =========================================================
+   六、宽屏（#app.is-full 是两列网格）
+   ========================================================= */
+#app.is-full .scene-body > .fx18-status,
+#app.is-full .scene-body > .fx18-relics,
+#app.is-full .scene-body > .fx18-fork,
+#app.is-full .scene-body > .fx18-start,
+#app.is-full .scene-body > .fx18-log{
+  grid-column:1/-1;
+}
+#app.is-full .fx18-choices{grid-template-columns:repeat(3,1fr);}
+#app.is-full .fx18-decks{grid-template-columns:repeat(4,1fr);}
+
+/* 极窄窗口：选项卡一行一个，避免文字被压成竖排 */
+@media (max-width: 380px){
+  .fx18-choices{grid-template-columns:1fr;}
+  .fx18-decks{grid-template-columns:1fr;}
+}
+
+/* =========================================================
+   七、与既有战斗面板的协调
+   ---------------------------------------------------------
+   敌人血条保持红（危险），我方改成青绿，低血转红。
+   之前两边都是红的，一眼看不出哪条是自己的。
+   ========================================================= */
+.fx17-me .fx17-hp i{background:linear-gradient(180deg,#7ee0b0,#3fa87c);}
+.fx17-me .fx17-hp.mid i{background:linear-gradient(180deg,#f2c25e,#c9922a);}
+.fx17-me .fx17-hp.low i{
+  background:linear-gradient(180deg,#f0705c,#c2321f);
+}
+
+/* 场景头的血量不换行，别被左边的层名挤下去
+   —— 顺带补一个漏掉的 display:flex：
+   .scene-head 本身是 flex 容器，但它里面那层 .scene-head-inner 一直没写
+   display，于是图标 / 标题 / 右侧信息三个块是竖着排的，头部白占三行。 */
+.scene-head-inner{
+  display:flex;align-items:center;gap:6px;flex:1;min-width:0;
+}
+.scene-head-inner .sh-main{flex:1;min-width:0;}
+.scene-head-inner .sh-r{flex:0 0 auto;white-space:nowrap;}
+.scene-head-inner .sh-d{
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+/* 「最深 N 层」这类文字跟副标题同字号，别继承成标题那么大 */
+.scene-head-inner .sh-r{
+  font-size:9px;font-weight:800;color:#8a7355;
+}
+/* 🕳️ 在米色底上只是个深色椭圆，像个脏点；垫个圆环让它读成「洞」 */
+.scene-head-inner .sh-em{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;flex:0 0 auto;
+  background:radial-gradient(circle at 40% 34%,#4a3d6e,#1b1329 74%);
+  border:1px solid #7b5cae;
+  box-shadow:inset 0 -2px 4px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.35);
+  font-size:12px;line-height:1;
+}
+
+/* 🕳️ 在深色底上几乎是黑的，垫一个浅色圆才认得出 */
+.fx18-big{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:40px;border-radius:50%;flex:0 0 auto;
+  background:radial-gradient(circle at 40% 35%,#5c4a86,#241a3a 70%);
+  border:1px solid #6d519c;box-shadow:inset 0 0 10px rgba(160,120,220,.4);
+  font-size:20px;
+}
+
+/* 营火 / 宝箱的选项条：左侧加一道色条，一眼分清可点与不可点 */
+.fx18-opt{border-left:3px solid #b99b6a;}
+.fx18-opt.risky{border-left-color:#a8603a;}
+.fx18-opt.off{border-left-color:#b0a898;}
+
+/* 多敌人时点一下换目标：金边 + 轻微上浮，不改变布局 */
+.fx17-foe.fx18-picked{
+  box-shadow:0 0 0 2px #ffd98a, 0 0 12px rgba(255,200,110,.45);
+  border-radius:10px;
+  cursor:pointer;
+}
+.fx18-picked .fx17-foe-n b{color:#ffe8b0;}
+
+/* 流派卡：说明统一三行高，避免四张卡高低不齐 */
+.fx18-deck em{
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;
+  overflow:hidden;min-height:31px;
+}
+
+/* 开始卡的圆形标记：用箭头而不是 emoji —— 🕳️/🕯️ 在深紫底上认不出来 */
+.fx18-big{
+  font-size:22px;font-weight:900;color:#ffd98a;
+  line-height:1;text-shadow:0 2px 4px rgba(0,0,0,.6);
+}

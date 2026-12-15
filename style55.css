@@ -1,0 +1,14 @@
+/* FX5.5 常客来信：准备页静态排布 */
+
+.fx55-card{margin-top:8px;border-left:3px solid #8a6d1f;}
+.fx55-tease{font-size:12px;color:#5b5266;margin:6px 0;}
+.fx55-detail{display:none;margin:6px 0 8px;}
+.fx55-card.fx55-open .fx55-detail{display:block;}
+.fx55-card.fx55-open .fx55-tease{display:none;}
+.fx55-day{font-size:11px;color:#8a6d1f;}
+.fx55-title{font-size:12px;font-weight:bold;color:#6b5410;margin:4px 0;}
+.fx55-body{font-size:12px;line-height:1.7;color:#5b5266;}
+.fx55-btns{margin-top:6px;}
+.fx55-act-fold{display:none;}
+.fx55-card.fx55-open .fx55-act-fold{display:block;}
+.fx55-card.fx55-open .fx55-act-open{display:none;}

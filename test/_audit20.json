@@ -1,0 +1,827 @@
+[
+  {
+    "w": 456,
+    "state": "scene:social",
+    "issues": [
+      {
+        "img": "img.fx17-face-img.is-ready",
+        "src": "caibao_god.png",
+        "text": "✨",
+        "textEl": "i.fx17-face-em",
+        "ratio": 100,
+        "px": 627,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 456,
+    "state": "UI7.openTalk (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🌠 洛天依的那面墙",
+        "textEl": "div.card-t",
+        "ratio": 76,
+        "px": 1216,
+        "realCover": 1
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🕯️",
+        "textEl": "span",
+        "ratio": 58,
+        "px": 616,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "红布叠在柜子里，烛台擦得很亮。等你和谁走到 10 心、带上戒",
+        "textEl": "div",
+        "ratio": 7,
+        "px": 291,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "「我不怕你笑。人总得有个远远看着的东西。」",
+        "textEl": "div.sx-quote",
+        "ratio": 6,
+        "px": 138,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🌠",
+        "textEl": "div.tw-em",
+        "ratio": 13,
+        "px": 135,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "那面墙",
+        "textEl": "b",
+        "ratio": 11,
+        "px": 48,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 456,
+    "state": "UI7.openGossip (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🎩 村长晟轩",
+        "textEl": "div.card-t",
+        "ratio": 82,
+        "px": 854,
+        "realCover": 1
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "你坐。这事儿我憋挺久了，跟村务没关系，纯属闲话。",
+        "textEl": "div.gx-line",
+        "ratio": 27,
+        "px": 794,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 456,
+    "state": "UI7.openGuide (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "？？？",
+        "textEl": "b",
+        "ratio": 100,
+        "px": 324,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "还没讲到",
+        "textEl": "span",
+        "ratio": 100,
+        "px": 288,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "剧院",
+        "textEl": "span.tip-tag",
+        "ratio": 36,
+        "px": 52,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "地图",
+        "textEl": "span.tip-tag",
+        "ratio": 36,
+        "px": 52,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 456,
+    "state": "UI7.openTianyiWedding (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🌠 晟轩与洛天依",
+        "textEl": "b#pickerTitle",
+        "ratio": 62,
+        "px": 1091,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 456,
+    "state": "UI8.openJukebox (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.is-ready",
+        "src": "tianyi_face.png",
+        "text": "💍 婚礼台",
+        "textEl": "div.card-t",
+        "ratio": 75,
+        "px": 643,
+        "realCover": 1
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🎼",
+        "textEl": "span",
+        "ratio": 65,
+        "px": 581,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "星海点播台",
+        "textEl": "b",
+        "ratio": 53,
+        "px": 550,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "8 位歌姬 · 33 首曲子 · 已听过 0 首",
+        "textEl": "span",
+        "ratio": 27,
+        "px": 385,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 456,
+    "state": "UI8.openBook (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "还没点过",
+        "textEl": "span",
+        "ratio": 100,
+        "px": 288,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "？？？",
+        "textEl": "b",
+        "ratio": 64,
+        "px": 207,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "洛天依",
+        "textEl": "span.tip-tag",
+        "ratio": 57,
+        "px": 124,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 456,
+    "state": "UI10.openRecords (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "言和与墨清弦",
+        "textEl": "b",
+        "ratio": 78,
+        "px": 569,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "0/3 条",
+        "textEl": "span",
+        "ratio": 100,
+        "px": 257,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🎧",
+        "textEl": "span",
+        "ratio": 70,
+        "px": 151,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🥖",
+        "textEl": "span",
+        "ratio": 6,
+        "px": 13,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 456,
+    "state": "UI10.openCardShop (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "卡组 10/30 · 点卡牌移除。每爬一层会自动补一张。",
+        "textEl": "div.card-d",
+        "ratio": 29,
+        "px": 794,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🛒 整理卡组",
+        "textEl": "b#pickerTitle",
+        "ratio": 50,
+        "px": 648,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "⚔️ 打击",
+        "textEl": "button.fx-card-mini",
+        "ratio": 15,
+        "px": 62,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "✕",
+        "textEl": "button.fx-card-mini",
+        "ratio": 27,
+        "px": 32,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 456,
+    "state": "UI12.openRelations (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "程爽",
+        "textEl": "b",
+        "ratio": 80,
+        "px": 278,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "下一心：相处值还差 4 · 再相处 3 回 · 至少再隔 1",
+        "textEl": "span.fx15-rel-need",
+        "ratio": 9,
+        "px": 272,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🔧",
+        "textEl": "span.fx15-rel-em",
+        "ratio": 32,
+        "px": 168,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 456,
+    "state": "UI12.openFriends (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "晟轩聊到老朋友时，话会慢慢多起来。已能聊到 3/12 段。",
+        "textEl": "div.card-d",
+        "ratio": 26,
+        "px": 794,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "凌晨三点那笔",
+        "textEl": "div.art-rel-name",
+        "ratio": 49,
+        "px": 538,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 456,
+    "state": "UI16.openCardPick (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "造成 6 点伤害。",
+        "textEl": "span.fx19-p-d",
+        "ratio": 100,
+        "px": 437,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "打击",
+        "textEl": "b",
+        "ratio": 100,
+        "px": 216,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "⚔️",
+        "textEl": "span.fx19-p-em",
+        "ratio": 25,
+        "px": 78,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 980,
+    "state": "scene:social",
+    "issues": [
+      {
+        "img": "img.fx17-face-img.is-ready",
+        "src": "caibao_god.png",
+        "text": "✨",
+        "textEl": "i.fx17-face-em",
+        "ratio": 100,
+        "px": 627,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 980,
+    "state": "UI5.openAtlas (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "宠物小屋",
+        "textEl": "div.atlas-t",
+        "ratio": 100,
+        "px": 634,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "领养、养成、产出与宠物秀",
+        "textEl": "div.atlas-d",
+        "ratio": 39,
+        "px": 568,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🐾",
+        "textEl": "span.atlas-em",
+        "ratio": 44,
+        "px": 207,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 980,
+    "state": "UI7.openTalk (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🌠 洛天依的那面墙",
+        "textEl": "div.card-t",
+        "ratio": 76,
+        "px": 1216,
+        "realCover": 1
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🌠",
+        "textEl": "div.tw-em",
+        "ratio": 43,
+        "px": 458,
+        "realCover": 1
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "那面墙",
+        "textEl": "b",
+        "ratio": 74,
+        "px": 315,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🕯️",
+        "textEl": "span",
+        "ratio": 28,
+        "px": 293,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "「我不怕你笑。人总得有个远远看着的东西。」",
+        "textEl": "div.sx-quote",
+        "ratio": 9,
+        "px": 204,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 980,
+    "state": "UI7.openGossip (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🌠 洛天依的那面墙",
+        "textEl": "div.card-t",
+        "ratio": 54,
+        "px": 854,
+        "realCover": 1
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🕯️",
+        "textEl": "span",
+        "ratio": 13,
+        "px": 133,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🌠",
+        "textEl": "div.tw-em",
+        "ratio": 9,
+        "px": 91,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 980,
+    "state": "UI7.openGuide (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "？？？",
+        "textEl": "b",
+        "ratio": 100,
+        "px": 324,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "还没讲到",
+        "textEl": "span",
+        "ratio": 100,
+        "px": 288,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "剧院",
+        "textEl": "span.tip-tag",
+        "ratio": 36,
+        "px": 52,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "地图",
+        "textEl": "span.tip-tag",
+        "ratio": 36,
+        "px": 52,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 980,
+    "state": "UI7.openTianyiWedding (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🌠 晟轩与洛天依",
+        "textEl": "b#pickerTitle",
+        "ratio": 62,
+        "px": 1091,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 980,
+    "state": "UI8.openJukebox (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.is-ready",
+        "src": "tianyi_face.png",
+        "text": "💍 婚礼台",
+        "textEl": "div.card-t",
+        "ratio": 75,
+        "px": 643,
+        "realCover": 1
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🎼",
+        "textEl": "span",
+        "ratio": 65,
+        "px": 581,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "星海点播台",
+        "textEl": "b",
+        "ratio": 53,
+        "px": 550,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "8 位歌姬 · 33 首曲子 · 已听过 0 首",
+        "textEl": "span",
+        "ratio": 27,
+        "px": 385,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 980,
+    "state": "UI8.openBook (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "还没点过",
+        "textEl": "span",
+        "ratio": 100,
+        "px": 288,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "？？？",
+        "textEl": "b",
+        "ratio": 68,
+        "px": 220,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "洛天依",
+        "textEl": "span.tip-tag",
+        "ratio": 57,
+        "px": 124,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 980,
+    "state": "UI10.openRecords (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "言和与墨清弦",
+        "textEl": "b",
+        "ratio": 78,
+        "px": 569,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "0/3 条",
+        "textEl": "span",
+        "ratio": 100,
+        "px": 257,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🎧",
+        "textEl": "span",
+        "ratio": 70,
+        "px": 151,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🥖",
+        "textEl": "span",
+        "ratio": 8,
+        "px": 18,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 980,
+    "state": "UI10.openCardShop (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🛒 整理卡组",
+        "textEl": "b#pickerTitle",
+        "ratio": 71,
+        "px": 919,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "卡组 10/30 · 点卡牌移除。每爬一层会自动补一张。",
+        "textEl": "div.card-d",
+        "ratio": 10,
+        "px": 273,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 980,
+    "state": "UI12.openRelations (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "下一心：相处值还差 4 · 再相处 3 回 · 至少再隔 1",
+        "textEl": "span.fx15-rel-need",
+        "ratio": 10,
+        "px": 289,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "程爽",
+        "textEl": "b",
+        "ratio": 76,
+        "px": 267,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "🔧",
+        "textEl": "span.fx15-rel-em",
+        "ratio": 30,
+        "px": 159,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 980,
+    "state": "UI12.openFriends (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "晟轩聊到老朋友时，话会慢慢多起来。已能聊到 3/12 段。",
+        "textEl": "div.card-d",
+        "ratio": 26,
+        "px": 794,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "凌晨三点那笔",
+        "textEl": "div.art-rel-name",
+        "ratio": 49,
+        "px": 538,
+        "realCover": 0
+      }
+    ]
+  },
+  {
+    "w": 980,
+    "state": "UI16.openCardPick (ok)",
+    "issues": [
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "造成 6 点伤害。",
+        "textEl": "span.fx19-p-d",
+        "ratio": 100,
+        "px": 437,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "打击",
+        "textEl": "b",
+        "ratio": 100,
+        "px": 216,
+        "realCover": 0
+      },
+      {
+        "img": "img.dva-img.sx17-img.is-ready",
+        "src": "shengxuan_face.png",
+        "text": "⚔️",
+        "textEl": "span.fx19-p-em",
+        "ratio": 25,
+        "px": 78,
+        "realCover": 0
+      }
+    ]
+  }
+]

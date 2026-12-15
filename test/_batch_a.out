@@ -1,0 +1,290 @@
+
+{
+  "total": 30,
+  "illegal": 5,
+  "illegalList": [
+    {
+      "id": "A01.add_neg",
+      "before": 0,
+      "after": -5,
+      "threw": false,
+      "msg": "",
+      "illegal": true
+    },
+    {
+      "id": "A02.add_nan",
+      "before": -5,
+      "after": -4,
+      "threw": false,
+      "msg": "",
+      "illegal": true
+    },
+    {
+      "id": "A09.petcoins_nan",
+      "before": 30,
+      "after": null,
+      "threw": false,
+      "msg": "",
+      "illegal": true
+    },
+    {
+      "id": "A10.petcoins_big",
+      "before": 30,
+      "after": null,
+      "threw": false,
+      "msg": "",
+      "illegal": true
+    },
+    {
+      "id": "A25.skill_neg",
+      "before": 0,
+      "after": -1000000000,
+      "threw": false,
+      "msg": "",
+      "illegal": true
+    }
+  ],
+  "all": [
+    {
+      "id": "A01.add_neg",
+      "before": 0,
+      "after": -5,
+      "threw": false,
+      "msg": "",
+      "illegal": true
+    },
+    {
+      "id": "A02.add_nan",
+      "before": -5,
+      "after": -4,
+      "threw": false,
+      "msg": "",
+      "illegal": true
+    },
+    {
+      "id": "A03.add_str",
+      "before": -4,
+      "after": "-43",
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A04.take_gt",
+      "before": "-43",
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A05.take_neg",
+      "before": 0,
+      "after": 5,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A06.coins_nan",
+      "before": 150,
+      "after": 150,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A07.coins_neg",
+      "before": 150,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A08.coins_str",
+      "before": 150,
+      "after": 150,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A09.petcoins_nan",
+      "before": 30,
+      "after": null,
+      "threw": false,
+      "msg": "",
+      "illegal": true
+    },
+    {
+      "id": "A10.petcoins_big",
+      "before": 30,
+      "after": null,
+      "threw": false,
+      "msg": "",
+      "illegal": true
+    },
+    {
+      "id": "A11.buy_oob",
+      "before": 150,
+      "after": 150,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A12.buy_neg",
+      "before": 150,
+      "after": 150,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A13.cook_bad",
+      "before": 2,
+      "after": 2,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A14.eat_bad",
+      "before": 100,
+      "after": 100,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A15.bet_neg",
+      "before": 1,
+      "after": 1,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A16.bet_big",
+      "before": 20,
+      "after": 20,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A17.bet_nan",
+      "before": 1,
+      "after": 1,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A18.quest_check",
+      "before": 150,
+      "after": 150,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A19.ach_check",
+      "before": 150,
+      "after": 150,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A20.happy_nan",
+      "before": 50,
+      "after": 50,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A21.happy_neg",
+      "before": 50,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A22.happy_big",
+      "before": 0,
+      "after": 100,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A23.exp_nan",
+      "before": 0,
+      "after": 1,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A24.exp_neg",
+      "before": 1,
+      "after": 1,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A25.skill_neg",
+      "before": 0,
+      "after": -1000000000,
+      "threw": false,
+      "msg": "",
+      "illegal": true
+    },
+    {
+      "id": "A26.workshop_bad",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A27.weather_bad",
+      "before": "overcast",
+      "after": "overcast",
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A28.festival_bad",
+      "before": "",
+      "after": "",
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A29.visit_bad",
+      "before": "town",
+      "after": "town",
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "A30.bundle_bad",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    }
+  ]
+}
+CONSOLE_ERRORS=1

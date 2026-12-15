@@ -1,0 +1,1122 @@
+{
+  "files": {
+    "js/data34.js": {
+      "strings": 869,
+      "hard": 7,
+      "warn": 0,
+      "hardRows": [
+        {
+          "file": "js/data34.js",
+          "line": 564,
+          "kind": "dash",
+          "why": "破折号",
+          "text": "—— 商店街，上午 ——"
+        },
+        {
+          "file": "js/data34.js",
+          "line": 580,
+          "kind": "dash",
+          "why": "破折号",
+          "text": "—— 游戏厅，中午 ——"
+        },
+        {
+          "file": "js/data34.js",
+          "line": 592,
+          "kind": "dash",
+          "why": "破折号",
+          "text": "—— 咖啡店，午后 ——"
+        },
+        {
+          "file": "js/data34.js",
+          "line": 614,
+          "kind": "dash",
+          "why": "破折号",
+          "text": "—— 体验会现场，傍晚 ——"
+        },
+        {
+          "file": "js/data34.js",
+          "line": 621,
+          "kind": "dash",
+          "why": "破折号",
+          "text": "—— 回家路上，夜 ——"
+        },
+        {
+          "file": "js/data34.js",
+          "line": 631,
+          "kind": "dash",
+          "why": "破折号",
+          "text": "—— 回到家，夜 ——"
+        },
+        {
+          "file": "js/data34.js",
+          "line": 640,
+          "kind": "dash",
+          "why": "破折号",
+          "text": "—— 对战开始 ——"
+        }
+      ],
+      "warnRows": []
+    },
+    "js/data39.js": {
+      "strings": 600,
+      "hard": 1,
+      "warn": 0,
+      "hardRows": [
+        {
+          "file": "js/data39.js",
+          "line": 482,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "你 {a} : {b} 她"
+        }
+      ],
+      "warnRows": []
+    },
+    "js/data7.js": {
+      "strings": 563,
+      "hard": 28,
+      "warn": 0,
+      "hardRows": [
+        {
+          "file": "js/data7.js",
+          "line": 12,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "边角印着一行小字：唱到破音也没关系。"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 20,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "信封上没有邮戳，只有一行字：收件人，看得见舞台的人。"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 53,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她一直觉得自己不够亮，直到有人告诉她：不圆满的东西也会被人喜欢。"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 108,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她愣了一下，忽然笑得眼睛都弯了：「那我明天还唱。」"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 118,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她抬起头，眼睛有点红：「你、你别哄我。」可她把谱子合上了。"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 128,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她把手伸到雨里，又伸到你面前：「凉的。你试试。」"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 148,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她笑出声：「你？你先把调找着。」然后一句一句教你。"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 149,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她想了很久，轻轻说：「……也是。空着，也算一种唱法。」"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 191,
+          "kind": "dash",
+          "why": "破折号",
+          "text": "预备——起"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 215,
+          "kind": "dash",
+          "why": "破折号",
+          "text": "嘿咻——刚把音箱搬上去，别看我这样，力气很大的。"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 241,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她手一顿，节拍器还在响：「……你怎么知道。」"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 261,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她低头看着自己的脚尖：「那你要一直听。」"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 262,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "「记住」两个字她念了两遍，忽然笑了：「这活儿挺重，你别反悔。」"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 287,
+          "kind": "dash",
+          "why": "破折号",
+          "text": "可是最近，我唱歌的时候会想——他今天来了没有。"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 354,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她愣住，耳朵慢慢红了：「漩、漩涡是什么鬼形容。」可她没再碰那两束头发。"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 364,
+          "kind": "dash",
+          "why": "破折号",
+          "text": "「不用——」她话没说完，你已经出门了。回来时她坐在台阶上，一直在看门口。"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 374,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她背过身去，肩膀动了一下：「……那你可得一直当真。」"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 385,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她沉默了一会儿，说：「也好。总唱以前的，怪累的。」"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 391,
+          "kind": "dash",
+          "why": "破折号",
+          "text": "所以我就直说了——你真是个大笨蛋啊，笨到让我等了这么久。"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 395,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她被逗笑了，抬手抹了一把脸：「慢死了。面包都凉了。」"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 421,
+          "kind": "dash",
+          "why": "破折号",
+          "text": "她唱《世末歌者》时像变了一个人——那是她最怕也最想唱的一首。"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 473,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她松了口气，夹了一大筷子辣子鸡放进你碗里：「够意思。」"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 483,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她抬头看你，笑得很亮：「要得！就你这话中听。」"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 494,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她盯着你看了很久，忽然笑起来，眼睛却红了：「那我可得多唱两首。」"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 504,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她怔了怔，然后大声说：「那当然！」声音大得像在给自己壮胆。"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 599,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她愣了一下，很轻地笑了：「怎么分。咬开啊？」"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 618,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她沉默了很久，最后说：「有点累。」三个字，像卸下了什么。"
+        },
+        {
+          "file": "js/data7.js",
+          "line": 629,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她把头轻轻靠在椅背上，闭上眼：「那就好。」"
+        }
+      ],
+      "warnRows": []
+    },
+    "js/data10.js": {
+      "strings": 582,
+      "hard": 11,
+      "warn": 0,
+      "hardRows": [
+        {
+          "file": "js/data10.js",
+          "line": 31,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "夜巡的人写，井边静的时候能听见剧院那边报时，末尾总多一下，听着像从脚底下上来的。他数过三夜，三夜都是十三下。第四夜他去问剧院，值班簿上那天记的是十二下，还添了两个字：风大。"
+        },
+        {
+          "file": "js/data10.js",
+          "line": 44,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "那一声不属于任何曲目。指挥翻遍总谱说没有，乐师说排练时也没听见，坐在前排的人都说没在意。只有后排的人听得清清楚楚，而且各人说的时辰都一样。谱页边上一行小字：此处照旧，勿添。"
+        },
+        {
+          "file": "js/data10.js",
+          "line": 63,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "村里的婚礼都在村长家办，散场前照一张合影。人站两排，背景是那块红布，布角有点褪色，年年都挂同一个位置。扉页上写着一句：人到齐了再照。字迹是村长的，可他从不承认自己写过。"
+        },
+        {
+          "file": "js/data10.js",
+          "line": 81,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "有一年新郎特意把每个位置都排满，还请人按名单点了一遍。照片洗出来，两排之间还是空着半格，那人就站在空处，端着碗，笑得比谁都自然。清单上多出一行小字：备椅一把，未用。"
+        },
+        {
+          "file": "js/data10.js",
+          "line": 91,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "矿洞最深处的支巷里有一面墙，矿工管它叫计数墙，说早年记班次用，后来班次改了，墙就没人管了。班次簿最后一页写着一句：封巷，勿入。墨色比前面几页新，纸却和前面一样黄。"
+        },
+        {
+          "file": "js/data10.js",
+          "line": 97,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "有人清过一次，把墙上的正字按组数出来，顺手记在账本缝里。那年全村收成报上来，数目和墙上的差不多。他写了句巧合，又在下面补了半句：巧得有点整齐。后来那半句被人用纸片盖住了。"
+        },
+        {
+          "file": "js/data10.js",
+          "line": 103,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "有个孩子说他从没下过洞，只是那天在河边捡到一颗温热的鸡蛋，回家路上觉得手心痒。第三天他跟着大人路过巷口，隔着栅栏看见墙上多了一笔，正好一横。先生把这话录下来，注了一句：童言，姑存。"
+        },
+        {
+          "file": "js/data10.js",
+          "line": 156,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "「你听过就算。」晟轩往门外看了一眼，「村里每天送菜包，送到最后总多出一份，放在井台边上，第二天不见了，碗却是洗干净的，老周为鱼饵告过三回状，唯独这件事一次没提。我翻了十年的台账，那"
+        },
+        {
+          "file": "js/data10.js",
+          "line": 324,
+          "kind": "dash",
+          "why": "破折号",
+          "text": "「预备——起。哎，这回是我慢了。」"
+        },
+        {
+          "file": "js/data10.js",
+          "line": 455,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她站在篮子后面，两手贴着裙缝，报了自己一句：「我是菜包的到来，奉菜包之神的意思，来看看这里的土。」"
+        },
+        {
+          "file": "js/data10.js",
+          "line": 594,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "没人见过那位，村里却处处留着规矩：一天一个，趁热吃，碗要洗净。台账上那一栏写着已收，勿问，写了十年，笔迹换过几回。"
+        }
+      ],
+      "warnRows": []
+    },
+    "js/data12.js": {
+      "strings": 879,
+      "hard": 0,
+      "warn": 0,
+      "hardRows": [],
+      "warnRows": []
+    },
+    "js/data19.js": {
+      "strings": 427,
+      "hard": 9,
+      "warn": 0,
+      "hardRows": [
+        {
+          "file": "js/data19.js",
+          "line": 26,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "想问一句：明早你在不在。不在就算了。"
+        },
+        {
+          "file": "js/data19.js",
+          "line": 71,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "走了一段，她忽然问：「台下那些人，明天还记得吗。」"
+        },
+        {
+          "file": "js/data19.js",
+          "line": 89,
+          "kind": "dash",
+          "why": "破折号",
+          "text": "「嘿咻——今天不排练，我出来转转。你带路。」"
+        },
+        {
+          "file": "js/data19.js",
+          "line": 188,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她把窗闩推上，回头说：「走了。灯留着。」"
+        },
+        {
+          "file": "js/data19.js",
+          "line": 198,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "过了一会儿她才抬头：「可以走了。」"
+        },
+        {
+          "file": "js/data19.js",
+          "line": 225,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "走了半个坡，他把外套递过来：「风大，别客气。」"
+        },
+        {
+          "file": "js/data19.js",
+          "line": 295,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "过了一会儿她补一句：「……也没关系。明天还有。」"
+        },
+        {
+          "file": "js/data19.js",
+          "line": 547,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "门口的石头被挪开了，下面压着一张写歪的纸条：改天补。"
+        },
+        {
+          "file": "js/data19.js",
+          "line": 657,
+          "kind": "dash",
+          "why": "破折号",
+          "text": "「看了。为了帝皇——今天林场有事，改日。」"
+        }
+      ],
+      "warnRows": []
+    },
+    "js/data20.js": {
+      "strings": 195,
+      "hard": 18,
+      "warn": 0,
+      "hardRows": [
+        {
+          "file": "js/data20.js",
+          "line": 40,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "坡下有个岔口，两条路都通。她站住了，没抬头：「……走这边吗？」"
+        },
+        {
+          "file": "js/data20.js",
+          "line": 45,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "走了很久，她忽然开口：「跟着走，比问路容易。」"
+        },
+        {
+          "file": "js/data20.js",
+          "line": 64,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "回去的路上她提了两次：「下次我来。」"
+        },
+        {
+          "file": "js/data20.js",
+          "line": 82,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她先把脚从石台上放下来，才开口：「刚才那样，挺好的。」"
+        },
+        {
+          "file": "js/data20.js",
+          "line": 86,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她想了一会儿，才说：「累。」"
+        },
+        {
+          "file": "js/data20.js",
+          "line": 118,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她一直没说话，走到路口才说：「到了。」"
+        },
+        {
+          "file": "js/data20.js",
+          "line": 123,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "走了几步，又说：「……以后可能告诉你。」"
+        },
+        {
+          "file": "js/data20.js",
+          "line": 148,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "喝到一半忽然抬头：「你也喝一口。」"
+        },
+        {
+          "file": "js/data20.js",
+          "line": 170,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "灯一盏一盏亮起来。她忽然说：「这条街，我唱了三年。」"
+        },
+        {
+          "file": "js/data20.js",
+          "line": 187,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "走到一半，她停下来：「往哪边走？」"
+        },
+        {
+          "file": "js/data20.js",
+          "line": 223,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "「你走路没声音。」你说。对方想了想：「哦。」"
+        },
+        {
+          "file": "js/data20.js",
+          "line": 238,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "对方看着那条巷子，很久才说：「不干净。」"
+        },
+        {
+          "file": "js/data20.js",
+          "line": 255,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "走了几步，回头：「跟紧点。」"
+        },
+        {
+          "file": "js/data20.js",
+          "line": 270,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "走了几步回头：「今天的活不重，你要是有空……」"
+        },
+        {
+          "file": "js/data20.js",
+          "line": 291,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "对方笑出声：「你倒是想得开。」"
+        },
+        {
+          "file": "js/data20.js",
+          "line": 310,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "到了岔口，对方说：「就送到这儿。你往前走，我看着。」"
+        },
+        {
+          "file": "js/data20.js",
+          "line": 318,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "走了半程才说：「其实不顺。绕一点。」"
+        },
+        {
+          "file": "js/data20.js",
+          "line": 375,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "她等得有点久了，开口只剩一句：「走吧。」"
+        }
+      ],
+      "warnRows": []
+    },
+    "js/data48.js": {
+      "strings": 133,
+      "hard": 1,
+      "warn": 0,
+      "hardRows": [
+        {
+          "file": "js/data48.js",
+          "line": 118,
+          "kind": "colon",
+          "why": "冒号",
+          "text": "摊上摆着：{n}"
+        }
+      ],
+      "warnRows": []
+    }
+  },
+  "hard": 75,
+  "warn": 0,
+  "hardRows": [
+    {
+      "file": "js/data34.js",
+      "line": 564,
+      "kind": "dash",
+      "why": "破折号",
+      "text": "—— 商店街，上午 ——"
+    },
+    {
+      "file": "js/data34.js",
+      "line": 580,
+      "kind": "dash",
+      "why": "破折号",
+      "text": "—— 游戏厅，中午 ——"
+    },
+    {
+      "file": "js/data34.js",
+      "line": 592,
+      "kind": "dash",
+      "why": "破折号",
+      "text": "—— 咖啡店，午后 ——"
+    },
+    {
+      "file": "js/data34.js",
+      "line": 614,
+      "kind": "dash",
+      "why": "破折号",
+      "text": "—— 体验会现场，傍晚 ——"
+    },
+    {
+      "file": "js/data34.js",
+      "line": 621,
+      "kind": "dash",
+      "why": "破折号",
+      "text": "—— 回家路上，夜 ——"
+    },
+    {
+      "file": "js/data34.js",
+      "line": 631,
+      "kind": "dash",
+      "why": "破折号",
+      "text": "—— 回到家，夜 ——"
+    },
+    {
+      "file": "js/data34.js",
+      "line": 640,
+      "kind": "dash",
+      "why": "破折号",
+      "text": "—— 对战开始 ——"
+    },
+    {
+      "file": "js/data39.js",
+      "line": 482,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "你 {a} : {b} 她"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 12,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "边角印着一行小字：唱到破音也没关系。"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 20,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "信封上没有邮戳，只有一行字：收件人，看得见舞台的人。"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 53,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她一直觉得自己不够亮，直到有人告诉她：不圆满的东西也会被人喜欢。"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 108,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她愣了一下，忽然笑得眼睛都弯了：「那我明天还唱。」"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 118,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她抬起头，眼睛有点红：「你、你别哄我。」可她把谱子合上了。"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 128,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她把手伸到雨里，又伸到你面前：「凉的。你试试。」"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 148,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她笑出声：「你？你先把调找着。」然后一句一句教你。"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 149,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她想了很久，轻轻说：「……也是。空着，也算一种唱法。」"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 191,
+      "kind": "dash",
+      "why": "破折号",
+      "text": "预备——起"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 215,
+      "kind": "dash",
+      "why": "破折号",
+      "text": "嘿咻——刚把音箱搬上去，别看我这样，力气很大的。"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 241,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她手一顿，节拍器还在响：「……你怎么知道。」"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 261,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她低头看着自己的脚尖：「那你要一直听。」"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 262,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "「记住」两个字她念了两遍，忽然笑了：「这活儿挺重，你别反悔。」"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 287,
+      "kind": "dash",
+      "why": "破折号",
+      "text": "可是最近，我唱歌的时候会想——他今天来了没有。"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 354,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她愣住，耳朵慢慢红了：「漩、漩涡是什么鬼形容。」可她没再碰那两束头发。"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 364,
+      "kind": "dash",
+      "why": "破折号",
+      "text": "「不用——」她话没说完，你已经出门了。回来时她坐在台阶上，一直在看门口。"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 374,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她背过身去，肩膀动了一下：「……那你可得一直当真。」"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 385,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她沉默了一会儿，说：「也好。总唱以前的，怪累的。」"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 391,
+      "kind": "dash",
+      "why": "破折号",
+      "text": "所以我就直说了——你真是个大笨蛋啊，笨到让我等了这么久。"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 395,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她被逗笑了，抬手抹了一把脸：「慢死了。面包都凉了。」"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 421,
+      "kind": "dash",
+      "why": "破折号",
+      "text": "她唱《世末歌者》时像变了一个人——那是她最怕也最想唱的一首。"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 473,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她松了口气，夹了一大筷子辣子鸡放进你碗里：「够意思。」"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 483,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她抬头看你，笑得很亮：「要得！就你这话中听。」"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 494,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她盯着你看了很久，忽然笑起来，眼睛却红了：「那我可得多唱两首。」"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 504,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她怔了怔，然后大声说：「那当然！」声音大得像在给自己壮胆。"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 599,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她愣了一下，很轻地笑了：「怎么分。咬开啊？」"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 618,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她沉默了很久，最后说：「有点累。」三个字，像卸下了什么。"
+    },
+    {
+      "file": "js/data7.js",
+      "line": 629,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她把头轻轻靠在椅背上，闭上眼：「那就好。」"
+    },
+    {
+      "file": "js/data10.js",
+      "line": 31,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "夜巡的人写，井边静的时候能听见剧院那边报时，末尾总多一下，听着像从脚底下上来的。他数过三夜，三夜都是十三下。第四夜他去问剧院，值班簿上那天记的是十二下，还添了两个字：风大。"
+    },
+    {
+      "file": "js/data10.js",
+      "line": 44,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "那一声不属于任何曲目。指挥翻遍总谱说没有，乐师说排练时也没听见，坐在前排的人都说没在意。只有后排的人听得清清楚楚，而且各人说的时辰都一样。谱页边上一行小字：此处照旧，勿添。"
+    },
+    {
+      "file": "js/data10.js",
+      "line": 63,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "村里的婚礼都在村长家办，散场前照一张合影。人站两排，背景是那块红布，布角有点褪色，年年都挂同一个位置。扉页上写着一句：人到齐了再照。字迹是村长的，可他从不承认自己写过。"
+    },
+    {
+      "file": "js/data10.js",
+      "line": 81,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "有一年新郎特意把每个位置都排满，还请人按名单点了一遍。照片洗出来，两排之间还是空着半格，那人就站在空处，端着碗，笑得比谁都自然。清单上多出一行小字：备椅一把，未用。"
+    },
+    {
+      "file": "js/data10.js",
+      "line": 91,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "矿洞最深处的支巷里有一面墙，矿工管它叫计数墙，说早年记班次用，后来班次改了，墙就没人管了。班次簿最后一页写着一句：封巷，勿入。墨色比前面几页新，纸却和前面一样黄。"
+    },
+    {
+      "file": "js/data10.js",
+      "line": 97,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "有人清过一次，把墙上的正字按组数出来，顺手记在账本缝里。那年全村收成报上来，数目和墙上的差不多。他写了句巧合，又在下面补了半句：巧得有点整齐。后来那半句被人用纸片盖住了。"
+    },
+    {
+      "file": "js/data10.js",
+      "line": 103,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "有个孩子说他从没下过洞，只是那天在河边捡到一颗温热的鸡蛋，回家路上觉得手心痒。第三天他跟着大人路过巷口，隔着栅栏看见墙上多了一笔，正好一横。先生把这话录下来，注了一句：童言，姑存。"
+    },
+    {
+      "file": "js/data10.js",
+      "line": 156,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "「你听过就算。」晟轩往门外看了一眼，「村里每天送菜包，送到最后总多出一份，放在井台边上，第二天不见了，碗却是洗干净的，老周为鱼饵告过三回状，唯独这件事一次没提。我翻了十年的台账，那"
+    },
+    {
+      "file": "js/data10.js",
+      "line": 324,
+      "kind": "dash",
+      "why": "破折号",
+      "text": "「预备——起。哎，这回是我慢了。」"
+    },
+    {
+      "file": "js/data10.js",
+      "line": 455,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她站在篮子后面，两手贴着裙缝，报了自己一句：「我是菜包的到来，奉菜包之神的意思，来看看这里的土。」"
+    },
+    {
+      "file": "js/data10.js",
+      "line": 594,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "没人见过那位，村里却处处留着规矩：一天一个，趁热吃，碗要洗净。台账上那一栏写着已收，勿问，写了十年，笔迹换过几回。"
+    },
+    {
+      "file": "js/data19.js",
+      "line": 26,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "想问一句：明早你在不在。不在就算了。"
+    },
+    {
+      "file": "js/data19.js",
+      "line": 71,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "走了一段，她忽然问：「台下那些人，明天还记得吗。」"
+    },
+    {
+      "file": "js/data19.js",
+      "line": 89,
+      "kind": "dash",
+      "why": "破折号",
+      "text": "「嘿咻——今天不排练，我出来转转。你带路。」"
+    },
+    {
+      "file": "js/data19.js",
+      "line": 188,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她把窗闩推上，回头说：「走了。灯留着。」"
+    },
+    {
+      "file": "js/data19.js",
+      "line": 198,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "过了一会儿她才抬头：「可以走了。」"
+    },
+    {
+      "file": "js/data19.js",
+      "line": 225,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "走了半个坡，他把外套递过来：「风大，别客气。」"
+    },
+    {
+      "file": "js/data19.js",
+      "line": 295,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "过了一会儿她补一句：「……也没关系。明天还有。」"
+    },
+    {
+      "file": "js/data19.js",
+      "line": 547,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "门口的石头被挪开了，下面压着一张写歪的纸条：改天补。"
+    },
+    {
+      "file": "js/data19.js",
+      "line": 657,
+      "kind": "dash",
+      "why": "破折号",
+      "text": "「看了。为了帝皇——今天林场有事，改日。」"
+    },
+    {
+      "file": "js/data20.js",
+      "line": 40,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "坡下有个岔口，两条路都通。她站住了，没抬头：「……走这边吗？」"
+    },
+    {
+      "file": "js/data20.js",
+      "line": 45,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "走了很久，她忽然开口：「跟着走，比问路容易。」"
+    },
+    {
+      "file": "js/data20.js",
+      "line": 64,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "回去的路上她提了两次：「下次我来。」"
+    },
+    {
+      "file": "js/data20.js",
+      "line": 82,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她先把脚从石台上放下来，才开口：「刚才那样，挺好的。」"
+    },
+    {
+      "file": "js/data20.js",
+      "line": 86,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她想了一会儿，才说：「累。」"
+    },
+    {
+      "file": "js/data20.js",
+      "line": 118,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她一直没说话，走到路口才说：「到了。」"
+    },
+    {
+      "file": "js/data20.js",
+      "line": 123,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "走了几步，又说：「……以后可能告诉你。」"
+    },
+    {
+      "file": "js/data20.js",
+      "line": 148,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "喝到一半忽然抬头：「你也喝一口。」"
+    },
+    {
+      "file": "js/data20.js",
+      "line": 170,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "灯一盏一盏亮起来。她忽然说：「这条街，我唱了三年。」"
+    },
+    {
+      "file": "js/data20.js",
+      "line": 187,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "走到一半，她停下来：「往哪边走？」"
+    },
+    {
+      "file": "js/data20.js",
+      "line": 223,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "「你走路没声音。」你说。对方想了想：「哦。」"
+    },
+    {
+      "file": "js/data20.js",
+      "line": 238,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "对方看着那条巷子，很久才说：「不干净。」"
+    },
+    {
+      "file": "js/data20.js",
+      "line": 255,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "走了几步，回头：「跟紧点。」"
+    },
+    {
+      "file": "js/data20.js",
+      "line": 270,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "走了几步回头：「今天的活不重，你要是有空……」"
+    },
+    {
+      "file": "js/data20.js",
+      "line": 291,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "对方笑出声：「你倒是想得开。」"
+    },
+    {
+      "file": "js/data20.js",
+      "line": 310,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "到了岔口，对方说：「就送到这儿。你往前走，我看着。」"
+    },
+    {
+      "file": "js/data20.js",
+      "line": 318,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "走了半程才说：「其实不顺。绕一点。」"
+    },
+    {
+      "file": "js/data20.js",
+      "line": 375,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "她等得有点久了，开口只剩一句：「走吧。」"
+    },
+    {
+      "file": "js/data48.js",
+      "line": 118,
+      "kind": "colon",
+      "why": "冒号",
+      "text": "摊上摆着：{n}"
+    }
+  ],
+  "warnRows": []
+}

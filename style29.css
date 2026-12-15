@@ -1,0 +1,117 @@
+/* =========================================================
+   style29.css —— FX2.7 交易所 / 久留美 / 小地图 / 速卖卡
+   纯静态排版：无关键帧、无淡入淡出、无强制覆盖、无 transition:all
+   涨红跌绿沿用国内行情习惯
+   ========================================================= */
+
+/* 柜台 */
+.fx29-counter{ background:linear-gradient(180deg,#fff8ec,#f6e7cf); border-color:#e0c298; }
+.fx29-kurumi{ display:flex; gap:10px; align-items:flex-start; min-width:0; }
+.fx29-pt{ flex:none; width:96px; max-width:32%; overflow:hidden; border-radius:8px; }
+.fx29-pt .dva-img,.fx29-pt img,.fx29-pt .art-pt-img{ display:block; width:100%; height:auto; }
+.fx29-pt-fallback{ display:flex; align-items:center; justify-content:center;
+  height:130px; font-size:42px; background:#f6e7cf; border-radius:8px; }
+.fx29-kmain{ min-width:0; flex:1; }
+.fx29-kname{ font-weight:700; color:#6b4423; font-size:14px; display:flex;
+  flex-wrap:wrap; gap:6px; align-items:center; }
+.fx29-badge{ display:inline-block; font-size:11px; font-weight:400; color:#a3537b;
+  background:#fbe9f1; border:1px solid #eab8cf; border-radius:10px; padding:1px 7px; }
+.fx29-kbio{ font-size:11px; line-height:1.6; color:#7d6248; margin-top:5px; }
+.fx29-kline{ font-size:12px; line-height:1.7; color:#4a3524; margin-top:7px;
+  background:#fffaf1; border-left:3px solid #d9578e; padding:6px 8px; border-radius:0 6px 6px 0; }
+.fx29-btns{ display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+.fx29-btns .btn-s{ font-size:11px; padding:4px 9px; }
+
+/* 首次登门 */
+.fx29-first{ display:flex; flex-direction:column; gap:10px; }
+.fx29-first-pt{ width:150px; max-width:52%; margin:0 auto; overflow:hidden; border-radius:10px; }
+.fx29-first-pt .dva-img,.fx29-first-pt img{ display:block; width:100%; height:auto; }
+.fx29-first-lines p{ margin:0 0 8px; font-size:13px; line-height:1.85; color:#4a3524; }
+.fx29-first-foot{ font-size:11px; color:#8a6a4c; border-top:1px solid #ecd9b8; padding-top:7px; }
+
+/* 对话 */
+.fx29-talk{ display:flex; flex-direction:column; gap:9px; }
+.fx29-talk-pt{ width:132px; max-width:48%; margin:0 auto; overflow:hidden; border-radius:9px; }
+.fx29-talk-pt .dva-img,.fx29-talk-pt img{ display:block; width:100%; height:auto; }
+.fx29-talk-line{ font-size:13px; line-height:1.85; color:#4a3524;
+  background:#fffaf1; border-left:3px solid #d9578e; padding:8px 10px; border-radius:0 7px 7px 0; }
+.fx29-topics{ display:flex; flex-wrap:wrap; gap:5px; }
+.fx29-topics .btn-s{ font-size:11px; }
+.fx29-topics-back{ width:100%; margin-top:3px; }
+
+/* 盘面概览 */
+.fx29-overview{ border-color:#e0c298; }
+.fx29-news{ font-size:12px; line-height:1.7; color:#6b553f; margin:3px 0 9px; }
+.fx29-stats{ display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+.fx29-stats>div{ background:#fffaf1; border:1px solid #ecd9b8; border-radius:7px;
+  padding:5px 7px; display:flex; flex-direction:column; min-width:0; }
+.fx29-stats span{ font-size:10px; color:#9b7d5e; }
+.fx29-stats b{ font-size:13px; color:#5c3f27; }
+
+/* 涨跌：国内习惯 红涨绿跌 */
+.fx29-overview .up,.fx29-positions .up,.fx29-log .up,.fx29-quotes .up{ color:#c0392b; }
+.fx29-overview .down,.fx29-positions .down,.fx29-log .down,.fx29-quotes .down{ color:#1e8449; }
+.fx29-quotes .flat{ color:#9b7d5e; }
+
+/* 数量 */
+.fx29-qty{ display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin:7px 0; }
+.fx29-qty .card-d{ margin-right:3px; }
+
+/* 行情表 */
+.fx29-quotes .fx29-row{ border:1px solid #ecd9b8; background:#fffdf8; border-radius:8px;
+  padding:7px 8px; margin-bottom:6px; min-width:0; }
+.fx29-rhead{ display:flex; gap:8px; align-items:flex-start; min-width:0; }
+.fx29-rem{ font-size:19px; flex:none; }
+.fx29-rmain{ flex:1; min-width:0; }
+.fx29-rt{ font-size:13px; font-weight:700; color:#5c3f27; }
+.fx29-sym{ font-size:10px; font-weight:400; color:#a98a68; margin-left:3px; }
+.fx29-rd{ font-size:10px; color:#9b7d5e; line-height:1.5; margin-top:2px; }
+.fx29-rprice{ text-align:right; flex:none; display:flex; flex-direction:column; }
+.fx29-rprice b{ font-size:14px; color:#4a3524; }
+.fx29-rprice span{ font-size:11px; font-weight:700; }
+.fx29-spark{ font-family:monospace; font-size:13px; letter-spacing:1px;
+  margin:5px 0 2px; text-align:center; background:#fbf3e6; border-radius:4px; padding:1px 0; }
+.fx29-rfoot{ display:flex; flex-wrap:wrap; gap:5px; align-items:center; justify-content:space-between; }
+.fx29-rfoot .btn-s{ font-size:11px; padding:3px 8px; }
+
+/* 持仓 / 成交单 */
+.fx29-pos{ display:flex; gap:6px; align-items:center; flex-wrap:wrap;
+  font-size:12px; padding:4px 0; border-bottom:1px dashed #ecd9b8; }
+.fx29-pos:last-child{ border-bottom:0; }
+.fx29-logrow{ font-size:11px; color:#6b553f; padding:3px 0; }
+
+/* 小地图 */
+.fx29-map{ display:flex; flex-direction:column; gap:7px; }
+.fx29-map-search input{ width:100%; box-sizing:border-box; font-size:13px;
+  padding:8px 10px; border:1px solid #d9bd95; border-radius:8px;
+  background:#fffdf8; color:#4a3524; outline:none; }
+.fx29-map-search input:focus{ border-color:#d9578e; }
+.fx29-map-list{ display:flex; flex-direction:column; gap:5px; max-height:340px; overflow-y:auto; }
+.fx29-map-item{ display:flex; gap:8px; align-items:center; width:100%; text-align:left;
+  background:#fffdf8; border:1px solid #ecd9b8; border-radius:8px; padding:7px 9px; }
+.fx29-map-item.locked{ background:#f2ece2; color:#9b7d5e; }
+.fx29-map-em{ font-size:18px; flex:none; }
+.fx29-map-main{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.fx29-map-main b{ font-size:12px; color:#5c3f27; }
+.fx29-map-go{ color:#b08b62; flex:none; }
+.fx29-map-empty{ font-size:12px; color:#9b7d5e; padding:12px 4px; }
+.fx29-chip{ background:#fbe9f1; border-color:#eab8cf; color:#a3537b; }
+
+/* 背包速卖 */
+.fx29-bag{ border-color:#e0c298; }
+.fx29-bag-row{ display:flex; gap:6px; align-items:center; padding:4px 0;
+  border-bottom:1px dashed #ecd9b8; min-width:0; }
+.fx29-bag-row:last-of-type{ border-bottom:0; }
+.fx29-bag-em{ font-size:16px; flex:none; }
+.fx29-bag-name{ flex:1; min-width:0; font-size:12px; color:#5c3f27; }
+.fx29-bag-row .card-d{ font-size:10px; flex:none; }
+.fx29-bag-row .btn-s{ font-size:11px; padding:3px 8px; flex:none; }
+.fx29-bag-foot{ margin-top:7px; }
+
+/* 赌场说明 */
+.fx29-cas-note{ border-color:#e0c298; margin-top:7px; }
+
+/* 搜索结果下面接回原来的完整图鉴 */
+.fx29-atlas-sep{ margin:10px 0 5px; padding-top:8px; border-top:1px solid #ecd9b8;
+  font-size:12px; font-weight:700; color:#8a6844; }
+.fx29-atlas .atlas-group{ margin-top:7px; }

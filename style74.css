@@ -1,0 +1,8 @@
+/* FX7.4 伴侣模式重心与修复 —— 纯静态样式，零动效属性 */
+
+/* 伴侣舞台打开后内容变高：允许专注页内部滚动，避免下方预设/统计被挤出看不见 */
+#page-focus.fx74-mate-open{overflow-y:auto;}
+
+/* 彩蛋恋人用七海立绘头像，嵌进既有头像框，保持尺寸一致 */
+.fx74-egg{overflow:hidden;padding:0;background:#fff6e2;}
+.fx74-egg-img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;}

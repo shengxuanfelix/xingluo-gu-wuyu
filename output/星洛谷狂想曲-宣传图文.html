@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星洛谷狂想曲 · 山谷物语</title>
+<style>
+  :root{
+    --paper:#FFF9EC; --cream:#F3E4C4; --wood:#8A5A35; --deep:#4A3018;
+    --green:#6FA34A; --sky:#8FB8D0; --soft:#6A5238; --rose:#B5586B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    background:var(--cream); color:var(--deep); line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+
+  header{
+    text-align:center; padding:64px 20px 48px;
+    background:linear-gradient(180deg,#F7EAD0 0%,var(--cream) 100%);
+    border-bottom:2px solid rgba(138,90,53,.25);
+  }
+  .kicker{
+    display:inline-block; font-size:13px; letter-spacing:.32em; color:var(--wood);
+    border:1px solid rgba(138,90,53,.4); border-radius:999px; padding:5px 18px; margin-bottom:22px;
+  }
+  h1{font-size:clamp(34px,6vw,58px); line-height:1.2; letter-spacing:.04em; margin-bottom:16px}
+  h1 .sub{display:block;font-size:.42em;letter-spacing:.3em;color:var(--wood);margin-top:14px;font-weight:500}
+  .lede{max-width:680px;margin:0 auto;color:var(--soft);font-size:16px}
+  .meta{margin-top:26px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .meta span{
+    background:var(--paper); border:1px solid rgba(138,90,53,.28);
+    border-radius:999px;padding:7px 18px;font-size:13px;color:var(--wood)
+  }
+
+  .section-t{text-align:center;margin:56px 0 30px}
+  .section-t h2{font-size:26px;letter-spacing:.08em}
+  .section-t p{color:var(--soft);font-size:14px;margin-top:8px}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px}
+  .card{
+    background:var(--paper); border:1px solid rgba(138,90,53,.25);
+    border-radius:16px; overflow:hidden;
+    box-shadow:0 6px 18px rgba(74,48,24,.08);
+    display:flex; flex-direction:column;
+  }
+  .shot{display:block;width:100%;height:auto;background:var(--cream)}
+  .body{padding:22px 24px 26px;flex:1;display:flex;flex-direction:column}
+  .no{font-size:12px;letter-spacing:.2em;color:var(--green);font-weight:700;margin-bottom:8px}
+  .card.feature .no{color:var(--rose)}
+  .body h3{font-size:21px;line-height:1.35;margin-bottom:12px}
+  .body p{color:var(--soft);font-size:14.5px;margin-bottom:8px}
+  .tags{margin-top:auto;padding-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+  .tags i{
+    font-style:normal;font-size:12px;color:var(--wood);
+    background:var(--cream);border-radius:6px;padding:3px 10px
+  }
+
+  .end{
+    margin-top:60px;padding:40px 24px;text-align:center;
+    background:var(--paper);border:1px solid rgba(138,90,53,.25);border-radius:16px
+  }
+  .end h2{font-size:24px;margin-bottom:12px}
+  .end p{color:var(--soft);font-size:15px;max-width:560px;margin:0 auto}
+  footer{text-align:center;margin-top:34px;color:var(--soft);font-size:12px;letter-spacing:.1em}
+
+  @media(max-width:760px){
+    .grid{grid-template-columns:1fr;gap:22px}
+    header{padding:44px 16px 36px}
+    .wrap{padding:0 14px 60px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="kicker">桌面小窗 · 山谷物语</span>
+  <h1>星洛谷狂想曲<span class="sub">把日子过成一片山谷</span></h1>
+  <p class="lede">种地、炒股、下深渊、听歌，也可以坐下来专注二十五分钟。山谷不赶人，事情一件件做，日子一天天过。</p>
+  <div class="meta">
+    <span>📈 证券交易</span><span>🕳️ 谷底深渊</span><span>💞 相处恋爱</span><span>🎤 虚拟歌姬</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="section-t">
+    <h2>山谷里的四件大事</h2>
+    <p>炒股、下深渊、谈恋爱、听演唱会——日子远不止种地</p>
+  </div>
+
+  <div class="grid">
+
+    <article class="card feature">
+      <img class="shot" src="promo/05-exchange.png" alt="证券交易所：实时行情与涨跌榜">
+      <div class="body">
+        <div class="no">01 / 股票系统</div>
+        <h3>山谷也有自己的股市</h3>
+        <p>柜台每三秒跳一次价，山谷综合指数就挂在最上面。星海文娱涨了两个点，矿脉联合跌了一个半——买哪只，看你自己。</p>
+        <p>今日快讯跟着行情走。赚了别谢我，赔了也别赖我，柜台后面那位就这么说。</p>
+        <div class="tags"><i>实时行情</i><i>涨跌榜</i><i>今日快讯</i></div>
+      </div>
+    </article>
+
+    <article class="card feature">
+      <img class="shot" src="promo/06-abyss.png" alt="谷底深渊：第十二层回音阶与下潜入口">
+      <div class="body">
+        <div class="no">02 / 深渊系统</div>
+        <h3>带一副牌，往谷底走</h3>
+        <p>谷底深渊是第七处地方，不算在山谷里。石阶往下数，数到后来没人再数；提灯只照脚下三格，再远就是黑的。</p>
+        <p>十二层，一层一个样。带卡牌下潜，回合外攒装备，回合内组卡组——每往下一层，牌都得重新想。</p>
+        <div class="tags"><i>卡牌构筑</i><i>十二层</i><i>回音阶</i></div>
+      </div>
+    </article>
+
+    <article class="card feature">
+      <img class="shot" src="promo/08-relations.png" alt="关系面板：可攻略角色的相处进度">
+      <div class="body">
+        <div class="no">03 / 恋爱系统</div>
+        <h3>一颗心，要慢慢攒</h3>
+        <p>关系面板里列着山谷里的人。相处值、今天聊过几次、下一颗心还差什么，都写得很清楚。</p>
+        <p>一次相处攒四次，中间至少隔一天，还得聊上三回才算。一天送再多东西也换不来耐心——急不得。</p>
+        <div class="tags"><i>相处进度</i><i>好感度</i><i>告白结婚</i></div>
+      </div>
+    </article>
+
+    <article class="card feature">
+      <img class="shot" src="promo/07-theatre.png" alt="星海剧院：八位虚拟歌姬与幸福指数">
+      <div class="body">
+        <div class="no">04 / 虚拟歌姬</div>
+        <h3>八位歌姬，只在剧院见</h3>
+        <p>星海剧院有八位虚拟歌姬，只在这里演出和相识。今日舞台写着洛天依的曲目，点一下就能听她唱。</p>
+        <p>幸福指数跟着相处涨——听一场、和伴侣待一会儿、出去走走，数字都会动。一个人闷头干活，它会慢慢掉。</p>
+        <div class="tags"><i>八位歌姬</i><i>今日舞台</i><i>幸福指数</i></div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="section-t">
+    <h2>山谷里的日常</h2>
+    <p>大事之外，还有一堆小事可以慢慢做</p>
+  </div>
+
+  <div class="grid">
+
+    <article class="card">
+      <img class="shot" src="promo/01-farm.png" alt="农场页面：十块田地、种子栏与订单条">
+      <div class="body">
+        <div class="no">05 / 农场</div>
+        <h3>十块田，从空地到收获</h3>
+        <p>点一下翻土，再点一下下种。作物按自己的时间长大，熟了会亮起来。订单条一直挂在顶上，做成一单就往前走一格。</p>
+        <p>底下的种子栏随手切换，卖作物、睡一觉都在一屏里，不用翻菜单。</p>
+        <div class="tags"><i>种植</i><i>订单</i><i>自动出售</i></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="shot" src="promo/03-focus.png" alt="专注页面：木质番茄钟圆环与开始按钮">
+      <div class="body">
+        <div class="no">06 / 专注</div>
+        <h3>认真二十五分钟，田里也有回报</h3>
+        <p>圆环慢慢走完一圈，就是一个番茄。想换节奏也能改成计时器，时间自己定。</p>
+        <p>完成一个番茄，作物跟着长一截。走神的时候，山谷还在替你记着这一段时间。</p>
+        <div class="tags"><i>番茄钟</i><i>自定义计时</i><i>专注奖励</i></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="shot" src="promo/02-world-mine.png" alt="矿洞页面：体力、矿脉分层与挖一挖按钮">
+      <div class="body">
+        <div class="no">07 / 矿洞</div>
+        <h3>往深处挖，一层一层换东西</h3>
+        <p>每挖一次掉体力，带回两三种材料。浅层出铜矿、煤和木头，往下走才见得到铁矿石和古物。</p>
+        <p>挖上来的东西能卖，也能熔成锭，拿去打造工具。</p>
+        <div class="tags"><i>采集</i><i>分层矿脉</i><i>古物</i></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="shot" src="promo/02-world-cellar.png" alt="酒窖页面：空酒桶与入桶按钮">
+      <div class="body">
+        <div class="no">08 / 酒窖</div>
+        <h3>酿好了别急着收</h3>
+        <p>把作物放进桶里，等它自己发酵。到点能收，再放一倍时间出银质，三倍出金质，卖价跟着涨。</p>
+        <p>桶位有限，什么时候收、什么时候腾出来，慢慢就有自己的节奏。</p>
+        <div class="tags"><i>酿造</i><i>陈酿品质</i><i>溢价收购</i></div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="end">
+    <h2>山谷不用赶，慢慢走就好</h2>
+    <p>这是一只住在桌面角落的小窗。炒股、下深渊、听歌、谈恋爱，都能在干活间隙顺手做一点。关掉它也还在，回来时日子接着过。</p>
+  </div>
+
+  <footer>星洛谷狂想曲 · 山谷物语</footer>
+</div>
+
+</body>
+</html>

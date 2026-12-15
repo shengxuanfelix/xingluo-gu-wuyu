@@ -1,0 +1,87 @@
+
+DIAG40_RESULT={
+  "bugs": [
+    {
+      "id": "ECON.intradayArbitrage",
+      "extra": {
+        "sym": "DEEP",
+        "i": 0,
+        "j": 54,
+        "buy": 153.22,
+        "sell": 184.08,
+        "gain": 0.201409737632163,
+        "trade": {
+          "buyOk": true,
+          "sellOk": true,
+          "net": 704.2,
+          "maxTrades": 30
+        }
+      }
+    },
+    {
+      "id": "ECON.nonFiniteCoins.NaN",
+      "extra": {
+        "before": "NaN",
+        "after": "NaN",
+        "threw": false,
+        "res": true
+      }
+    },
+    {
+      "id": "ECON.nonFiniteCoins.Infinity",
+      "extra": {
+        "before": "Infinity",
+        "after": "Infinity",
+        "threw": false,
+        "res": true
+      }
+    },
+    {
+      "id": "ECON.nonFiniteCoins.string",
+      "extra": {
+        "before": "oops",
+        "after": "oops260.39",
+        "threw": false,
+        "res": true
+      }
+    }
+  ],
+  "info": {
+    "arb": {
+      "sym": "DEEP",
+      "i": 0,
+      "j": 54,
+      "buy": 153.22,
+      "sell": 184.08,
+      "gain": 0.201409737632163,
+      "trade": {
+        "buyOk": true,
+        "sellOk": true,
+        "net": 704.2,
+        "maxTrades": 30
+      }
+    },
+    "dividendCoins": 1000,
+    "abyss": {
+      "startStep": 1,
+      "hp": 80,
+      "stalled": 39,
+      "after": {
+        "badHp": 0,
+        "threw": 0,
+        "step": 1
+      }
+    },
+    "nanami": {
+      "ev": true,
+      "life": false,
+      "ann": false,
+      "evList": 12,
+      "lifeList": 12,
+      "annivList": 3
+    },
+    "unregisteredActs": 12
+  },
+  "consoleErrors": []
+}
+DIAG40_SUMMARY bugs=4 consoleErrors=0

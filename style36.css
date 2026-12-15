@@ -1,0 +1,35 @@
+/* =========================================================
+   style36.css —— FX3.4 更远的地方
+   纪律：无 !important、无 @keyframes、无 animation、无 transition、
+        无 transform、无 opacity、无 is-full。类名统一 fx36- 前缀。
+   ========================================================= */
+
+.fx36-region, .fx36-abyss { margin-top: 8px; }
+
+.fx36-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 6px; margin-top: 8px;
+}
+
+.fx36-miles { display: flex; flex-direction: column; gap: 4px; margin: 5px 0; }
+
+.fx36-mile {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; padding: 5px 7px; border-radius: 6px;
+  background: #f3efe6; color: #6b6152;
+  border: 1px solid #ded4c2;
+}
+.fx36-mile span:first-child { flex: 0 0 auto; min-width: 58px; color: #4a4133; }
+.fx36-mile .card-d { flex: 1 1 auto; min-width: 0; }
+.fx36-mile span:last-child { flex: 0 0 auto; font-size: 11px; }
+
+.fx36-mile.done {
+  background: #eef4e8; border-color: #c9d9bd; color: #3b5230;
+}
+.fx36-mile.done span:first-child { color: #33612a; }
+.fx36-mile .on { color: #33612a; }
+
+@media (max-width: 420px) {
+  .fx36-mile { font-size: 11px; }
+  .fx36-mile span:first-child { min-width: 50px; }
+}

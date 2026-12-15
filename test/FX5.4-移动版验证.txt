@@ -1,0 +1,17 @@
+FX5.4 移动版验证　2026-11-17
+
+mobile/build.py 重建 www：232 files / 232 precache entries，cache=xingluogu-mobile-cb0e8b86ce1e
+FX5.4 四层 data54/world54/ui54/style54 均已进 mobile/www/
+
+mobile/verify.js 六视口结果：
+  MOBILE_VERIFY PASS=377 FAIL=0
+
+视口覆盖：手机竖屏 / 手机横屏 / 全屏开 / 全屏关 / 平板竖屏 / 平板横屏
+（各视口的 scale、rect、viewport、device、orient、full、locked、saveLen 均正常，详见运行输出）
+
+本版新增静态断言全部通过：
+  fx54DataModule / fx54WorldModule / fx54UiModule / fx54StyleIsolated / fx54Order / fx54BuildFile
+  fx54Version / fx54Loaded / fx54Sanitize
+
+APK：13,165,792 B / 条目 246 / assets/www 234 / versionCode 540 / versionName 5.4.0
+签名 v1/v2/v3 校验随构建脚本通过（本机无 adb，未做真机运行验证）

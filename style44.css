@@ -1,0 +1,88 @@
+/* =========================================================
+   style44.css —— FX4.4「图鉴里程碑」
+   最后一张样式表。纯静态：无强制标记、无关键帧、无入场淡入、
+   无动效、无位移，也不碰桌面全屏规则。
+   颜色沿用柜台的暖木与米纸，不另起一套。
+   ========================================================= */
+
+.fx44-strip {
+  margin: 0 0 10px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fdf7ec;
+  border: 1px solid #e6d6bd;
+  border-left: 3px solid #b98b52;
+}
+
+.fx44-hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fx44-t {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6b4f2c;
+}
+
+.fx44-pct {
+  font-size: 13px;
+  font-weight: 700;
+  color: #8a6234;
+  font-variant-numeric: tabular-nums;
+}
+
+.fx44-track {
+  margin-top: 6px;
+  height: 7px;
+  border-radius: 4px;
+  background: #efe2cc;
+  overflow: hidden;
+}
+
+.fx44-fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: #c79a5e;
+}
+
+.fx44-chips {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.fx44-chip {
+  font-size: 11px;
+  line-height: 18px;
+  padding: 0 7px;
+  border-radius: 9px;
+  color: #9a8570;
+  background: #f5ecdd;
+  font-variant-numeric: tabular-nums;
+}
+
+.fx44-chip.on {
+  color: #5f7a3e;
+  background: #e8f1d8;
+}
+
+.fx44-hint {
+  margin-top: 7px;
+  font-size: 11px;
+  color: #9a8570;
+}
+
+.fx44-note {
+  margin-top: 7px;
+}
+
+.fx44-line {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #6b4f2c;
+}

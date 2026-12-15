@@ -1,0 +1,233 @@
+regression     TOTAL=67   PASS=67   FAIL=0   
+regression6    TOTAL=     PASS=49   FAIL=0   
+regression7    TOTAL=83   PASS=83   FAIL=0   CONSOLE_ERRORS=0
+regression8    TOTAL=94   PASS=94   FAIL=0   CONSOLE_ERRORS=0
+regression9    TOTAL=67   PASS=67   FAIL=0   CONSOLE_ERRORS=0
+regression10   TOTAL=46   PASS=46   FAIL=0   CONSOLE_ERRORS=0
+regression11   TOTAL=44   PASS=44   FAIL=0   CONSOLE_ERRORS=0
+regression12   TOTAL=66   PASS=66   FAIL=0   CONSOLE_ERRORS=0
+regression13   TOTAL=130  PASS=130  FAIL=0   CONSOLE_ERRORS=0
+regression15   TOTAL=157  PASS=157  FAIL=0   CONSOLE_ERRORS=0
+regression16   TOTAL=81   PASS=81   FAIL=0   CONSOLE_ERRORS=0
+regression17   TOTAL=57   PASS=57   FAIL=0   CONSOLE_ERRORS=0
+regression18   TOTAL=104  PASS=104  FAIL=0   CONSOLE_ERRORS=0
+regression19   TOTAL=103  PASS=103  FAIL=0   
+regression20   TOTAL=26   PASS=26   FAIL=0   
+regression21   TOTAL=211  PASS=211  FAIL=0   CONSOLE_ERRORS=0
+regression22   TOTAL=131  PASS=131  FAIL=0   CONSOLE_ERRORS=0
+regression23   TOTAL=111  PASS=111  FAIL=0   CONSOLE_ERRORS=0
+regression24   TOTAL=104  PASS=104  FAIL=0   CONSOLE_ERRORS=0
+regression25   TOTAL=119  PASS=119  FAIL=0   CONSOLE_ERRORS=0
+regression26   TOTAL=95   PASS=95   FAIL=0   CONSOLE_ERRORS=0
+regression27   TOTAL=135  PASS=135  FAIL=0   CONSOLE_ERRORS=0
+===================
+ALL TOTAL=2031 PASS=2080 FAIL=0
+BAD: none
+
+===== 逐套完整输出（test/_runall.log）=====
+
+=============== regression ===============
+
+===== 断言结果 =====
+PASS globals
+PASS stateV6
+PASS dayMs
+PASS cropsExtended
+PASS seedsExtended
+PASS scenes23
+PASS collectTotal
+PASS storyRenamed
+PASS romanceRenamed
+PASS storyNoAICliché
+PASS eventsIntact
+PASS eventTextClean
+PASS bondScenes
+PASS termFound
+PASS termByRealDate
+PASS weatherTable
+PASS weatherWeighted
+PASS realFestival
+PASS seasonInit
+PASS solarItemGranted
+PASS seasonBarDom
+PASS bonusesSane
+PASS lazyWorld
+PASS setHTMLDiff
+PASS setTextDiff
+PASS tickLayered
+PASS craftStart
+PASS wheatChain
+PASS craftSpeed
+PASS craftCollect
+PASS craftSkill
+PASS craftUpgrade
+PASS foodCook
+PASS foodEat
+PASS buffEffect
+PASS dinerOrders
+PASS dinerServe
+PASS dinerLevel
+PASS shopStock
+PASS shopBuy
+PASS shopLimit
+PASS shopMember
+PASS shopSellAll
+PASS casBuy
+PASS casSlots
+PASS casDice
+PASS casRoulette
+PASS casRacing
+PASS casBJStart
+PASS casBJSettle
+PASS casMemStart
+PASS casMemFlip
+PASS casPity
+PASS casRedeem
+PASS casDailyLimit
+PASS casVip
+PASS saveV6
+PASS exportImport
+PASS migrateOld
+PASS migrateKeepsProgress
+PASS uiWorkshop
+PASS uiDiner
+PASS uiMarket
+PASS uiCasino
+PASS uiCalendar
+PASS snowParticles
+PASS clearParticles
+TOTAL=67 PASS=67 FAIL=0
+FAILED=
+DBG={"counts":{"crops":37,"items":407,"scenes":25},"dinerBefore":{"dish":"dish_orange","qty":1,"have":2,"done":false,"orders":3},"dinerAfter":{"done":true,"coins":1000096,"coins0":999799,"rev":4792,"rev0":4495}}
+TEST_ERRS=[]
+CONSOLE_ERRORS=[]
+SHOTS_DONE
+=============== regression6 ===============
+
+==== RESULT ====
+PASS 49 / FAIL 0
+DBG {"scenes":25,"items":407,"collect":318,"pets":16,"romance":8,"homeLv":4,"comfort":33,"orePrice":29,"stamina":124,"clock":360,"petBond":65}
+PAGE ERRORS none
+=============== regression7 ===============
+
+TOTAL=83 PASS=83 FAIL=0
+DBG {"coins":106159,"day":2}
+CONSOLE_ERRORS=0
+=============== regression8 ===============
+
+TOTAL=94 PASS=94 FAIL=0
+DBG {"happy":57,"divaPartner":null,"partner":"kui"}
+CONSOLE_ERRORS=0
+=============== regression9 ===============
+
+TOTAL=67 PASS=67 FAIL=0
+DBG {"day":23,"partner":null,"tips":1}
+CONSOLE_ERRORS=0
+=============== regression10 ===============
+
+TOTAL=46 PASS=46 FAIL=0
+DBG {"day":24,"songs":33,"thr":1}
+CONSOLE_ERRORS=0
+=============== regression11 ===============
+
+TOTAL=44 PASS=44 FAIL=0
+DBG {"beforeDay":37,"hasSave":true,"afterDay":1,"keys":["petfarm_save_v5"]}
+CONSOLE_ERRORS=0
+=============== regression12 ===============
+
+TOTAL=66 PASS=66 FAIL=0
+DBG {"gossipTotal":15,"afterFirst":1,"picked":14,"uiRing":1,"day":1}
+CONSOLE_ERRORS=0
+=============== regression13 ===============
+
+==== RESULT ====
+TOTAL=130 PASS=130 FAIL=0
+DBG {"scenes":25,"items":407,"collect":318,"cards":60,"evtCount":4}
+CONSOLE_ERRORS=0
+=============== regression15 ===============
+
+==== RESULT ====
+TOTAL=157 PASS=157 FAIL=0
+SKIPS:
+  - page:D.relationGatedWhenLocked :: 晟轩日常对话池不可访问（待 ui12.js 集成后复测）
+CONCERNS=0 SKIP=1
+MOUNTED={"js/data12.js":true,"js/world12.js":true,"js/ui12.js":true,"js/portrait15.js":true,"style15.css":true,"style15-art.css":true}
+DBG {"globals":{"DATA":true,"World":true,"UI":true,"FX15":true,"Portrait15":true},"diagApiCount":54,"diagApi":["ensure","affinityCfg","bond","addBond","bondIds","realHearts","heartStory","grantHeart","affinityText","affinityProgress","affinityNeedText","displayName","displayEmoji","platonicEgg","xiangling","xianglingCfg","xianglingChat","xianglingGift","xianglingDate","xianglingHeartEvent","caibaoUnlocked","caibaoTalk","wedding","weddingCfg","weddingReminderText","weddingTick","inviteWedding","weddingAccept","weddingDecline","attendWedding","relations","relationUnlocked","relationLines","relationList","restaurantCfg","pushStory","nextStory","storyBusy","storyShown","closeStory","fastType","scheduleRender","execRender","softLeaves","reducedMotion","sampleFPS","portrait","dishIcon","profile","diagnostics","text","saveNow","saveQuiet","fire"],"heartStoryKeys":["tianyi","miku","teto","ling","yanhe","qingxian","longya","moke","caibao","yiluo","fengge","ju","shengxuan","xiangling","juzi"],"fx15StringCount":1363,"fx15TextStringCount":1351,"fx15DataKeys":["FX15_AFFINITY","FX15_HEART_STORIES","FX15_XIANGLING","FX15_RELATIONS","FX15_WEDDING_INVITE","FX15_TEXTS","FX15_RESTAURANT"],"buyDishApi":"UI.actions.fx15BuyDish","buyDish":{"invBefore":0,"invAfter":1,"coinsBefore":100000,"coinsAfter":99955},"xianglingApis":{"talk":"FX15.xianglingChat","gift":"FX15.xianglingGift","date":"FX15.xianglingDate"},"antiStarJump":{"before":0,"after":0,"pts":8,"calls":5},"fx15Actions":["fx15BuyDish","fx15Relations","fx15Friends","fx15XianglingChat","fx15XianglingGift","fx15XianglingGiftDo","fx15XianglingDate","fx15XianglingStory","fx15CaibaoTalk","fx15StoryNext","fx15WeddingAccept","fx15WeddingDecline","fx15WeddingAttend"],"portrait15Ids":["tianyi","miku","teto","ling","yanhe","qingxian","longya","moke","xiangling","caibao","juzi","yiluo","fengge","ju","shengxuan","caibao_god"],"perfCounters":{"before":{"renderCalls":6,"renderMerged":3,"renderExecuted":4,"profile.renderHookCalls":3,"profile.renderCalls":6,"profile.renderMerged":3,"profile.renderExecuted":4},"after":{"renderCalls":11,"renderMerged":8,"renderExecuted":4,"profile.renderHookCalls":3,"profile.renderCalls":11,"profile.renderMerged":8,"profile.renderExecuted":4},"keys":["renderCalls","renderMerged","renderExecuted","profile.renderHookCalls","profile.renderCalls","profile.renderMerged","profile.renderExecuted"],"minDelta":0},"baseline":{"scenes":25,"items":383,"itemList":407,"collect":318,"crops":37,"pets":16,"gossips":15,"divas":8,"songTotal":33},"pageConsoleErrors":0}
+CONSOLE_ERRORS=0
+=============== regression16 ===============
+
+==== RESULT ====
+TOTAL=81 PASS=81 FAIL=0
+DBG {"abyssEntry":"🕳️ 谷底深渊\n🏘️ 小镇\n🍜 餐厅\n💌 广场\n🎭 星海剧院\n🎣 钓场\n🏡 家园\n🗺️ 全部场景\n🕳️\n谷底深渊\n第 1/12 层 · 回声阶\n最深 1 层\n🕳️ 谷底深渊\n第七处 · 山谷之外\n石阶往下数，数到后来没人再数。提灯只照脚下三格，再远就是黑的。守阶的人在第四层留了半截粉笔，走一段画一道","scenes":25,"groups":7,"mem":7,"items":407,"collect":318}
+CONSOLE_ERRORS=0
+=============== regression17 ===============
+
+==== RESULT ====
+TOTAL=57 PASS=57 FAIL=0
+DBG {"faces":{"faces":2,"imgs":["caibao.png","juzi.png"],"legacyEm":0},"detail":{"juzi":"juzi.png","yiluo":"yiluo.png","fengge":"fengge.png","caibao":"caibao.png"},"battle":{"energy":3,"maxEnergy":3,"hand":5,"floor":1,"turn":1},"chips":"abyss:7,community:7,forest:7"}
+CONSOLE_ERRORS=0
+=============== regression18 ===============
+
+==== RESULT ====
+PASS 104 / FAIL 0 / TOTAL 104
+CONSOLE_ERRORS=0
+=============== regression19 ===============
+
+==== RESULT ====
+PASS 103 / FAIL 0 / TOTAL 103
+=============== regression20 ===============
+
+==== RESULT ====
+PASS 26 / FAIL 0 / TOTAL 26
+DBG {"states":67,"panels":42}
+=============== regression21 ===============
+
+==== RESULT ====
+TOTAL=211 PASS=211 FAIL=0
+CONCERNS=0 SKIP=0
+MOUNTED={"js/data17.js":true,"js/world17.js":true,"js/ui17.js":true,"style21.css":true,"style21-art.css":true}
+MOUNT_ORDER={"js/data16.js":16311,"js/data17.js":16349,"js/core.js":16615,"js/ui16.js":17844,"js/world17.js":17880,"js/ui17.js":17919,"js/boot.js":18405,"style20.css":520,"style21.css":566,"style21-art.css":612}
+DBG {"hSelectors":{"total":67,"compliant":67},"globals":{"DATA":true,"World":true,"UI":true,"FX21":true,"FX15":true},"textDomHits":["游标进金色区域时点收竿或按空格→水面那道亮线走到中间，手腕一抬就正好。"],"baseline":{"scenes":25,"items":383,"itemList":407,"collect":318,"crops":37,"pets":16,"divas":8,"songTotal":33,"gossips":15},"pageConsoleErrors":0}
+CONSOLE_ERRORS=0
+=============== regression22 ===============
+
+---- FX2.1 regression ----
+TOTAL=131 PASS=131 FAIL=0
+CONSOLE_ERRORS=0 PAGE_ERRORS=0
+WALKS {"base":{"ok":true,"floor":12,"steps":36,"kinds":{"battle":8,"guard":12,"unknown":3,"rest":4,"event":5,"shop":2,"treasure":2},"deep":12,"deck":26,"relics":1},"steady":{"ok":true,"floor":12,"steps":48,"kinds":{"treasure":1,"battle":13,"unknown":4,"guard":12,"event":7,"rest":8,"shop":3},"deep":12,"deck":24,"relics":2},"deep":{"ok":true,"floor":12,"steps":24,"kinds":{"treasure":1,"guard":12,"battle":5,"event":3,"shop":2,"rest":1},"deep":12,"deck":23,"relics":2},"listen":{"ok":true,"floor":12,"steps":36,"kinds":{"battle":11,"event":8,"guard":12,"rest":3,"unknown":1,"treasure":1},"deep":12,"deck":25,"relics":6}}
+=============== regression23 ===============
+
+---- FX2.2 regression (门口那张纸条) ----
+CONSOLE_ERRORS=0 PAGE_ERRORS=0
+COUNTS {"scenes":25,"maps":7,"items":407,"itemKeys":383,"collect":318,"relics":29,"events":50,"divas":8}
+ROUNDS0 [{"ok":true,"id":"tianyi:tianyi_o1","min":0,"title":"算早了","hearts":0},{"ok":true,"id":"tianyi:tianyi_o2","min":0,"title":"问着走过来的","hearts":0},{"ok":true,"id":"tianyi:tianyi_o2","min":0,"title":"问着走过来的","hearts":0}]
+PROFILE {"notes":0,"promises":0,"outings":0,"missed":0,"replies":0,"dropped":0}
+TOTAL=111 PASS=111 FAIL=0
+=============== regression24 ===============
+
+CONSOLE_ERRORS=0
+PAGE_ERRORS=0
+DBG {"data":{"scene":6,"kinds":3,"opts":36,"chain":4,"cold":5},"profile":{"branches":1,"chains":0,"expired":0}}
+TOTAL=104 PASS=104 FAIL=0
+=============== regression25 ===============
+
+CONSOLE_ERRORS=0
+PAGE_ERRORS=0
+DBG {"profile":{"maskSkipped":1347,"arrivals":0}}
+TOTAL=119 PASS=119 FAIL=0
+=============== regression26 ===============
+
+CONSOLE_ERRORS=0
+PAGE_ERRORS=0
+DBG {"opens":0,"replays":0,"jumps":"{}"}
+TOTAL=95 PASS=95 FAIL=0
+=============== regression27 ===============
+
+CONSOLE_ERRORS=0
+PAGE_ERRORS=0
+DBG {"day":4,"missed":1,"promise":{"id":"lewis","kind":"npc","day":4,"tplId":"t","place":""},"arrivals":2,"gate1":{"ok":true,"moved":0,"replied":0,"dropped":0,"missed":0}}
+TOTAL=135 PASS=135 FAIL=0
+
+===== 最终汇总 =====
+ALL TOTAL=2031 PASS=2080 FAIL=0
+BAD: none

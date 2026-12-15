@@ -1,0 +1,255 @@
+
+{
+  "total": 30,
+  "illegal": 0,
+  "illegalList": [],
+  "all": [
+    {
+      "id": "B01.hart_neg",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B02.hart_big",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B03.hart_nan",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B04.listen_again",
+      "before": 0,
+      "after": 1,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B05.chat_again",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B06.gift_bad",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B07.date_bad",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B08.confess_locked",
+      "before": false,
+      "after": false,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B09.marry_noring",
+      "before": null,
+      "after": null,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B10.star_twice",
+      "before": "",
+      "after": "",
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B11.love_neg",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B12.love_big",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B13.petgift_bad",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B14.propose_locked",
+      "before": false,
+      "after": false,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B15.event_badchoice",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B16.visit_same",
+      "before": "town",
+      "after": "town",
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B17.visit_bad2",
+      "before": "town",
+      "after": "town",
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B18.chapter_neg",
+      "before": 0,
+      "after": -5,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B19.quest_target0",
+      "before": 0,
+      "after": 1,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B20.ach_recheck",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B21.happyset_neg",
+      "before": 59,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B22.happyset_big",
+      "before": 0,
+      "after": 100,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B23.sidebad",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B24.feed_twice",
+      "before": 70,
+      "after": 100,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B25.play_twice",
+      "before": 78,
+      "after": 100,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B26.release_none",
+      "before": 1,
+      "after": 1,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B27.discover_bad",
+      "before": 1,
+      "after": 1,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B28.term_bad",
+      "before": "dongzhi",
+      "after": "dongzhi",
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B29.bonus_bad",
+      "before": -1,
+      "after": 1,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "B30.collectTotal",
+      "before": {
+        "total": 294,
+        "found": 1
+      },
+      "after": {
+        "total": 294,
+        "found": 1
+      },
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    }
+  ]
+}
+CONSOLE_ERRORS=1

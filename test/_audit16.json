@@ -1,0 +1,221 @@
+{
+ "town": {
+  "scene": "town",
+  "cards": 6,
+  "problems": [],
+  "total": 0
+ },
+ "mine": {
+  "scene": "mine",
+  "cards": 2,
+  "problems": [],
+  "total": 0
+ },
+ "forge": {
+  "scene": "forge",
+  "cards": 5,
+  "problems": [],
+  "total": 0
+ },
+ "cellar": {
+  "scene": "cellar",
+  "cards": 3,
+  "problems": [],
+  "total": 0
+ },
+ "museum": {
+  "scene": "museum",
+  "cards": 5,
+  "problems": [
+   {
+    "t": "overflow-x",
+    "tag": "button.cat-chip",
+    "w": 91,
+    "over": 54
+   }
+  ],
+  "total": 1
+ },
+ "social": {
+  "scene": "social",
+  "cards": 10,
+  "problems": [
+   {
+    "t": "vertical",
+    "tag": "div.fxn-m",
+    "w": 0,
+    "h": 195
+   },
+   {
+    "t": "vertical",
+    "tag": "span",
+    "w": 0,
+    "h": 144
+   },
+   {
+    "t": "overflow-x",
+    "tag": "div.fxn-b",
+    "w": 376,
+    "over": 10
+   },
+   {
+    "t": "overflow-x",
+    "tag": "div.fx15-bond-line-inline",
+    "w": 344,
+    "over": 10
+   },
+   {
+    "t": "overflow-x",
+    "tag": "span.fx15-bond-t",
+    "w": 330,
+    "over": 4
+   },
+   {
+    "t": "overflow-x",
+    "tag": "div.prog.fx-bar",
+    "w": 330,
+    "over": 4
+   }
+  ],
+  "total": 6
+ },
+ "fishing": {
+  "scene": "fishing",
+  "cards": 6,
+  "problems": [],
+  "total": 0
+ },
+ "pethome": {
+  "scene": "pethome",
+  "cards": 7,
+  "problems": [],
+  "total": 0
+ },
+ "workshop": {
+  "scene": "workshop",
+  "cards": 9,
+  "problems": [],
+  "total": 0
+ },
+ "diner": {
+  "scene": "diner",
+  "cards": 8,
+  "problems": [],
+  "total": 0
+ },
+ "market": {
+  "scene": "market",
+  "cards": 4,
+  "problems": [],
+  "total": 0
+ },
+ "casino": {
+  "scene": "casino",
+  "cards": 4,
+  "problems": [],
+  "total": 0
+ },
+ "homestead": {
+  "scene": "homestead",
+  "cards": 4,
+  "problems": [],
+  "total": 0
+ },
+ "forest": {
+  "scene": "forest",
+  "cards": 8,
+  "problems": [],
+  "total": 0
+ },
+ "valley": {
+  "scene": "valley",
+  "cards": 7,
+  "problems": [],
+  "total": 0
+ },
+ "prairie": {
+  "scene": "prairie",
+  "cards": 7,
+  "problems": [],
+  "total": 0
+ },
+ "island": {
+  "scene": "island",
+  "cards": 7,
+  "problems": [],
+  "total": 0
+ },
+ "snow": {
+  "scene": "snow",
+  "cards": 7,
+  "problems": [],
+  "total": 0
+ },
+ "desert": {
+  "scene": "desert",
+  "cards": 7,
+  "problems": [],
+  "total": 0
+ },
+ "grange": {
+  "scene": "grange",
+  "cards": 3,
+  "problems": [],
+  "total": 0
+ },
+ "ledger": {
+  "scene": "ledger",
+  "cards": 6,
+  "problems": [],
+  "total": 0
+ },
+ "theatre": {
+  "scene": "theatre",
+  "cards": 7,
+  "problems": [
+   {
+    "t": "vertical",
+    "tag": "div.stage-main",
+    "w": 0,
+    "h": 408
+   },
+   {
+    "t": "vertical",
+    "tag": "div.stage-name",
+    "w": 0,
+    "h": 118
+   },
+   {
+    "t": "vertical",
+    "tag": "span.pill",
+    "w": 23,
+    "h": 64
+   },
+   {
+    "t": "vertical",
+    "tag": "div.stage-song",
+    "w": 0,
+    "h": 115
+   },
+   {
+    "t": "vertical",
+    "tag": "div.stage-note",
+    "w": 0,
+    "h": 173
+   }
+  ],
+  "total": 5
+ },
+ "villagehome": {
+  "scene": "villagehome",
+  "cards": 5,
+  "problems": [],
+  "total": 0
+ },
+ "abyss": {
+  "scene": "abyss",
+  "cards": 3,
+  "problems": [],
+  "total": 0
+ }
+}

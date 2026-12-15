@@ -1,0 +1,224 @@
+/* =========================================================
+   星洛谷狂想曲 FX2.2 · 「门口那张纸条」· 样式
+   ---------------------------------------------------------
+   纪律（与 style18/19/21/22 一致，回归会静态检查）：
+     · 零 !important —— 全靠选择器权重压过去
+     · 零 @keyframes / 零入场动画 —— 后台 rAF 被节流时
+       animation-fill-mode:both 会把元素永久钉在 opacity:0
+     · 零 opacity 声明
+     · 配色沿用 style22 那一套：深紫底 + 铜金边，别把纸色卡片塞进来
+   ========================================================= */
+
+/* =========================================================
+   一、家园「门口」卡
+   ---------------------------------------------------------
+   480×720 小窗里它排在家园第一张，所以只占「一行人物 + 一行按钮」，
+   没有 promise 时再矮一行提示，别把下面「盖房子」挤出屏幕。
+   ========================================================= */
+.card.fx23-door{
+  background:linear-gradient(165deg,#2c2242,#1d1731 72%);
+  border:1px solid #4a3766;
+  border-radius:12px;
+  padding:9px 10px 10px;
+  color:#efe7ff;
+  box-shadow:0 4px 0 #130d20, inset 0 1px 0 rgba(255,255,255,.07);
+}
+.card.fx23-door > .card-t{
+  color:#f6efff;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.2px;
+  margin-bottom:6px;
+}
+.card.fx23-door > .card-t .ct-x{
+  color:#b9a6d6;
+  font-weight:800;
+  font-size:8.5px;
+}
+
+.fx23-door-body{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+.fx23-door-em{
+  flex:none;
+  width:30px;
+  height:30px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:9px;
+  background:#1b152c;
+  border:1px solid #4a3766;
+  font-size:16px;
+  line-height:1;
+}
+.fx23-door-txt{
+  flex:1 1 auto;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.fx23-door-txt b{
+  font-size:10.5px;
+  font-weight:900;
+  color:#f2e7ff;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.fx23-door-txt span{
+  font-size:9px;
+  font-weight:700;
+  color:#c8b9e0;
+  line-height:1.45;
+}
+.fx23-door-txt i{
+  font-style:normal;
+  font-size:8.5px;
+  font-weight:800;
+  color:#E8C06A;
+}
+
+.fx23-door-empty{
+  font-size:9.5px;
+  font-weight:700;
+  color:#c8b9e0;
+  line-height:1.5;
+  padding:2px 0 4px;
+}
+.fx23-door-hint{
+  font-size:8.5px;
+  font-weight:700;
+  color:#9c8bb9;
+  line-height:1.45;
+  margin-bottom:2px;
+}
+.fx23-door-note{
+  margin-top:6px;
+  padding:4px 7px;
+  border-radius:8px;
+  background:#1b152c;
+  border:1px dashed #5c457f;
+  font-size:8.5px;
+  font-weight:800;
+  color:#c3b2de;
+}
+.fx23-door-foot{
+  margin-top:6px;
+  font-size:8.5px;
+  font-weight:700;
+  color:#8f7fae;
+}
+
+/* 两个按钮一行：一起出门（铜金）/ 今天不去了（虚线幽灵） */
+.fx23-acts{
+  display:flex;
+  gap:7px;
+  margin-top:7px;
+}
+.fx23-go{
+  flex:1 1 0;
+  min-width:0;
+  padding:7px 8px;
+  border-radius:10px;
+  border:1px solid #C79A4A;
+  background:linear-gradient(180deg,#E8C06A,#C79A4A);
+  color:#3a2a10;
+  font-size:10px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 2px 0 #7b6038;
+  transition:filter .16s ease;
+}
+.fx23-go:active{ transform:translateY(1px); box-shadow:0 1px 0 #7b6038; }
+.fx23-go.ghost{
+  background:transparent;
+  color:#9c8bb9;
+  border-style:dashed;
+  border-color:#5c457f;
+  box-shadow:none;
+}
+
+/* =========================================================
+   二、人物卡上的「留张纸条」
+   ---------------------------------------------------------
+   村民 / 彩蛋卡是 .fx21-home-b 里的一行，歌姬卡是 .dv-acts 里的一行；
+   两处的按钮都是 .btn-s，这里只做一个更小的旁挂按钮，不抢主按钮。
+   ========================================================= */
+.fx23-note-btn{
+  flex:none;
+  padding:4px 8px;
+  border-radius:8px;
+  border:1px dashed #C79A4A;
+  background:rgba(232,192,106,.10);
+  color:#E8C06A;
+  font-size:9px;
+  font-weight:900;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .16s ease, color .16s ease;
+}
+.fx23-note-btn:hover{ background:rgba(232,192,106,.22); }
+.fx23-note-btn:active{ transform:translateY(1px); }
+
+/* 歌姬卡是浅底（--c 应援色），这里把文字调深一点，免得看不清 */
+.diva-card .fx23-note-btn{
+  border-color:#a9843c;
+  background:rgba(201,154,74,.14);
+  color:#7a5a1e;
+}
+
+/* =========================================================
+   三、纸条弹层（picker）
+   ========================================================= */
+.fx23-note-intro{
+  font-size:9.5px;
+  line-height:1.55;
+  color:#7a5f38;
+  margin-bottom:7px;
+}
+.fx23-tpls{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.fx23-tpl{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  text-align:left;
+  padding:8px 9px;
+  border-radius:10px;
+  border:1px solid #d9c49a;
+  background:linear-gradient(180deg,#fffdf4,#f7eed8);
+  cursor:pointer;
+  transition:border-color .16s ease, background .16s ease;
+}
+.fx23-tpl:hover{ border-color:#C79A4A; background:linear-gradient(180deg,#fffbe9,#f6ebd0); }
+.fx23-tpl:active{ transform:translateY(1px); }
+.fx23-tpl b{
+  font-size:10px;
+  font-weight:900;
+  color:#5a3a18;
+}
+.fx23-tpl b em{
+  font-style:normal;
+  font-size:8.5px;
+  font-weight:800;
+  color:#a9843c;
+}
+.fx23-tpl span{
+  font-size:9.5px;
+  font-weight:600;
+  line-height:1.5;
+  color:#7a5f38;
+}
+/* 算约定的那几条描一圈铜金，一眼能分出「约明天」和「只是问一句」 */
+.fx23-tpl.date{
+  border-color:#C79A4A;
+  box-shadow:inset 3px 0 0 #C79A4A;
+}

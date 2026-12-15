@@ -1,0 +1,168 @@
+/* =========================================================
+   style31.css —— FX2.8「余波」· 静态排版
+   ---------------------------------------------------------
+   最后一张样式表；纯静态，零动画、零 opacity、零 !important。
+   红涨绿跌沿用交易所既有约定。
+   ========================================================= */
+
+/* 镇上消息 / 股息 / 批量 */
+.fx31-event{ background:linear-gradient(180deg,#fffaf0,#f8ecd8); border-color:#e0c298; }
+.fx31-ev-title{ display:flex; gap:6px; align-items:center; font-size:14px; color:#4a3524; margin:2px 0 6px; }
+.fx31-ev-title span{ font-size:17px; }
+.fx31-ev-title b{ font-weight:700; }
+.fx31-ev-text{ font-size:12.5px; line-height:1.8; color:#5a4634; margin:0 0 7px; }
+.fx31-kuru{ background:#f2e2c6; border-left:3px solid #c9a36c; padding:6px 8px;
+  font-size:12px; line-height:1.75; color:#6a503a; border-radius:0 5px 5px 0; }
+.fx31-kuru i{ display:inline-block; font-style:normal; font-size:11px; color:#8a6d4c;
+  border:1px solid #d8bb92; border-radius:3px; padding:0 4px; margin-right:5px; }
+.fx31-hint{ font-size:11px; color:#9b8162; margin-top:6px; }
+.fx31-div{ margin-top:7px; padding-top:6px; border-top:1px dashed #e2cba8;
+  font-size:12px; color:#6a503a; }
+.fx31-div .up{ color:#c0392b; }
+.fx31-div .down{ color:#2e8b57; }
+.fx31-btns{ display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+
+/* 久留美的连载 */
+.fx31-arc{ background:linear-gradient(180deg,#fff6ea,#f6e6d0); border-color:#dfbf98; }
+.fx31-arc-t{ font-size:13.5px; color:#4a3524; margin:2px 0 6px; }
+.fx31-arc-t b{ font-weight:700; }
+.fx31-arc-line{ font-size:12.5px; line-height:1.9; color:#5a4634; margin:0 0 4px; }
+.fx31-arc-answer{ margin-top:7px; padding:6px 8px; background:#f0dfc2;
+  border-radius:5px; font-size:12px; line-height:1.8; color:#6a503a; }
+.fx31-arc-answer span{ color:#b98a4e; margin-right:5px; }
+
+/* 余波 */
+.fx31-after{ background:linear-gradient(180deg,#fdfbf4,#f2f0e4); border-color:#d8d2bd; }
+.fx31-af-t{ display:flex; align-items:center; gap:6px; font-size:13.5px; color:#4a4636; margin:2px 0 6px; }
+.fx31-af-t b{ font-weight:700; flex:1; min-width:0; }
+.fx31-af-t i{ font-style:normal; font-size:11px; color:#9a9178; }
+.fx31-af-line{ font-size:12.5px; line-height:1.85; color:#5c5747; margin:0 0 3px; }
+.fx31-af-answer{ margin-top:7px; padding:6px 8px; background:#ece9d9;
+  border-radius:5px; font-size:12px; line-height:1.8; color:#57523f; }
+.fx31-af-answer span{ color:#a59a70; margin-right:5px; }
+
+/* 深渊 */
+.fx31-abyss{ background:linear-gradient(180deg,#292533,#1e1b28); border-color:#4b415c; color:#e6dcec; }
+.fx31-abyss .card-t{ color:#e9d9b8; border-color:#4b415c; }
+.fx31-ab-t{ font-size:13.5px; color:#f0d9a8; margin:2px 0 6px; }
+.fx31-ab-t b{ font-weight:700; }
+.fx31-ab-line{ font-size:12.5px; line-height:1.9; color:#cbbcd5; margin:0 0 3px; }
+.fx31-ab-last{ margin-top:7px; padding:6px 8px; background:#332c3d;
+  border-left:3px solid #7a668f; border-radius:0 5px 5px 0;
+  font-size:12px; line-height:1.8; color:#d6c8df; }
+.fx31-abyss .btn-s{ background:#3b3347; border-color:#615375; color:#eadff2; }
+.fx31-abyss .btn-s.gold{ background:#5a4630; border-color:#927349; color:#f6e6c4; }
+
+/* 手记弹层 */
+.fx31-book{ display:flex; flex-direction:column; gap:7px; }
+.fx31-book-row{ background:#f6efe1; border:1px solid #e0cfa9; border-radius:6px; padding:7px 9px; }
+.fx31-book-t{ display:flex; align-items:center; gap:7px; font-size:12.5px; color:#5a4634; }
+.fx31-book-t i{ font-style:normal; color:#9b8162; }
+.fx31-book-t b{ font-weight:700; flex:1; min-width:0; }
+.fx31-book-t span{ font-size:11px; color:#8a6d4c; }
+.fx31-book-d{ font-size:12px; line-height:1.8; color:#6a503a; margin-top:4px; }
+.fx31-empty{ padding:10px; text-align:center; font-size:12.5px; color:#9b8162; }
+
+/* =========================================================
+   实时行情看板：白底细线、等宽数字、红涨绿跌
+   纯静态排版，零动效、零强制覆盖
+   ========================================================= */
+.fx31-tape{ background:#fffdf9; border-color:#d9cbb3; padding:8px 9px 10px; }
+.fx31-tape .up{ color:#c0392b; }
+.fx31-tape .down{ color:#2e8b57; }
+.fx31-tape .flat{ color:#8b806d; }
+.fx31-tape b, .fx31-tape em, .fx31-tape span, .fx31-tape i{
+  font-variant-numeric:tabular-nums; font-style:normal;
+}
+.fx31-tp-head{ display:flex; align-items:center; gap:6px; }
+.fx31-tp-head b{ font-size:14px; color:#3c2f21; flex:1; min-width:0; }
+.fx31-tp-head i{ font-size:11px; color:#a08b6c; }
+.fx31-live{ background:#c0392b; color:#fff; font-size:10px; font-weight:700;
+  border-radius:3px; padding:1px 5px; letter-spacing:1px; }
+.fx31-tp-hint{ font-size:10.5px; color:#a89475; margin:2px 0 7px; }
+
+/* 指数条 */
+.fx31-index{ background:#fbf6ec; border:1px solid #ead9bd; border-radius:5px; padding:6px 8px; }
+.fx31-idx-main{ display:flex; align-items:baseline; gap:7px; }
+.fx31-idx-main span{ font-size:11px; color:#8a7558; }
+.fx31-idx-main b{ font-size:21px; font-weight:700; line-height:1.2; }
+.fx31-idx-main em{ font-size:12px; font-weight:700; }
+.fx31-idx-sub{ display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;
+  font-size:11px; color:#8a7558; }
+.fx31-idx-sub b{ font-size:11.5px; }
+.fx31-state{ margin-left:auto; background:#efe3cc; border-radius:3px;
+  padding:0 5px; font-size:10.5px; color:#7b6141; }
+
+/* 突发 / 快讯 */
+.fx31-flash{ margin-top:7px; padding:6px 8px; border:1px solid #e6d7bd;
+  background:#fdf8ee; border-radius:5px; font-size:11.5px; line-height:1.65; color:#6a563c; }
+.fx31-flash b{ display:block; font-size:12px; color:#7b6141; margin-bottom:2px; }
+.fx31-flash span{ display:block; }
+.fx31-flash i{ display:block; margin-top:3px; color:#9b8162; font-size:11px; }
+.fx31-flash.on.good{ border-color:#e2a9a0; background:#fff4f1; }
+.fx31-flash.on.good b{ color:#c0392b; }
+.fx31-flash.on.bad{ border-color:#a7c8ae; background:#f1f8f1; }
+.fx31-flash.on.bad b{ color:#2e8b57; }
+
+/* 分时图 */
+.fx31-chart{ margin-top:8px; border:1px solid #ece0ca; border-radius:5px; padding:6px 7px; background:#fffefa; }
+.fx31-chart-t{ display:flex; align-items:baseline; gap:7px; font-size:12px; color:#5a4634; }
+.fx31-chart-t b{ font-weight:700; flex:1; min-width:0; }
+.fx31-chart-t span{ font-size:15px; font-weight:700; }
+.fx31-chart-t em{ font-size:11.5px; font-weight:700; }
+.fx31-spark{ display:block; width:100%; height:96px; margin:4px 0 3px;
+  background:linear-gradient(180deg,#fffefa,#fdf7ed); border-bottom:1px solid #eee1c9; }
+.fx31-chart-f{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:5px;
+  font-size:10.5px; color:#9b8162; }
+.fx31-chart-f b{ color:#5a4634; font-size:11px; }
+
+/* 五档盘口 */
+.fx31-depth{ margin-top:8px; border:1px solid #ece0ca; border-radius:5px; padding:6px 7px; background:#fffefa; }
+.fx31-depth-t{ font-size:11.5px; color:#7b6141; margin-bottom:4px; }
+.fx31-depth-t span{ color:#a89475; }
+.fx31-depth-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1px 10px; }
+.fx31-depth-row{ display:flex; align-items:center; gap:6px; font-size:11px;
+  padding:1px 0; border-bottom:1px dotted #f0e6d4; }
+.fx31-depth-row i{ font-size:10px; color:#a89475; width:24px; }
+.fx31-depth-row b{ font-size:11.5px; flex:1; text-align:right; }
+.fx31-depth-row span{ font-size:10.5px; color:#8a7558; width:38px; text-align:right; }
+
+/* 行情表 */
+.fx31-quotes{ margin-top:8px; border:1px solid #ece0ca; border-radius:5px; overflow:hidden; }
+.fx31-qhead, .fx31-qrow{ display:grid;
+  grid-template-columns:1.35fr .72fr .72fr .62fr .62fr .95fr .62fr 1.05fr;
+  gap:3px; align-items:center; }
+.fx31-qhead{ background:#f5ecd9; padding:4px 6px; font-size:10px; color:#8a7558; }
+.fx31-qhead span:not(:first-child){ text-align:right; }
+.fx31-qlist{ display:flex; flex-direction:column; }
+.fx31-qrow{ padding:5px 6px; border-top:1px solid #f1e8d7; font-size:11px; color:#5a4634; }
+.fx31-qrow>*:not(:first-child){ text-align:right; }
+.fx31-qname{ min-width:0; }
+.fx31-qname b{ display:block; font-size:11.5px; font-weight:700;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fx31-qname i{ display:block; font-size:9.5px; color:#a89475; }
+.fx31-qname em{ display:inline-block; font-size:9px; color:#c0392b; }
+.fx31-qprice{ font-size:13px; font-weight:700; }
+.fx31-qhl{ font-size:10px; color:#8a7558; }
+.fx31-qact{ display:flex; flex-direction:column; gap:2px; }
+.fx31-qact .btn-s{ font-size:10px; padding:1px 3px; min-width:0; line-height:1.5; }
+.fx31-tag{ background:#fdeceb; border-radius:2px; padding:0 3px; }
+
+/* 排序与操作 */
+.fx31-sort{ display:flex; gap:5px; margin-top:7px; flex-wrap:wrap; }
+.fx31-sort .btn-s{ font-size:11px; padding:2px 7px; }
+.fx31-tape .fx31-btns{ margin-top:7px; }
+.fx31-tape .fx31-btns .btn-s{ font-size:11.5px; }
+
+/* 八卦弹层 */
+.fx31-gossip{ display:flex; flex-direction:column; gap:5px; }
+.fx31-gos-t{ font-size:14px; font-weight:700; color:#4a3524; }
+.fx31-gos-sub{ font-size:11px; color:#9b8162; }
+.fx31-gos-line{ margin:0; font-size:12.5px; line-height:1.85; color:#5a4634; }
+.fx31-gos-flash{ margin:2px 0; padding:5px 7px; background:#fff3ef;
+  border-left:3px solid #c0392b; border-radius:0 4px 4px 0;
+  font-size:11.5px; line-height:1.7; color:#7b4a3f; }
+.fx31-gos-topics{ display:flex; flex-wrap:wrap; gap:5px; margin-top:4px; }
+.fx31-gos-answer{ margin-top:5px; padding:7px 8px; background:#f2e6cf;
+  border-radius:5px; font-size:12px; line-height:1.8; color:#6a503a; }
+.fx31-gos-answer span{ color:#b98a4e; margin-right:5px; }

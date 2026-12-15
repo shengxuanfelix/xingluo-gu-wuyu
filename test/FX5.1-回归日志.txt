@@ -1,0 +1,2 @@
+regression     TOTAL=67   PASS=67   FAIL=0   
+regression6    TOTAL=     PASS=49   FAIL=0   

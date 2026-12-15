@@ -1,0 +1,11 @@
+FX6.9 移动版六视口验证
+========================
+执行时间：2026-11-23
+命令：env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE ./node_modules/.bin/electron mobile/verify.js
+结果：MOBILE_VERIFY PASS=419 FAIL=0
+
+说明：
+- 本版为纯文本精修（20 处去 AI 味改写），剧本文本与结构不变（653 拍）。
+- www 重建 187 JS / sw 304 文件，无备份垃圾；is-full 隔离 190 处。
+- 新增 data69.js 版本标记已进包；无新 UI/CSS 层，演绎层沿用 FX6.8。
+- APK 本机无 adb/模拟器，未真机验证。

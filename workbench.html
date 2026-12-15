@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星洛工作台 · 三屏体验优化</title>
+<style>
+:root{
+  --bg:#f5f6fb; --card:#ffffff; --ink:#2c2f45; --muted:#8b8ea6;
+  --line:#e8e9f2; --accent:#7b7ce8; --accent-soft:#eeefff;
+  --pink:#f4a0c4; --pink-soft:#fff0f6; --teal:#63cfc6; --teal-soft:#e8faf7;
+  --amber:#f2b45c; --shadow:0 8px 28px rgba(80,82,140,.08);
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.6; min-height:100vh;
+  background-image:radial-gradient(circle at 12% 8%,#eef0ff 0,transparent 30%),
+                   radial-gradient(circle at 88% 4%,#fff0f6 0,transparent 26%);
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+
+/* header */
+header{
+  position:sticky;top:0;z-index:50;background:rgba(245,246,251,.88);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+}
+.hd{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:.5px}
+.logo-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--pink));
+  display:grid;place-items:center;color:#fff;font-size:18px;box-shadow:0 4px 12px rgba(123,124,232,.3)}
+.logo small{display:block;font-size:11px;color:var(--muted);font-weight:400;letter-spacing:1px}
+nav{display:flex;gap:6px;margin-left:auto;background:#fff;padding:5px;border-radius:13px;border:1px solid var(--line)}
+nav button{
+  border:0;background:transparent;color:var(--muted);font-size:14px;padding:8px 16px;
+  border-radius:9px;cursor:pointer;font-family:inherit;transition:.2s;white-space:nowrap
+}
+nav button:hover{color:var(--ink);background:var(--bg)}
+nav button.on{background:var(--accent);color:#fff;box-shadow:0 3px 10px rgba(123,124,232,.28)}
+
+/* generic */
+.page{display:none;animation:fade .35s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{padding:34px 0 22px}
+.hero h1{font-size:26px;font-weight:700;letter-spacing:-.5px}
+.hero p{color:var(--muted);font-size:14px;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+.card h2{font-size:16px;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.card h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.card .sub{font-size:12px;color:var(--muted);margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}nav{margin-left:0;width:100%;overflow:auto}}
+
+input,select,textarea,button{font-family:inherit}
+input[type=text],input[type=number],textarea,select{
+  border:1px solid var(--line);background:#fbfbfe;border-radius:10px;padding:9px 12px;
+  color:var(--ink);font-size:14px;outline:none;transition:.2s;width:100%
+}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px var(--accent-soft)}
+.btn{
+  border:0;background:var(--accent);color:#fff;padding:10px 18px;border-radius:10px;
+  font-size:14px;cursor:pointer;transition:.2s;font-weight:500
+}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn.sm{padding:6px 12px;font-size:12px}
+.row{display:flex;gap:10px;align-items:center}
+.spacer{flex:1}
+label.field{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.hint{font-size:12px;color:var(--muted);line-height:1.7}
+
+/* ---------- wallpaper ---------- */
+.drop{
+  border:2px dashed #d5d7ea;border-radius:14px;padding:30px 20px;text-align:center;
+  background:linear-gradient(180deg,#fbfbff,#f8f9fd);cursor:pointer;transition:.2s
+}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop .big{font-size:30px;margin-bottom:6px}
+.drop b{font-size:14px;display:block}
+.drop span{font-size:12px;color:var(--muted)}
+.thumb{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px;border-radius:11px;background:var(--bg)}
+.thumb img{width:64px;height:44px;object-fit:cover;border-radius:7px}
+.thumb div{font-size:12px;color:var(--muted)}
+.thumb div b{display:block;color:var(--ink);font-size:13px}
+
+.screens{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
+.scr{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfbfe}
+.scr .t{font-size:13px;font-weight:600;margin-bottom:8px;display:flex;gap:6px;align-items:center}
+.scr .t i{width:18px;height:18px;border-radius:6px;display:grid;place-items:center;font-size:10px;color:#fff;font-style:normal}
+.scr.main .t i{background:var(--accent)} .scr.left .t i{background:var(--pink)} .scr.top .t i{background:var(--teal)}
+.scr .wh{display:flex;gap:6px;align-items:center}
+.scr input{width:100%;min-width:0;padding:7px 8px;font-size:13px}
+.scr .x{color:var(--muted);font-size:12px}
+
+.seg{display:flex;background:var(--bg);border-radius:10px;padding:4px;gap:4px;margin:14px 0}
+.seg button{flex:1;border:0;background:transparent;padding:8px 6px;border-radius:8px;font-size:13px;color:var(--muted);cursor:pointer;transition:.2s}
+.seg button.on{background:#fff;color:var(--accent);font-weight:600;box-shadow:0 2px 8px rgba(80,82,140,.1)}
+
+.stage{
+  position:relative;background:linear-gradient(135deg,#eceefa,#f7f4fb);
+  border:1px solid var(--line);border-radius:14px;padding:16px;overflow:hidden;
+  min-height:330px;display:flex;align-items:center;justify-content:center
+}
+.stage-inner{position:relative}
+.monitor{position:absolute;border:3px solid #fff;border-radius:8px;overflow:hidden;box-shadow:0 10px 24px rgba(60,62,110,.18);background:#222}
+.monitor canvas{display:block;width:100%;height:100%}
+.monitor .tag{position:absolute;left:0;top:0;background:rgba(30,32,55,.72);color:#fff;font-size:10px;padding:2px 6px;border-radius:0 0 6px 0;pointer-events:none}
+#mMain{cursor:crosshair}
+.focus-mark{position:absolute;width:16px;height:16px;border:2px solid #fff;border-radius:50%;transform:translate(-50%,-50%);
+  box-shadow:0 0 0 2px rgba(123,124,232,.7),0 2px 6px rgba(0,0,0,.3);pointer-events:none}
+.focus-mark::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;background:#fff;border-radius:50%;transform:translate(-50%,-50%)}
+.status{margin-top:12px;font-size:12px;color:var(--muted);min-height:20px}
+.status.ok{color:#3aa88f}
+.export-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+/* ---------- panel ---------- */
+.panel{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+@media(max-width:820px){.panel{grid-template-columns:1fr}}
+.clock-box{text-align:center;padding:26px 10px;position:relative}
+.clock-time{font-size:64px;font-weight:200;letter-spacing:-3px;line-height:1;font-variant-numeric:tabular-nums}
+.clock-time .sec{font-size:26px;color:var(--muted);letter-spacing:0}
+.clock-date{color:var(--muted);font-size:14px;margin-top:10px}
+.clock-greet{display:inline-block;margin-top:14px;background:var(--pink-soft);color:#d4669a;padding:5px 14px;border-radius:20px;font-size:13px}
+.mascot{width:96px;height:96px;margin:0 auto 8px;display:block;animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.mascot .eye{animation:blink 5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+
+.pomo{text-align:center}
+.pomo-tabs{display:flex;gap:6px;justify-content:center;margin-bottom:18px}
+.pomo-tabs button{border:0;background:var(--bg);color:var(--muted);padding:6px 14px;border-radius:9px;font-size:12px;cursor:pointer}
+.pomo-tabs button.on{background:var(--accent);color:#fff}
+.ring{width:180px;height:180px;margin:0 auto;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:conic-gradient(var(--accent) var(--p,0%),var(--line) 0)}
+.ring::before{content:"";position:absolute;inset:12px;background:#fff;border-radius:50%}
+.ring .inner{position:relative;text-align:center}
+.ring .t{font-size:38px;font-weight:300;font-variant-numeric:tabular-nums;line-height:1.1}
+.ring .m{font-size:11px;color:var(--muted);margin-top:2px}
+.pomo-ctrl{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.pomo-meta{font-size:12px;color:var(--muted);margin-top:12px}
+
+.task-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.task-item:last-child{border:0}
+.task-item input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);cursor:pointer;flex:none}
+.task-item .txt{flex:1;word-break:break-all}
+.task-item.done .txt{text-decoration:line-through;color:var(--muted)}
+.task-item .del{border:0;background:transparent;color:#c9cada;cursor:pointer;font-size:18px;line-height:1;padding:2px 6px}
+.task-item .del:hover{color:var(--pink)}
+.task-stats{font-size:12px;color:var(--muted);margin-top:10px}
+textarea#noteArea{min-height:150px;resize:vertical;line-height:1.7}
+.note-bar{display:flex;align-items:center;font-size:12px;color:var(--muted);margin-top:8px}
+
+/* ---------- guide ---------- */
+.gcard{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:12px;overflow:hidden;transition:.2s}
+.gcard:hover{border-color:#cfd0ea;box-shadow:var(--shadow)}
+.gcard .head{padding:16px 18px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.gcard .badge{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;font-size:16px;flex:none}
+.gcard .head b{font-size:15px;display:block}
+.gcard .head span{font-size:12px;color:var(--muted)}
+.gcard .arrow{margin-left:auto;color:var(--muted);transition:.2s}
+.gcard.open .arrow{transform:rotate(90deg)}
+.gcard .body{display:none;padding:0 18px 18px;font-size:13px;color:#5b5e75;line-height:1.85}
+.gcard.open .body{display:block}
+.gcard .body ul{padding-left:18px}
+.gcard .body li{margin:3px 0}
+.chip{display:inline-block;background:var(--bg);border-radius:6px;padding:2px 8px;font-size:11px;color:var(--muted);margin:2px 4px 2px 0}
+.check{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
+.check:last-child{border:0}
+.check input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.check.done span{color:var(--muted);text-decoration:line-through}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:30px 0 10px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);background:#2c2f45;color:#fff;
+  padding:10px 20px;border-radius:10px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;z-index:100}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div class="logo">
+      <div class="logo-mark">✦</div>
+      <div>星洛工作台<small>XINGLUO DECK</small></div>
+    </div>
+    <nav>
+      <button class="on" data-page="wall">壁纸工坊</button>
+      <button data-page="panel">副屏面板</button>
+      <button data-page="guide">布局向导</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ============ 壁纸工坊 ============ -->
+<section class="page on" id="page-wall">
+  <div class="hero">
+    <h1>壁纸工坊</h1>
+    <p>一张图切成三块，贴合你「主屏 + 左竖屏 + 上屏」的真实布局，再也不会出现拉伸和错位。</p>
+  </div>
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <h2><span class="dot"></span>选择图片</h2>
+        <div class="sub">支持拖拽、点击选择，或直接 Ctrl+V 粘贴截图</div>
+        <div class="drop" id="drop">
+          <div class="big">🖼️</div>
+          <b>把图片拖到这里，或点击选择</b>
+          <span>建议 2560×1440 以上，横屏竖屏通用</span>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+        <div class="row" style="margin-top:12px">
+          <button class="btn ghost sm" id="btnDemo">没有图片？用示例图试试</button>
+          <span class="hint">也可以直接 Ctrl+V 粘贴截图</span>
+        </div>
+        <div class="thumb" id="thumb" style="display:none">
+          <img id="thumbImg" alt="预览">
+          <div><b id="thumbName">—</b><span id="thumbSize">—</span></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h2><span class="dot" style="background:var(--pink)"></span>屏幕参数</h2>
+        <div class="sub">按你的实际分辨率填写，预览会按真实比例摆放</div>
+        <div class="screens">
+          <div class="scr main">
+            <div class="t"><i>主</i>中央主屏</div>
+            <div class="wh"><input type="number" id="w1" value="2560" min="1"><span class="x">×</span><input type="number" id="h1" value="1080" min="1"></div>
+          </div>
+          <div class="scr left">
+            <div class="t"><i>竖</i>左侧竖屏</div>
+            <div class="wh"><input type="number" id="w2" value="1080" min="1"><span class="x">×</span><input type="number" id="h2" value="1920" min="1"></div>
+          </div>
+          <div class="scr top">
+            <div class="t"><i>上</i>上方小屏</div>
+            <div class="wh"><input type="number" id="w3" value="1920" min="1"><span class="x">×</span><input type="number" id="h3" value="1080" min="1"></div>
+          </div>
+        </div>
+        <div class="seg" id="modeSeg">
+          <button class="on" data-mode="smart">智能焦点</button>
+          <button data-mode="pano">横向拼接</button>
+          <button data-mode="each">各自铺满</button>
+        </div>
+        <div class="hint" id="modeHint">智能焦点：以同一视觉重心裁切三块屏，主体不会被切散。点击主屏预览可移动焦点。</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2><span class="dot" style="background:var(--teal)"></span>实时预览</h2>
+        <div class="sub">按你桌面的实际相对位置排列</div>
+        <div class="stage" id="stage">
+          <div class="stage-inner" id="stageInner">
+            <div class="monitor top" id="mTop"><canvas id="pvTop"></canvas><span class="tag">上方小屏</span></div>
+            <div class="monitor left" id="mLeft"><canvas id="pvLeft"></canvas><span class="tag">左侧竖屏</span></div>
+            <div class="monitor main" id="mMain"><canvas id="pvMain"></canvas><span class="tag">中央主屏</span><div class="focus-mark" id="focusMark"></div></div>
+          </div>
+        </div>
+        <div class="status" id="wallStatus">等待载入图片…</div>
+        <div class="export-row">
+          <button class="btn" id="btnAll">下载全部（3 张）</button>
+          <button class="btn ghost sm" data-dl="1">主屏 PNG</button>
+          <button class="btn ghost sm" data-dl="2">竖屏 PNG</button>
+          <button class="btn ghost sm" data-dl="3">上屏 PNG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 副屏面板 ============ -->
+<section class="page" id="page-panel">
+  <div class="hero">
+    <h1>副屏面板</h1>
+    <p>适合丢在竖屏或上屏：时间、专注计时、待办、便签。数据只存在你本机，刷新不丢。</p>
+  </div>
+  <div class="panel">
+    <div>
+      <div class="card clock-box">
+        <svg class="mascot" viewBox="0 0 100 100" aria-label="桌面小精灵">
+          <g transform="translate(50 52)">
+            <path d="M0 -34 L8 -14 L29 -17 L15 -2 L24 18 L4 10 L-8 26 L-12 6 L-32 4 L-18 -10 L-24 -30 L-5 -20 Z"
+              fill="#c9c5ff" stroke="#a9a4f5" stroke-width="1.5"/>
+            <circle cx="-7" cy="-4" r="3.2" fill="#4a4d6b" class="eye" style="transform-origin:-7px -4px"/>
+            <circle cx="7" cy="-4" r="3.2" fill="#4a4d6b" class="eye" style="transform-origin:7px -4px"/>
+            <path d="M-4 6 Q0 10 4 6" fill="none" stroke="#4a4d6b" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="-14" cy="3" r="3" fill="#ffb6cf" opacity=".7"/>
+            <circle cx="14" cy="3" r="3" fill="#ffb6cf" opacity=".7"/>
+          </g>
+        </svg>
+        <div class="clock-time" id="clockTime">00:00<span class="sec">:00</span></div>
+        <div class="clock-date" id="clockDate">—</div>
+        <div class="clock-greet" id="clockGreet">你好</div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h2><span class="dot" style="background:var(--pink)"></span>专注计时</h2>
+        <div class="sub">番茄工作法 · 结束会响铃提醒</div>
+        <div class="pomo">
+          <div class="pomo-tabs" id="pomoTabs">
+            <button class="on" data-t="focus">专注 25</button>
+            <button data-t="short">短休 5</button>
+            <button data-t="long">长休 15</button>
+          </div>
+          <div class="ring" id="pomoRing"><div class="inner"><div class="t" id="pomoTime">25:00</div><div class="m" id="pomoMode">专注时间</div></div></div>
+          <div class="pomo-ctrl">
+            <button class="btn" id="pomoStart">开始</button>
+            <button class="btn ghost" id="pomoReset">重置</button>
+            <button class="btn ghost" id="pomoSkip">跳过</button>
+          </div>
+          <div class="pomo-meta" id="pomoMeta">今日完成 0 个番茄 · 空格键可开始/暂停</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2><span class="dot" style="background:var(--teal)"></span>待办清单</h2>
+        <div class="sub">回车添加，点击文字标记完成</div>
+        <div class="row">
+          <input type="text" id="taskInput" placeholder="写下一件要做的事…">
+          <button class="btn" id="taskAdd" style="flex:none">添加</button>
+        </div>
+        <div id="taskList" style="margin-top:12px"></div>
+        <div class="task-stats"><span id="taskStats">共 0 项</span> · <button class="btn ghost sm" id="taskClear">清除已完成</button></div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h2><span class="dot" style="background:var(--amber)"></span>随手便签</h2>
+        <div class="sub">灵感、临时记的东西，自动保存到本机</div>
+        <textarea id="noteArea" placeholder="想到什么就写在这里…"></textarea>
+        <div class="note-bar"><span id="noteStatus">已自动保存</span><span class="spacer"></span><button class="btn ghost sm" id="btnFull">全屏显示</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 布局向导 ============ -->
+<section class="page" id="page-guide">
+  <div class="hero">
+    <h1>布局向导</h1>
+    <p>三块屏各司其职，眼睛才不容易累。点开每张卡片看具体建议，勾选你已经在做的。</p>
+  </div>
+  <div class="grid2">
+    <div>
+      <div class="gcard open" data-g="main">
+        <div class="head"><div class="badge" style="background:var(--accent)">主</div><div><b>中央主屏 · 专注区</b><span>分辨率最高、正对视线</span></div><span class="arrow">›</span></div>
+        <div class="body">放最需要专注、鼠标操作最频繁的东西：<ul>
+          <li>游戏引擎视口、场景编辑器</li>
+          <li>主代码窗口 / 时间线</li>
+          <li>只保留 1–2 个窗口，不要堆满</li>
+        </ul><span class="chip">高交互</span><span class="chip">视线中心</span></div>
+      </div>
+      <div class="gcard" data-g="left">
+        <div class="head"><div class="badge" style="background:var(--pink)">竖</div><div><b>左侧竖屏 · 资料区</b><span>纵向空间长，适合长列表</span></div><span class="arrow">›</span></div>
+        <div class="body">竖屏真正的优势是纵向长度，别拿它写代码：<ul>
+          <li>文档、网页阅读（阅读模式）</li>
+          <li>资源树、长日志文件、任务清单</li>
+          <li>聊天窗口、待办、代码 diff 审阅</li>
+        </ul><span class="chip">长内容</span><span class="chip">低频操作</span></div>
+      </div>
+      <div class="gcard" data-g="top">
+        <div class="head"><div class="badge" style="background:var(--teal)">上</div><div><b>上方小屏 · 状态区</b><span>余光一扫就能看到</span></div><span class="arrow">›</span></div>
+        <div class="body">放一眼就懂、不需要点击的状态信息：<ul>
+          <li>CPU / GPU / 内存占用、FPS</li>
+          <li>构建状态、Git 分支、时钟</li>
+          <li>本面板的专注计时器就适合放这里</li>
+        </ul><span class="chip">只读</span><span class="chip">余光可见</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2><span class="dot"></span>落地清单</h2>
+        <div class="sub">勾选已经在做的，进度存在本机</div>
+        <label class="check" data-k="c1"><input type="checkbox"><span>三屏顶边对齐，侧屏向内微转</span></label>
+        <label class="check" data-k="c2"><input type="checkbox"><span>每块屏单独设置缩放（竖屏建议 150%+）</span></label>
+        <label class="check" data-k="c3"><input type="checkbox"><span>任务栏只在主屏显示</span></label>
+        <label class="check" data-k="c4"><input type="checkbox"><span>用 FancyZones 给主屏预设窗口分区</span></label>
+        <label class="check" data-k="c5"><input type="checkbox"><span>三屏色温亮度调成接近</span></label>
+        <label class="check" data-k="c6"><input type="checkbox"><span>主屏壁纸已用本工具切成三块</span></label>
+        <div class="hint" style="margin-top:16px">提示：切好的壁纸，在「设置 → 个性化 → 背景」里对每块屏单独指定图片，选「填充」即可。</div>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <h2><span class="dot" style="background:var(--pink)"></span>手机副屏怎么用</h2>
+        <div class="hint">
+          如果之后把手机接成第四屏，它延迟较高、不适合精确点击。最好的用法是放<b>只读的常驻信息</b>：构建状态、日志、任务清单、音乐播放器。<br><br>
+          推荐先用 <b>spacedesk</b>（免费）走 USB 网络共享，嫌糊再换 Splashtop Wired XDisplay。
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">星洛工作台 · 单文件本地应用 · 数据只存在你的浏览器</div>
+</section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============ 工具 ============ */
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200)}
+function load(k,d){try{const v=localStorage.getItem("xl_"+k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem("xl_"+k,JSON.stringify(v))}catch(e){}}
+function downloadCanvas(cv,name){cv.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)},"image/png")}
+
+/* ============ 导航 ============ */
+$$("nav button").forEach(b=>b.addEventListener("click",()=>{
+  $$("nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+  $$(".page").forEach(p=>p.classList.remove("on"));$("#page-"+b.dataset.page).classList.add("on");
+}));
+
+/* ============ 壁纸工坊 ============ */
+const WALL={img:null,mode:"smart",focus:{x:.5,y:.5},pano:document.createElement("canvas")};
+const PREV={1:["pvMain","mMain","w1","h1"],2:["pvLeft","mLeft","w2","h2"],3:["pvTop","mTop","w3","h3"]};
+
+function dims(){return [1,2,3].map(i=>({w:Math.max(1,+$("#w"+i).value||1),h:Math.max(1,+$("#h"+i).value||1)}))}
+function coverRect(iw,ih,tw,th,f){
+  const sa=iw/ih,ta=tw/th;let sw,sh;
+  if(sa>ta){sh=ih;sw=ih*ta}else{sw=iw;sh=iw/ta}
+  return{sx:(iw-sw)*f.x,sy:(ih-sh)*f.y,sw,sh}
+}
+function buildPano(D){
+  const totalW=D[0].w+D[1].w+D[2].w,H=Math.max(D[0].h,D[1].h,D[2].h);
+  WALL.pano.width=totalW;WALL.pano.height=H;
+  const c=WALL.pano.getContext("2d"),r=coverRect(WALL.img.width,WALL.img.height,totalW,H,WALL.focus);
+  c.clearRect(0,0,totalW,H);c.drawImage(WALL.img,r.sx,r.sy,r.sw,r.sh,0,0,totalW,H);
+  WALL.offset=[0,D[0].w,D[0].w+D[1].w];WALL.panoH=H;
+}
+function drawScreen(cv,i,D,full){
+  const cvW=full?D[i-1].w:cv._pw,cvH=full?D[i-1].h:cv._ph;
+  cv.width=cvW;cv.height=cvH;
+  const c=cv.getContext("2d");c.clearRect(0,0,cvW,cvH);
+  if(WALL.mode==="pano"){
+    const sx=WALL.offset[i-1],sw=D[i-1].w,sy=(WALL.panoH-D[i-1].h)*WALL.focus.y,sh=D[i-1].h;
+    c.drawImage(WALL.pano,sx,sy,sw,sh,0,0,cvW,cvH);
+  }else{
+    const f=WALL.mode==="each"?{x:.5,y:.5}:WALL.focus;
+    const r=coverRect(WALL.img.width,WALL.img.height,D[i-1].w,D[i-1].h,f);
+    c.drawImage(WALL.img,r.sx,r.sy,r.sw,r.sh,0,0,cvW,cvH);
+  }
+}
+function layoutStage(D){
+  const scale=Math.min(1,420/D[0].w,240/D[0].h);
+  const s=D.map(d=>({w:Math.round(d.w*scale),h:Math.round(d.h*scale)}));
+  const gap=14;
+  const leftW=s[1].w,mainW=s[0].w,topW=s[2].w,topH=s[2].h;
+  const topLeft=leftW+gap+(mainW-topW)/2;
+  const rowTop=topH+gap;
+  const st=$("#stageInner");
+  st.style.width=(leftW+gap+mainW)+"px";
+  st.style.height=(rowTop+Math.max(s[0].h,s[1].h))+"px";
+  const put=(id,x,y,w,h,cv)=>{const e=$(id);e.style.left=x+"px";e.style.top=y+"px";e.style.width=w+"px";e.style.height=h+"px";
+    if(cv){cv._pw=w;cv._ph=h}};
+  put("#mTop",Math.max(0,topLeft),0,topW,topH,$("#pvTop"));
+  put("#mLeft",0,rowTop,leftW,s[1].h,$("#pvLeft"));
+  put("#mMain",leftW+gap,rowTop,mainW,s[0].h,$("#pvMain"));
+  const fm=$("#focusMark");fm.style.left=(WALL.focus.x*100)+"%";fm.style.top=(WALL.focus.y*100)+"%";
+  fm.style.display=WALL.mode==="each"?"none":"block";
+}
+function renderWall(){
+  const D=dims();
+  if(!WALL.img){layoutStage(D);return}
+  if(WALL.mode==="pano")buildPano(D);
+  [1,2,3].forEach(i=>drawScreen($("#"+PREV[i][0]),i,D,false));
+  layoutStage(D);
+  const st=$("#wallStatus");st.className="status ok";
+  st.textContent="已生成 · 主屏 "+D[0].w+"×"+D[0].h+" · 竖屏 "+D[1].w+"×"+D[1].h+" · 上屏 "+D[2].w+"×"+D[2].h;
+}
+function setImage(src,name){
+  const img=new Image();
+  img.onload=()=>{
+    WALL.img=img;
+    $("#thumbImg").src=src;$("#thumbName").textContent=name||"已载入图片";
+    $("#thumbSize").textContent=img.width+" × "+img.height+" px";
+    $("#thumb").style.display="flex";$("#drop").style.display="none";
+    renderWall();
+  };
+  img.onerror=()=>toast("图片读取失败，换一张试试");
+  img.src=src;
+}
+function makeDemo(){
+  const c=document.createElement("canvas");c.width=2400;c.height=1350;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,2400,1350);g.addColorStop(0,"#6a7ce8");g.addColorStop(.5,"#a07fe0");g.addColorStop(1,"#f2a6c8");
+  x.fillStyle=g;x.fillRect(0,0,2400,1350);
+  for(let i=0;i<160;i++){x.fillStyle="rgba(255,255,255,"+(Math.random()*.55+.15)+")";const r=Math.random()*2.2+1;x.beginPath();x.arc(Math.random()*2400,Math.random()*900,r,0,7);x.fill()}
+  x.fillStyle="rgba(255,255,255,.12)";x.beginPath();x.arc(1200,640,300,0,7);x.fill();
+  x.fillStyle="#fff";x.font="bold 92px Microsoft YaHei,sans-serif";x.textAlign="center";
+  x.fillText("星 洛 工 作 台",1200,660);
+  x.font="36px Microsoft YaHei,sans-serif";x.fillStyle="rgba(255,255,255,.8)";x.fillText("示例图 · 拖入你自己的壁纸效果更好",1200,730);
+  setImage(c.toDataURL("image/png"),"示例图 2400×1350");
+}
+$("#drop").addEventListener("click",()=>$("#fileInput").click());
+$("#fileInput").addEventListener("change",e=>{const f=e.target.files[0];if(f)setImage(URL.createObjectURL(f),f.name)});
+["dragenter","dragover"].forEach(t=>$("#drop").addEventListener(t,e=>{e.preventDefault();$("#drop").classList.add("over")}));
+["dragleave","drop"].forEach(t=>$("#drop").addEventListener(t,e=>{e.preventDefault();$("#drop").classList.remove("over")}));
+$("#drop").addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f&&f.type.startsWith("image/"))setImage(URL.createObjectURL(f),f.name)});
+document.addEventListener("paste",e=>{const it=(e.clipboardData||{}).items||[];for(const i of it)if(i.type.startsWith("image/")){setImage(URL.createObjectURL(i.getAsFile()),"剪贴板图片");break}});
+$("#btnDemo").addEventListener("click",makeDemo);
+$$("#modeSeg button").forEach(b=>b.addEventListener("click",()=>{
+  $$("#modeSeg button").forEach(x=>x.classList.remove("on"));b.classList.add("on");WALL.mode=b.dataset.mode;
+  $("#modeHint").textContent={smart:"智能焦点：以同一视觉重心裁切三块屏，主体不会被切散。点击主屏预览可移动焦点。",pano:"横向拼接：把图片当作一条横向长卷，三块屏连续显示同一幅画面。",each:"各自铺满：每块屏独立居中裁切同一张图，简单直接。"}[WALL.mode];
+  save("wallMode",WALL.mode);renderWall();
+}));
+$("#mMain").addEventListener("click",e=>{
+  if(WALL.mode==="each"){toast("「各自铺满」模式下焦点不可用");return}
+  const r=e.currentTarget.getBoundingClientRect();
+  WALL.focus={x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))};
+  save("wallFocus",WALL.focus);renderWall();
+});
+["w1","h1","w2","h2","w3","h3"].forEach(id=>{
+  $("#"+id).addEventListener("change",()=>{save("wallDims",dims());renderWall()});
+});
+function exportOne(i){
+  if(!WALL.img){toast("请先载入图片");return}
+  const D=dims(),cv=document.createElement("canvas");drawScreen(cv,i,D,true);
+  const n=["主屏","竖屏","上屏"][i-1];downloadCanvas(cv,"星洛壁纸_"+n+"_"+D[i-1].w+"x"+D[i-1].h+".png");
+}
+$$("[data-dl]").forEach(b=>b.addEventListener("click",()=>exportOne(+b.dataset.dl)));
+$("#btnAll").addEventListener("click",()=>{if(!WALL.img){toast("请先载入图片");return}
+  toast("开始下载 3 张壁纸…");[1,2,3].forEach((i,k)=>setTimeout(()=>exportOne(i),k*400))});
+(function initWall(){
+  const d=load("wallDims",null);if(d&&d.length===3)d.forEach((v,i)=>{$("#w"+(i+1)).value=v.w;$("#h"+(i+1)).value=v.h});
+  WALL.focus=load("wallFocus",{x:.5,y:.5});
+  const m=load("wallMode","smart");const btn=$$("#modeSeg button").find(b=>b.dataset.mode===m);
+  if(btn){$$("#modeSeg button").forEach(x=>x.classList.remove("on"));btn.classList.add("on");WALL.mode=m;
+    $("#modeHint").textContent={smart:"智能焦点：以同一视觉重心裁切三块屏，主体不会被切散。点击主屏预览可移动焦点。",pano:"横向拼接：把图片当作一条横向长卷，三块屏连续显示同一幅画面。",each:"各自铺满：每块屏独立居中裁切同一张图，简单直接。"}[m]}
+  renderWall();
+})();
+
+/* ============ 副屏面板 ============ */
+function tickClock(){
+  const d=new Date(),p=n=>String(n).padStart(2,"0");
+  $("#clockTime").innerHTML=p(d.getHours())+":"+p(d.getMinutes())+'<span class="sec">:'+p(d.getSeconds())+"</span>";
+  const wk=["日","一","二","三","四","五","六"][d.getDay()];
+  $("#clockDate").textContent=d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日 · 星期"+wk;
+  const h=d.getHours();$("#clockGreet").textContent=h<6?"夜深了，注意休息":h<11?"早上好":h<14?"中午好":h<18?"下午好":h<23?"晚上好":"夜深了，注意休息";
+}
+tickClock();setInterval(tickClock,1000);
+
+const POMO={dur:{focus:25*60,short:5*60,long:15*60},mode:"focus",left:25*60,run:false,cycle:0,timer:null};
+let audioCtx=null;
+function beep(times){
+  try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    for(let i=0;i<times;i++)setTimeout(()=>{
+      const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);
+      o.type="sine";o.frequency.setValueAtTime(880+i*120,audioCtx.currentTime);
+      g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.22,audioCtx.currentTime+.02);
+      g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.35);
+      o.start();o.stop(audioCtx.currentTime+.36);
+    },i*450);
+  }catch(e){}
+}
+function renderPomo(){
+  const m={focus:"专注时间",short:"短休息",long:"长休息"}[POMO.mode];
+  $("#pomoTime").textContent=String(Math.floor(POMO.left/60)).padStart(2,"0")+":"+String(POMO.left%60).padStart(2,"0");
+  $("#pomoMode").textContent=POMO.run?"计时中 · "+m:m;
+  const total=POMO.dur[POMO.mode],pct=(total-POMO.left)/total*100;
+  $("#pomoRing").style.setProperty("--p",pct.toFixed(1)+"%");
+  $("#pomoStart").textContent=POMO.run?"暂停":"开始";
+  $("#pomoMeta").textContent="今日完成 "+POMO.cycle+" 个番茄 · 空格键可开始/暂停";
+}
+function setMode(t){POMO.mode=t;POMO.left=POMO.dur[t];stopPomo();
+  $$("#pomoTabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));renderPomo()}
+function stopPomo(){POMO.run=false;clearInterval(POMO.timer);POMO.timer=null}
+function startPomo(){
+  if(POMO.run){stopPomo();renderPomo();return}
+  POMO.run=true;renderPomo();
+  POMO.timer=setInterval(()=>{
+    POMO.left--;
+    if(POMO.left<=0){
+      stopPomo();beep(3);
+      if(POMO.mode==="focus"){POMO.cycle++;save("pomoCycle",POMO.cycle);setMode(POMO.cycle%4===0?"long":"short");toast("专注完成，休息一下吧")}
+      else{setMode("focus");toast("休息结束，继续加油")}
+      return;
+    }
+    renderPomo();
+  },1000);
+}
+$$("#pomoTabs button").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.t)));
+$("#pomoStart").addEventListener("click",startPomo);
+$("#pomoReset").addEventListener("click",()=>{stopPomo();POMO.left=POMO.dur[POMO.mode];renderPomo()});
+$("#pomoSkip").addEventListener("click",()=>{stopPomo();setMode(POMO.mode==="focus"?(POMO.cycle%4===3?"long":"short"):"focus")});
+document.addEventListener("keydown",e=>{
+  if(e.code==="Space"&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)&&$("#page-panel").classList.contains("on")){
+    e.preventDefault();startPomo();
+  }
+});
+POMO.cycle=load("pomoCycle",0);
+renderPomo();
+
+/* tasks */
+let tasks=load("tasks",[]);
+function renderTasks(){
+  const box=$("#taskList");box.innerHTML="";
+  tasks.forEach(t=>{
+    const el=document.createElement("div");el.className="task-item"+(t.done?" done":"");
+    const cb=document.createElement("input");cb.type="checkbox";cb.checked=t.done;
+    cb.onchange=()=>{t.done=cb.checked;save("tasks",tasks);renderTasks()};
+    const tx=document.createElement("span");tx.className="txt";tx.textContent=t.text;
+    tx.onclick=()=>{t.done=!t.done;save("tasks",tasks);renderTasks()};
+    const dl=document.createElement("button");dl.className="del";dl.textContent="×";
+    dl.onclick=()=>{tasks=tasks.filter(x=>x.id!==t.id);save("tasks",tasks);renderTasks()};
+    el.append(cb,tx,dl);box.appendChild(el);
+  });
+  const done=tasks.filter(t=>t.done).length;
+  $("#taskStats").textContent="共 "+tasks.length+" 项 · 已完成 "+done+" 项";
+}
+function addTask(){
+  const v=$("#taskInput").value.trim();if(!v)return;
+  tasks.push({id:Date.now()+Math.random(),text:v,done:false});$("#taskInput").value="";
+  save("tasks",tasks);renderTasks();
+}
+$("#taskAdd").addEventListener("click",addTask);
+$("#taskInput").addEventListener("keydown",e=>{if(e.key==="Enter")addTask()});
+$("#taskClear").addEventListener("click",()=>{tasks=tasks.filter(t=>!t.done);save("tasks",tasks);renderTasks()});
+renderTasks();
+
+/* notes */
+const note=$("#noteArea");note.value=load("notes","");
+let noteT=null;
+note.addEventListener("input",()=>{
+  $("#noteStatus").textContent="输入中…";clearTimeout(noteT);
+  noteT=setTimeout(()=>{save("notes",note.value);$("#noteStatus").textContent="已自动保存 · "+new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"})},500);
+});
+$("#btnFull").addEventListener("click",()=>{
+  const el=$("#page-panel");
+  if(!document.fullscreenElement){el.requestFullscreen&&el.requestFullscreen()}else{document.exitFullscreen()}
+});
+
+/* ============ 布局向导 ============ */
+$$(".gcard .head").forEach(h=>h.addEventListener("click",()=>h.parentElement.classList.toggle("open")));
+const checks=load("guideChecks",{});
+$$(".check").forEach(c=>{
+  const k=c.dataset.k,cb=c.querySelector("input");cb.checked=!!checks[k];c.classList.toggle("done",cb.checked);
+  cb.onchange=()=>{checks[k]=cb.checked;save("guideChecks",checks);c.classList.toggle("done",cb.checked)};
+});
+</script>
+</body>
+</html>

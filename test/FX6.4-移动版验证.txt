@@ -1,0 +1,22 @@
+FX6.4 移动版验证
+
+命令：env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE electron mobile/verify.js
+结果：MOBILE_VERIFY PASS=410 FAIL=0
+
+版本：6.4.0 / FX6.4 / versionCode 640
+新增层：data64.js / world64.js / ui64.js（缺陷修复，无 CSS）
+verChip：FX6.4，由 DATA.FX64_VERSION 前缀驱动。
+新增断言：fx64Version（6.4.0）、fx64Loaded（FX64._init.todo 与 UI64._init.tabSheet）。
+
+本轮修复的移动版相关行为：
+- 切页签先收起已打开的 sheet 与遮罩，弹层不再盖住新页面。
+- 待办反复勾选不再刷经验（每 id 只奖一次，取消回滚）。
+- 便签脏字段归一，时间不再显示 NaN。
+- 跨现实日专注统计归零，总累计不变。
+- 标题栏三个圆点行为一致。
+
+构建：python mobile/build.py
+WWW rebuilt: 289 files, 289 precache entries, cache=xingluogu-mobile-066d95d7b575
+构建期桌面 is-full 规则已隔离 190 处。
+
+说明：本机无 adb / 模拟器，APK 未做真机验证。

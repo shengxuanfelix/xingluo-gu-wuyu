@@ -1,0 +1,133 @@
+# FX4.4 回归日志
+
+执行环境
+- Windows 10.0.26200 x64
+- Electron 33.4.11 / Node 22.22.2
+- 单套 `env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE ./node_modules/.bin/electron test/regressionNN.js`
+- 批量 `bash test/_runall.sh`
+
+## 一、全量 36 套
+
+```
+regression     TOTAL=67    PASS=67    FAIL=0
+regression6    TOTAL=       PASS=49    FAIL=0
+regression7    TOTAL=83    PASS=83    FAIL=0    CONSOLE_ERRORS=0
+regression8    TOTAL=94    PASS=94    FAIL=0    CONSOLE_ERRORS=0
+regression9    TOTAL=67    PASS=67    FAIL=0    CONSOLE_ERRORS=0
+regression10   TOTAL=46    PASS=46    FAIL=0    CONSOLE_ERRORS=0
+regression11   TOTAL=44    PASS=44    FAIL=0    CONSOLE_ERRORS=0
+regression12   TOTAL=66    PASS=66    FAIL=0    CONSOLE_ERRORS=0
+regression13   TOTAL=130   PASS=130   FAIL=0    CONSOLE_ERRORS=0
+regression15   TOTAL=157   PASS=157   FAIL=0    CONSOLE_ERRORS=0
+regression16   TOTAL=83    PASS=83    FAIL=0    CONSOLE_ERRORS=0
+regression17   TOTAL=57    PASS=57    FAIL=0    CONSOLE_ERRORS=0
+regression18   TOTAL=104   PASS=104   FAIL=0    CONSOLE_ERRORS=0
+regression19   TOTAL=103   PASS=103   FAIL=0
+regression20   TOTAL=26    PASS=26    FAIL=0
+regression21   TOTAL=211   PASS=211   FAIL=0    CONSOLE_ERRORS=0
+regression22   TOTAL=131   PASS=131   FAIL=0    CONSOLE_ERRORS=0
+regression23   TOTAL=111   PASS=111   FAIL=0    CONSOLE_ERRORS=0
+regression24   TOTAL=104   PASS=104   FAIL=0    CONSOLE_ERRORS=0
+regression25   TOTAL=119   PASS=119   FAIL=0    CONSOLE_ERRORS=0
+regression26   TOTAL=95    PASS=95    FAIL=0    CONSOLE_ERRORS=0
+regression27   TOTAL=135   PASS=135   FAIL=0    CONSOLE_ERRORS=0
+regression28   TOTAL=119   PASS=119   FAIL=0    CONSOLE_ERRORS=0
+regression29   TOTAL=185   PASS=185   FAIL=0    CONSOLE_ERRORS=0
+regression30   TOTAL=114   PASS=114   FAIL=0    CONSOLE_ERRORS=0
+regression31   TOTAL=124   PASS=124   FAIL=0    CONSOLE_ERRORS=0
+regression32   TOTAL=186   PASS=186   FAIL=0    CONSOLE_ERRORS=0
+regression33   TOTAL=101   PASS=101   FAIL=0    CONSOLE_ERRORS=0
+regression34   TOTAL=66    PASS=66    FAIL=0    CONSOLE_ERRORS=0
+regression35   TOTAL=68    PASS=68    FAIL=0    CONSOLE_ERRORS=0
+regression36   TOTAL=75    PASS=75    FAIL=0    CONSOLE_ERRORS=0
+regression37   TOTAL=125   PASS=125   FAIL=0    CONSOLE_ERRORS=0
+regression38   TOTAL=235   PASS=235   FAIL=0    CONSOLE_ERRORS=0
+regression39   TOTAL=99    PASS=99    FAIL=0    CONSOLE_ERRORS=0
+regression40   TOTAL=98    PASS=98    FAIL=0    CONSOLE_ERRORS=0
+regression41   TOTAL=123   PASS=123   FAIL=0    CONSOLE_ERRORS=0
+===================
+ALL TOTAL=3751  PASS=3800  FAIL=0
+BAD: none
+```
+
+注：`ALL TOTAL` 少算 regression6 的 49 项（该套只输出 PASS/FAIL），以 PASS=3800 为准。
+
+中间过程记录：加完 FX4.4 层先跑了一轮，`regression40` 出现 1 条 FAIL
+（`B.renderWrapped`，断言查的是 `UI.renderWorld._fx40Wrapped`）。
+根因是新层包装时没继承历史标记，补上继承后单跑 98/0，全量复跑 3800/0。
+
+## 二、移动版六视口
+
+```
+MOBILE_VERIFY PASS=243 FAIL=0
+phonePortrait   scale 0.8728  rect 398x600   viewport 398x852
+phoneLandscape  scale 0.6017  rect 274x414   viewport 916x414
+fullOn          scale 0.6017  full=true
+fullOff         scale 0.6017  full=false
+tabletPortrait  scale 1.7544  rect 800x1207  viewport 800x1280
+tabletLandscape scale 1.1628  rect 530x800   viewport 1280x800
+```
+
+较上版 230 增加 13 条，全部是 FX4.4 层（模块存在性、样式顺序与隔离、脚本挂载顺序、
+渲染钩子、标记继承、进度条渲染、分母可达性）。
+
+## 三、打包 asar 实机
+
+```
+PKG_TOTAL=45 PASS=45 FAIL=0
+CONSOLE_ERRORS=0
+```
+
+`_pkgcheck38.js` 直接 `loadFile(app.asar/index.html)`，独立 partition + 清 localStorage。
+
+本轮修了它一个复发点：`ASAR` 路径原来写死 `build-FX4.3`，新版包没建好时会静默去校验上一版，
+两条版本断言报红却看不出原因。现在路径按 `package.json` 版本推导，找不到就打印
+`ASAR_MISSING <path>` 并以退出码 2 结束。
+
+## 四、修复复现
+
+```
+_verify44.js（10 项）
+PASS V.atlasNoDup              list 383 / items 383 / total 294 / dup 0
+PASS V.atlasDenom              分母不超过条目数
+PASS V.tavernLastHasName       卡片标题 = 纪师傅
+PASS V.divaDayKeyWrite         写入 d1
+PASS V.divaDayKeyClearsNextDay day+1 后自动解开
+PASS V.tavernGiftDeterministic 连抽三次同结果
+PASS V.mineRealMatchesLayout   9x9 配置 10 实际 10
+PASS V.badCropSanitized        ghost_crop 与 null 格清成空地
+PASS V.advanceDayNoThrow       无异常
+PASS V.saveKept                金币 4321 保住
+
+_verify44b.js（13 项）
+PASS F.modulesLoaded / F.hooksInstalled / F.tiers
+PASS F.stripRendered / F.stripChips
+PASS F.crossTier25   45% → 发 t25 600
+PASS F.coinsPaid / F.latched / F.noDoublePay
+PASS F.renderHookClaims  55% → 发 t50 1600
+PASS F.fullPaid      满册共 14800（12600 + 已发的 2200）
+PASS F.allClaimed / F.noPlaceholder / F.lineRendered
+```
+
+探针坑（写在这里省下次的时间）：
+- `FX44` 之外的陷阱：`story` / `state` 是全局裸名，`World.state()` 不存在；
+- `FX41.serve` 需要先 `f.mix = {base,mixer,method}` 才算调好酒；
+- `FX38.mineNew` 返回 `{ok, mine, fee}`，不是棋盘本身；
+- 注入坏档测 `load()` 前必须把 `window.save` 掐成空函数，否则 `beforeunload` 一次保存就把注入的档覆盖回去。
+
+## 五、视觉走查
+
+```
+fx44-strip 415x111，填充 174px（pct 45%），chips 4，已达成 1
+陈列室分类分母：作物 37/37、矿物 22/22、古物 9/9、佳酿 10/10
+HUD：图鉴 134/294（修前为 134/318）
+跨档提示：🏛 图鉴 25% · 初见架子 · +600 🪙
+```
+
+## 六、产物
+
+```
+NSIS  build-FX4.4/星洛谷狂想曲-FX4.4-安装包.exe   99,637,727 B
+APK   output/星洛谷狂想曲-FX4.4-Android.apk      13,040,377 B
+APK 条目 209 / assets/www 197 / versionCode 440 / versionName 4.4.0
+```

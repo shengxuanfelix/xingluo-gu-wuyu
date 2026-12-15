@@ -1,0 +1,47 @@
+/* =========================================================
+   style26.css —— FX2.5 「新面孔手札」样式（覆盖式，最后加载）
+   ---------------------------------------------------------
+   纪律同 style23/24/25：零 !important、零 opacity 声明、
+   零 animation-fill-mode:both。纯静态排版，不引入新动画。
+   ========================================================= */
+
+.fx26-book-card{
+  background:linear-gradient(180deg,#fff8ec,#f6e7cf);
+  border-color:#e0c298;
+}
+.fx26-book-acts{margin-top:7px;display:flex;gap:7px;}
+.fx26-book-acts .btn-s{flex:1;}
+
+.fx26-book{padding:2px 0 1px;}
+.fx26-book-intro{
+  font-size:11px;line-height:1.7;color:#7d5c39;
+  border-left:3px solid #e0bd85;padding-left:8px;margin-bottom:9px;
+}
+.fx26-book-empty{
+  text-align:center;font-size:11.5px;color:#9a7b55;
+  padding:18px 8px;border:1px dashed #e2c9a0;border-radius:10px;
+  background:#fdf6e8;
+}
+.fx26-entry{
+  display:flex;gap:9px;align-items:flex-start;min-width:0;
+  padding:8px;border:1px solid #e6cda5;border-radius:11px;
+  background:linear-gradient(180deg,#fffaf0,#f8ebd3);
+  margin-bottom:8px;
+}
+.fx26-entry-pt{
+  flex:none;width:52px;height:62px;overflow:hidden;border-radius:8px;
+  background:linear-gradient(180deg,#fdf3df,#efd9b5);
+  border:1px solid #e6cda5;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.fx26-entry-pt img,.fx26-entry-pt .dva-img,.fx26-entry-pt .art-pt-img{
+  max-height:62px;max-width:52px;object-fit:contain;pointer-events:none;
+}
+.fx26-entry-pt > *{max-height:62px;overflow:hidden;}
+.fx26-entry-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;}
+.fx26-entry-m b{font-size:12.5px;color:#5a3617;}
+.fx26-entry-m > span{font-size:10.5px;color:#9a744c;}
+.fx26-entry-btns{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px;}
+.fx26-entry-btns .btn-s{font-size:10.5px;padding:4px 7px;flex:none;}
+
+.fx26-npc-replay{margin-top:9px;border-top:1px solid #ecd9b8;padding-top:8px;}

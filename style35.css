@@ -1,0 +1,49 @@
+/* =========================================================
+   style35.css —— FX3.3 连刮与持仓
+   纪律：无 !important、无 @keyframes、无 animation、无 transition、
+        无 transform、无 opacity、无 is-full。类名统一 fx35- 前缀。
+   ========================================================= */
+
+.fx35-cash, .fx35-bulk, .fx35-hold { margin-top: 8px; }
+
+.fx35-cash-row, .fx35-short-note {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 6px;
+}
+
+.fx35-bulk-row {
+  display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px;
+}
+.fx35-bulk-row .btn {
+  flex: 1 1 auto; min-width: 0;
+  display: flex; align-items: baseline; justify-content: center; gap: 4px;
+}
+.fx35-bulk-row .btn i {
+  font-style: normal; font-size: 11px; color: #7a6f5c;
+}
+
+.fx35-sum {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 8px; margin: 4px 0 6px;
+}
+.fx35-sum b { font-size: 18px; color: #3b3323; }
+.fx35-sum b.up   { color: #b23b30; }
+.fx35-sum b.down { color: #2b6b45; }
+
+.fx35-rows { display: flex; flex-direction: column; gap: 3px; }
+.fx35-row {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; padding: 4px 6px;
+  border-radius: 6px; background: #f8f4ea; color: #3b3323;
+}
+.fx35-row b { flex: 0 0 auto; min-width: 42px; }
+.fx35-row .card-d { flex: 1 1 auto; min-width: 0; }
+.fx35-row .up   { flex: 0 0 auto; color: #b23b30; font-variant-numeric: tabular-nums; }
+.fx35-row .down { flex: 0 0 auto; color: #2b6b45; font-variant-numeric: tabular-nums; }
+
+.fx35-short-note { margin-top: 6px; }
+
+@media (max-width: 420px) {
+  .fx35-row { font-size: 11px; }
+  .fx35-bulk-row .btn { font-size: 11px; }
+}

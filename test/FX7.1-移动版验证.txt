@@ -1,0 +1,15 @@
+FX7.1 移动版六视口验证
+====================
+时间：2026-11-24
+命令：env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE ./node_modules/.bin/electron mobile/verify.js
+结果：MOBILE_VERIFY PASS=423 FAIL=0（较 FX7.0 的 421 多 2 项，为 fx71Version/fx71Loaded 新断言）
+
+www 重建（幂等无删除方式）：
+- 复制 index.html + 51 CSS + 190 JS 到 mobile/www/
+- is-full 隔离 190 处 → desk-full-off
+- index.html 注入 mobile meta / mobile.css / mobile.js
+- sw.js 重建：311 条目，backup 引用 0，缓存 SHA-256
+- FX7.1 四层 data71/world71/ui71/style71 均已入 www 且 index.html 引用正确
+
+说明：本版为玩家牵引系统（新手引导/成就牵引/心情签/氛围句），均为 UI 注入 + 纯展示，
+style71 无动效属性，移动版布局经六视口验证无溢出。APK 无 adb/模拟器，未真机验证。

@@ -1,0 +1,48 @@
+FX4.8 移动版验证
+==================
+
+命令：env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE ./node_modules/.bin/electron mobile/verify.js
+结果：MOBILE_VERIFY PASS=316 FAIL=0
+
+六视口：phonePortrait / phoneLandscape / fullOn / fullOff / tabletPortrait / tabletLandscape
+  phonePortrait   scale=0.8728  rect=[0,126,398,600]     viewport=[398,852]
+  phoneLandscape  scale=0.6017  rect=[321,0,274,414]     viewport=[916,414]
+  fullOn          scale=0.6017  rect=[321,0,274,414]     viewport=[916,414]
+  fullOff         scale=0.6017  rect=[321,0,274,414]     viewport=[916,414]
+  tabletPortrait  scale=1.7544  rect=[0,36,800,1207]     viewport=[800,1280]
+  tabletLandscape scale=1.1628  rect=[375,0,530,800]     viewport=[1280,800]
+
+副本构建：python mobile/build.py（最终源码重建，交付版）
+  WWW rebuilt: 211 files, 211 precache entries
+  cache = xingluogu-mobile-5768bc03ee5c
+  size  = 14.35 MB
+  桌面宽屏全屏规则已隔离: 190 处
+  四层新文件与工程源逐字节一致：
+    js/data48.js 7509 B / js/world48.js 13094 B / js/ui48.js 16184 B / style48.css 2869 B
+  style48.css 全文零 !important / @keyframes / opacity / animation / transition /
+    transform / is-full（连注释也避开）
+  注：style48.css 末段收紧常驻行 chip，修掉六入口把 #sceneBar 挤成零宽、
+      整页横向溢出 43px 的问题；只作用于常驻行直属 chip，滑动区快捷 chip 不变。
+
+FX4.8 新增静态断言：
+  fx48DataModule / fx48WorldModule / fx48UiModule / fx48StyleLast
+  fx48StyleIsolated / fx48Order / fx48BuildFile
+  verChip 优先级已切到 DATA.FX48_VERSION
+FX4.8 新增页面内断言（六视口各一份）：
+  fx48Loaded / fx48Version / fx48SceneMarks / fx48Scenes / fx48Chips
+  fx48Acts / fx48Events7 / fx48NoAnswerInState / fx48Cap / fx48Stones6
+  fx48ChipCompact（#sceneBar 内 chip 上限 10）
+  另有 _artifacts40.js 的 asar.order48 / index48 / asar.filesStyle48
+  以及 _pkgcheck38.js 的 10 条打包版断言
+
+APK：output/星洛谷狂想曲-FX4.8-Android.apk 13,102,913 B
+  versionCode=480 / versionName=4.8.0（aapt2 dump badging 实测）
+  APK 条目 225 / assets/www 213 / 五档 mipmap 齐全
+  签名 v1/v2/v3 = true，单签署人（构建脚本输出 APK_BUILD_OK）
+  assets/www/index.html 内 ver-chip = FX4.8，无残留 FX4.7，
+    含 js/data48.js / js/world48.js / js/ui48.js / style48.css，
+    style48.css 排在 style47.css 之后
+  四层在 APK 内与 mobile/www 逐字节一致（各 7509 / 13094 / 16184 / 2869 B）
+  asar 内同样四层齐全（217 条目），_artifacts40.js 78/78 逐字节比对全绿
+
+遗留：本机无 adb / 模拟器，未做真机验证。

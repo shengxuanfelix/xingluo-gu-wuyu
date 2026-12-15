@@ -1,0 +1,75 @@
+/* =========================================================
+   style45.css —— FX4.5 最后一张样式表
+   纯静态布局与配色，无强制标记、无关键帧、无淡入、无动效、
+   无位移，也不碰桌面全屏规则。
+   ========================================================= */
+
+.fx45-head{display:flex;flex-direction:column;gap:3px;padding:2px 0 6px;}
+.fx45-head>.fx45-sub{font-size:11px;color:#8a7a63;line-height:1.5;}
+.fx45-card{margin:8px 0;}
+.fx45-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;
+  font-size:10px;font-weight:400;background:#efe6d5;border:1px solid #ddd0b8;color:#6d5c43;}
+.fx45-tag.gold{background:#f4e4bd;border-color:#d8bd83;color:#7a5a20;}
+.fx45-tag.up{background:#f7dedb;border-color:#e4b4ad;color:#a83c2c;}
+.fx45-tag.down{background:#dceee3;border-color:#b3d6bf;color:#26724b;}
+.fx45-note{font-size:11px;color:#7d6c55;line-height:1.6;margin:4px 0;}
+.fx45-dim{font-size:10px;color:#a3937c;}
+.fx45-line{font-size:11px;color:#5c4b36;line-height:1.7;margin:5px 0 2px;
+  padding-left:8px;border-left:2px solid #e0cdaa;}
+.fx45-row{display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font-size:11px;color:#6b5a43;padding:3px 0;}
+.fx45-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;}
+.fx45-net.up{color:#a83c2c;}
+.fx45-net.down{color:#26724b;}
+
+/* ---- 星尘与三条技艺 ---- */
+.fx45-spec{padding:9px 11px;border:1px solid #e3d3bb;border-radius:10px;
+  background:#fdf7ec;margin-bottom:10px;}
+.fx45-branch{margin-top:9px;padding-top:8px;border-top:1px dashed #e6d8c1;}
+.fx45-branch-t{display:flex;align-items:center;font-size:12px;font-weight:600;color:#4a3b2a;}
+.fx45-step{display:flex;align-items:center;gap:7px;padding:4px 0;}
+.fx45-step-n{flex:0 0 17px;width:17px;height:17px;line-height:17px;text-align:center;
+  border-radius:50%;background:#eee2cd;color:#7a6547;font-size:10px;}
+.fx45-step.done .fx45-step-n{background:#c9a661;color:#fff;}
+.fx45-step-b{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;}
+.fx45-step-b b{font-size:11px;font-weight:600;color:#4a3b2a;}
+.fx45-step-b i{font-size:10px;font-style:normal;color:#8a7a63;}
+.fx45-step.done .fx45-step-b b{color:#8a7a63;}
+
+/* ---- 委托行 ---- */
+.fx45-board{margin:7px 0;padding:8px 10px;border:1px solid #e6d8c1;border-radius:9px;
+  background:#fffdf8;}
+.fx45-board.done{background:#f6f1e6;border-style:dashed;}
+.fx45-board-t{display:flex;justify-content:space-between;align-items:center;gap:6px;
+  font-size:12px;font-weight:600;color:#4a3b2a;}
+
+/* ---- 观星台 ---- */
+.fx45-result{margin:8px 0;padding:8px 10px;border:1px solid #e3d3bb;border-radius:9px;
+  background:#fdf7ec;}
+.fx45-result.hit{border-color:#dcc0b2;background:#fcf1ec;}
+.fx45-stakes{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0;}
+.fx45-stake{padding:3px 10px;border:1px solid #ddd0b8;border-radius:8px;
+  background:#fffdf8;color:#6b5a43;font-size:11px;cursor:pointer;}
+.fx45-stake.on{background:#c9a661;border-color:#b08c46;color:#fff;}
+.fx45-clue{margin:7px 0;padding:8px 10px;border:1px solid #e6d8c1;border-radius:9px;
+  background:#fffdf8;}
+.fx45-clue.bright{border-color:#d8bd83;background:#fdf5e3;}
+.fx45-clue-t{display:flex;align-items:center;font-size:12px;font-weight:600;color:#4a3b2a;}
+.fx45-keep{margin-top:10px;font-size:11px;color:#6b5a43;}
+.fx45-keep summary{cursor:pointer;padding:4px 0;}
+
+/* ---- 谷底路牌 ---- */
+.fx45-sign{margin:0 0 10px;padding:9px 11px;border:1px solid #cbb18a;border-radius:10px;
+  background:#fbf1dd;}
+.fx45-sign .card-t{font-size:12px;font-weight:600;color:#5a3f1e;}
+.fx45-opt{display:flex;align-items:center;gap:8px;padding:4px 0;}
+.fx45-relic{display:flex;align-items:center;gap:8px;padding:5px 0;
+  border-top:1px dashed #e0cdaa;}
+.fx45-relic-t{flex:1 1 auto;min-width:0;font-size:11px;font-weight:600;color:#4a3b2a;}
+
+/* ---- 常驻入口 ---- */
+.fx45-chip-guild,.fx45-chip-obs{flex:0 0 auto;position:static;white-space:nowrap;}
+.fx45-chip-guild.active,.fx45-chip-obs.active{background:#e9d3a9;border-color:#a8804f;color:#5a3f1e;}
+
+/* ---- 小镇入口卡 ---- */
+.fx45-town{margin:8px 0;}

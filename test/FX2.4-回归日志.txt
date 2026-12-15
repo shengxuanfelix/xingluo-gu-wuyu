@@ -1,0 +1,87 @@
+星洛谷狂想曲 FX2.4 回归记录
+版本 2.4.0 / 标签 FX2.4 / 2026-11-10
+运行方式：env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE ./node_modules/.bin/electron test/regressionXX.js
+批量入口：bash test/_runall.sh
+
+============================================================
+一、三 bug 复现探针（test/_probe24.js，独立 partition:probe24）
+============================================================
+[4] 彩蛋出场后队列锁死： queueLen=1 / showing=true / pickerOpen=false
+[5] 掩盖词表误伤： lockedNames=["菜包","菜包之神","橘子小黑","伊洛","鞠婧祎"]
+                   ellipsisCount=5 / aroundEllipsis="...🥬…… · 45🪙..." / maskExact="……"
+[3] 林场找人： forest 需 Lv.3 未开放；grange/forestry 无 .fx-npcs
+三项均真实复现。
+
+============================================================
+二、端到端修复验证（test/_verify24.js）
+============================================================
+初跑  VERIFY24 PASS=37 FAIL=1
+      F.otherPassThrough 断言写错：检查 UI10._queue.length>0，
+      但 pushEvent 会立即消费进 picker，队列本就为空。
+      改为检查 picker 已打开且文本包含 "L-X"。
+复跑  VERIFY24 PASS=38 FAIL=0
+
+============================================================
+三、新增独立回归 test/regression25.js
+============================================================
+初跑  TOTAL=119 PASS=118 FAIL=1
+      I.pkgVersion :: "2.3.0"（当时 package.json 未升级）
+      执行 node test/_bumpver.js 2.3.0 2.4.0 FX2.3 FX2.4
+复跑  TOTAL=119 PASS=119 FAIL=0
+分段：A 数据契约 / B 规则层状态 / C 掩盖词表豁免 / D 登场演出 /
+      E 初见剧情 / F 老队列修复 / G 林场找人卡 / H 存档兜底 / I 挂载与 CSS 纪律
+
+============================================================
+四、全量回归（20 套，test/_runall.sh）
+============================================================
+ALL TOTAL=1801 PASS=1850 FAIL=0
+BAD: none
+说明：TOTAL 少算 regression6 的 49 项（该套只输出 PASS n / FAIL n，
+      没有 TOTAL= 字段），以 PASS 为准。
+
+期间修掉的老套问题：
+- regression13：page:caibaoEventFired :: 0
+  FX2.4 起菜包出场改由 FX25 截获，走 fx25Arrival 登场浮层，
+  不再直接 fire fx14Event。监听改 Hooks.on('fx25Arrival', ...)，
+  断言改名为 caibaoArrivalFired。属契约升级，非回归。
+- regression24：I.styleLast 因新增 style25.css 失败，
+  改为 I.styleAfter23（断言覆盖式顺序，而非「最后一张」）。
+
+============================================================
+五、打包版实机 CDP 校验（build-FX2.4/win-unpacked，端口 9339）
+============================================================
+_pkgcheck19.js   PASS=44 FAIL=0
+_pkgcheck21.js   GATE {"hasSnap":true} / PASS=28 FAIL=0 / GATE_CLOSE reloaded
+_pkgcheck22.js   PASS=35 FAIL=0
+_pkgcheck23.js   PASS=49 FAIL=0
+_pkgcheck24.js   PASS=56 FAIL=0
+_pkgcheck25.js   GATE {"hasSnap":true,"len":25363}
+                 PASS=35 FAIL=0
+                 DBG {"chip":"FX2.4","sheetsTail":["style23.css","style24.css","style25.css"],"maskSkipped":6953}
+                 GATE_CLOSE reloaded
+------------------------------------------------------------
+合计 6 套 / 247 项 / FAIL=0
+
+老校验修正：
+- _pkgcheck19 写死 FX2.0 → 改为「标签格式合法 + 帮助页一致」；
+  CDP 模板字符串会吃掉 \d，正则改用 slice + isFinite(Number(...))。
+- _pkgcheck21 写死 visibleHomes29 / lockedEggNames6，真实存档已解锁
+  yiluo / fengge，实测 31 / 4。改为进度无关不变量：
+  vh === 29 + u；locked.length === 6 - u；vh + locked.length === 35。
+  属玩家进度，不是产品缺陷，存档未回滚。
+
+============================================================
+六、产物与进程
+============================================================
+95275054  build-FX2.4/星洛谷狂想曲-FX2.4-安装包.exe
+88063111  build-FX2.4/星洛谷狂想曲-FX2.4.exe
+asar 115 项，含 js/data21.js、js/world21.js、js/ui21.js、style25.css
+（asar 模块实际名为 @electron/asar，不是 asar）
+
+校验前后各执行一次 taskkill //F //IM "星洛谷狂想曲.exe"，残留进程 0。
+后台任务因 exe 被 taskkill 正常终止而报 exit code 1，属预期，非失败。
+
+存档（CDP 只读快照）：day 30 / fx25:true /
+unlocked { yiluo:true, fengge:true } / caibaoGodSeen:false /
+mapleSeen:true / orange95:false / yiluoSeen:true
+天数增长来自离线补算（4 分钟 = 1 游戏日）与真实游玩，未回滚。

@@ -1,0 +1,105 @@
+星洛谷狂想曲 FX3.9 · 回归日志
+版本 3.9.0 / FX3.9    运行环境 Electron（contextIsolation:false, 独立 partition）
+运行脚本 test/_runall.sh（逐套串行，34 套）
+
+=================== 逐套结果 ===================
+regression      TOTAL=67    PASS=67    FAIL=0
+regression6     TOTAL=—     PASS=49    FAIL=0   （只报 PASS/FAIL，汇总 TOTAL 少算 49）
+regression7     TOTAL=83    PASS=83    FAIL=0
+regression8     TOTAL=94    PASS=94    FAIL=0
+regression9     TOTAL=67    PASS=67    FAIL=0
+regression10    TOTAL=46    PASS=46    FAIL=0
+regression11    TOTAL=44    PASS=44    FAIL=0
+regression12    TOTAL=66    PASS=66    FAIL=0
+regression13    TOTAL=130   PASS=130   FAIL=0
+regression15    TOTAL=157   PASS=157   FAIL=0
+regression16    TOTAL=83    PASS=83    FAIL=0
+regression17    TOTAL=57    PASS=57    FAIL=0
+regression18    TOTAL=104   PASS=104   FAIL=0
+regression19    TOTAL=103   PASS=103   FAIL=0
+regression20    TOTAL=26    PASS=26    FAIL=0
+regression21    TOTAL=211   PASS=211   FAIL=0
+regression22    TOTAL=131   PASS=131   FAIL=0
+regression23    TOTAL=111   PASS=111   FAIL=0
+regression24    TOTAL=104   PASS=104   FAIL=0
+regression25    TOTAL=119   PASS=119   FAIL=0
+regression26    TOTAL=95    PASS=95    FAIL=0
+regression27    TOTAL=135   PASS=135   FAIL=0
+regression28    TOTAL=119   PASS=119   FAIL=0
+regression29    TOTAL=185   PASS=185   FAIL=0
+regression30    TOTAL=114   PASS=114   FAIL=0   ← 样式顺序断言改为「单调不减」
+regression31    TOTAL=124   PASS=124   FAIL=0   ← 同上
+regression32    TOTAL=186   PASS=186   FAIL=0
+regression33    TOTAL=101   PASS=101   FAIL=0
+regression34    TOTAL=66    PASS=66    FAIL=0
+regression35    TOTAL=68    PASS=68    FAIL=0
+regression36    TOTAL=75    PASS=75    FAIL=0
+regression37    TOTAL=125   PASS=125   FAIL=0
+regression38    TOTAL=226   PASS=226   FAIL=0   ← 客座断言改为透明立绘（_cut.png）
+regression39    TOTAL=99    PASS=99    FAIL=0   ← 本版新增
+
+=================== 汇总 ===================
+ALL TOTAL=3521  PASS=3570  FAIL=0
+（TOTAL 少算 regression6 的 49 项，以 PASS 为准）
+BAD: none
+
+=================== 其他校验 ===================
+MOBILE_VERIFY PASS=205 FAIL=0       六视口：手机竖/横 + 平板竖/横 + 全屏开关
+mobile/build.py                      182 files / 14.01 MB / precache 182
+test/_probe45.js                     网吧首屏：4 张新卡 + 入口条 5 个 chip；事件播片开合正常
+test/_pkgcheck38.js                  打包版 asar：PKG_TOTAL=27 PASS=27 FAIL=0
+asar 条目 188；APK 条目 190 / assets/www 182
+
+=================== regression39 分组（99 项） ===================
+A 静态 21   模块存在 / 无 DOM / 无 Math.random / 无 push / CSS 七条纪律 / 加载顺序 / build.files / 两张 cut 图
+B 挂载 12   FX39·UI39 就位 / 存档字段 / ensure 幂等 / 迁移 / dateList 合并为 6 / 两层包装标记 / action 注册
+C 事件 9    当天稳定 / 门槛过滤 / 好感放开 / 婚后解锁 / 打开加好感 / 打过标记 / 一天一次 / 换天再来
+D 日常 8    婚后限定 / 早晚各 6 段 / 同日稳定 / 打开 / 分槽标记 / 各一次 / 两段都完
+E 纪念日 6  第 7 天判定 / 到期 / 播放 / 只一次 / 第 30 天不跳号 / 第 1 天无
+F 读招 9    开局 / 状态 / 胜负表 / 平局 / 三局收尾 / 计分 / 种子重放一致 / 种子复位 / 一天三次奖励上限
+G 文本 6    旁白无「日向」/「你」≥60 / 无总结腔 / 说话人白名单 / 单拍 ≤56 字 / 无空拍
+H 兼容 9    SCENES 25 / NPCS 20 / MAPS 9 / ITEMS 383 / FX38 完整 / FX37 完整 / 网吧可进 / 存档分离
+I·J 6       4 张卡渲染 / 按钮数 / 标题 / 播片打开 / 播片 class / 播片关闭
+
+=================== 本版改动 ===================
+1. 【叙事】七海线整体改第二人称
+   56 处旁白由「他/日向」改为「你」，同步处理他→你、他们→你们；
+   七海称呼仍是「日向同学」。工具 tools/pov_fx39.js，只动 t:'n'。
+
+2. 【内容】12 件互动事件（一天一件，好感 0~80 递进，婚后 3 件）
+   当天摆哪件由 hash(day:好感:婚否) 定死，刷新不变；没看过的优先。
+
+3. 【内容】12 段婚后日常（早 6 / 晚 6），一天各一段。
+
+4. 【内容】3 段纪念日（入籍第 7 / 30 / 100 天），各播一次。
+
+5. 【内容】2 段新去处并进约会池（回网吧那天 / 两个人的通宵），约会 4 → 6 段。
+
+6. 【玩法】读招：三局两胜，抢>等>防>抢；好感 ≥40 会针对上一手；
+   一局内种子定死；一天前三次有奖励（赢 40🪙+5 好感 / 输 2 好感），防刷钱。
+
+7. 【美术】晟轩与伊洛主体抠成透明底，和七海同一层立绘
+   晟轩：rembg(u2netp) + 按通道差剔粉色爱心（含白描边）+ 填洞 + 最大连通块
+   伊洛：裁到肩颈以上再 GrabCut + 冷色先验（整张抠会留书架缝，手臂判半透明）
+
+8. 【bug】首屏看不到新卡 → 柜台卡下方加入口条（5 个 chip 直接进）
+
+9. 【bug】初版把 UI38 的方法当成 FX38 的包装（netcafeHTML / counterHTML / refresh），
+   reg39 直接 X.crash。已改。
+
+10. 【工程】版本号断言再修三处
+    regression30/31 的「最后一张样式表」改为「编号单调不减」；
+    mobile/verify.js 的 verChip 改从 FX39_VERSION||FX38_VERSION 推；
+    _pkgcheck38 的 asarVersion 同上。
+
+=================== 基线数字（未改动） ===================
+DATA.SCENES 25 / DATA.NPCS 20 / PERSONA 28 / 立绘 16 / DATA.MAPS 9
+ITEM_LIST 407 / ITEMS 383 / collectTotal 318 / 卡 60 / 遗物 29 / 事件 50 / 歌姬 8
+Portrait15._idList 16（chiaki 三张 + 两张客座 cut 图均走运行时注入，不入表）
+故事 3 段 / 约会 4 → 6 段；彩蛋正片 106 拍 / 短版 14 拍 / 婚礼 24 拍
+FX3.9 新增剧本 289 拍（事件 129 + 日常 73 + 纪念日 35 + 新约会 44 + 读招 8）
+
+=================== 产物 ===================
+build-FX3.9/星洛谷狂想曲-FX3.9-安装包.exe      99,537,502 B
+output/星洛谷狂想曲-FX3.9-Android.apk          12,920,678 B
+无 portable

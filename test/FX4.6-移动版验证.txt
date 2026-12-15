@@ -1,0 +1,37 @@
+FX4.6 移动版验证
+==================
+
+命令：env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE ./node_modules/.bin/electron mobile/verify.js
+结果：MOBILE_VERIFY PASS=284 FAIL=0
+
+六视口：phonePortrait / phoneLandscape / fullOn / fullOff / tabletPortrait / tabletLandscape
+  phonePortrait   scale=0.8728  rect=[0,126,398,600]    viewport=[398,852]
+  phoneLandscape  scale=0.6017  rect=[321,0,274,414]    viewport=[916,414]
+  fullOn          scale=0.6017  rect=[321,0,274,414]    viewport=[916,414]
+  fullOff         scale=0.6017  rect=[321,0,274,414]    viewport=[916,414]
+  tabletPortrait  scale=1.7544  rect=[0,36,800,1207]    viewport=[800,1280]
+  tabletLandscape scale=1.1628  rect=[375,0,530,800]    viewport=[1280,800]
+
+副本构建：python mobile/build.py
+  WWW rebuilt: 203 files, 203 precache entries
+  cache = xingluogu-mobile-5bd6271444f2
+  size  = 14.30 MB
+  桌面宽屏全屏规则已隔离: 190 处
+  四层新文件与工程源逐字节一致：
+    js/data46.js 10269 B / js/world46.js 24115 B / js/ui46.js 24347 B / style46.css 5097 B
+
+FX4.6 新增静态断言：
+  fx46DataModule / fx46WorldModule / fx46UiModule / fx46StyleLast
+  fx46StyleIsolated / fx46Order / fx46BuildFile
+FX4.6 新增页面内断言：
+  fx46Loaded / fx46Version / fx46SceneMarks / fx46BarMarks / fx46Scenes
+  fx46Chip / fx46ChipCompact / fx46Acts / fx46Payout / fx46Odds
+  fx46TossOdds / fx46CardSame / fx46Plush / fx46HTML / fx46Town
+  verChip 优先级已切到 DATA.FX46_VERSION
+
+APK：output/星洛谷狂想曲-FX4.6-Android.apk 13,081,885 B
+  versionCode=460 / versionName=4.6.0
+  APK 条目 217 / assets/www 205 / 五档 mipmap 齐全
+  签名 v4 校验：单签署人（构建脚本输出 APK_BUILD_OK）
+
+遗留：本机无 adb / 模拟器，未做真机验证。

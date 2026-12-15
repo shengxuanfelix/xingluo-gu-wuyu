@@ -1,0 +1,18 @@
+FX6.3 移动版验证
+
+命令：env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE electron mobile/verify.js
+结果：MOBILE_VERIFY PASS=408 FAIL=0
+
+版本：6.3.0 / FX6.3 / versionCode 630
+新增层：data63.js / ui63.js（Lab 立绘匹配勘误，无 CSS）
+verChip：FX6.3，由 DATA.FX63_VERSION 前缀驱动。
+新增断言：fx63Version（6.3.0）、fx63Loaded（UI63._init.portrait 与 FX63_SPEAKER_ALIAS）。
+
+修复要点：Lab 播片立绘匹配从「只认姓」改为显式别名表精确匹配，
+真由理 / 桶子 / 红莉栖 立绘从空路径改为正确头像路径；旁白不切立绘保留。
+
+构建：python mobile/build.py
+WWW rebuilt: 286 files, 286 precache entries, cache=xingluogu-mobile-277b7abee87e
+构建期桌面 is-full 规则已隔离 190 处。
+
+说明：本机无 adb / 模拟器，APK 未做真机验证。

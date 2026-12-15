@@ -1,0 +1,122 @@
+{
+  "name": "stardew-pet-farm",
+  "version": "8.0.0",
+  "description": "星洛谷狂想曲 FX8.0 · 桌面小窗桌宠（六地农场 + 星海剧院 + 村长家 + 林牧场 + 鱼塘 + 番茄钟）",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64",
+    "pack": "electron-builder --win dir --x64"
+  },
+  "author": "Stardew Pet Farm",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.petfarm.stardew.nongchang",
+    "productName": "星洛谷狂想曲",
+    "copyright": "个人桌宠应用",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "files": [
+      "index.html",
+      "workbench.html",
+      "style.css",
+      "style15.css",
+      "style15-art.css",
+      "style16.css",
+      "style17.css",
+      "style18.css",
+      "style19.css",
+      "style20.css",
+      "style21.css",
+      "style21-art.css",
+      "style22.css",
+      "style23.css",
+      "style24.css",
+      "style25.css",
+      "style26.css",
+      "style27.css",
+      "style28.css",
+      "style29.css",
+      "style30.css",
+      "style31.css",
+      "style32.css",
+      "style33.css",
+      "style34.css",
+      "style35.css",
+      "style36.css",
+      "style37.css",
+      "style38.css",
+      "style39.css",
+      "style40.css",
+      "style41.css",
+      "style44.css",
+      "style45.css",
+      "style46.css",
+      "style47.css",
+      "style48.css",
+      "style49.css",
+      "style50.css",
+      "style51.css",
+      "style53.css",
+      "style54.css",
+      "style55.css",
+      "style56.css",
+      "style57.css",
+      "style58.css",
+      "style60.css",
+      "style61.css",
+      "style62.css",
+      "style65.css",
+      "style66.css",
+      "style68.css",
+      "style71.css",
+      "style72.css",
+      "style73.css",
+      "style74.css",
+      "style98.css",
+      "style99.css",
+      "style100.css",
+      "js/**/*",
+      "kubejs/**/*",
+      "assets/**/*",
+      "main.js",
+      "preload.js",
+      "build/icon.png"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "build/icon.png"
+    ],
+    "compression": "maximum",
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "星洛谷狂想曲",
+      "uninstallDisplayName": "星洛谷狂想曲",
+      "artifactName": "星洛谷狂想曲-FX8.0-安装包.${ext}",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

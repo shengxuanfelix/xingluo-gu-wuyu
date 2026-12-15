@@ -1,0 +1,133 @@
+星洛谷狂想曲 FX2.5 回归记录
+版本 2.5.0 / 标签 FX2.5 / 2026-11-10
+运行方式：env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE ./node_modules/.bin/electron test/regressionXX.js
+批量入口：bash test/_runall.sh   （本次输出直接落盘为 test/FX2.5-回归日志.txt）
+
+============================================================
+一、全量回归（21 套）
+============================================================
+regression     TOTAL=67   PASS=67   FAIL=0
+regression6    TOTAL=     PASS=49   FAIL=0
+regression7    TOTAL=83   PASS=83   FAIL=0   CONSOLE_ERRORS=0
+regression8    TOTAL=94   PASS=94   FAIL=0   CONSOLE_ERRORS=0
+regression9    TOTAL=67   PASS=67   FAIL=0   CONSOLE_ERRORS=0
+regression10   TOTAL=46   PASS=46   FAIL=0   CONSOLE_ERRORS=0
+regression11   TOTAL=44   PASS=44   FAIL=0   CONSOLE_ERRORS=0
+regression12   TOTAL=66   PASS=66   FAIL=0   CONSOLE_ERRORS=0
+regression13   TOTAL=130  PASS=130  FAIL=0   CONSOLE_ERRORS=0
+regression15   TOTAL=157  PASS=157  FAIL=0   CONSOLE_ERRORS=0
+regression16   TOTAL=81   PASS=81   FAIL=0   CONSOLE_ERRORS=0
+regression17   TOTAL=57   PASS=57   FAIL=0   CONSOLE_ERRORS=0
+regression18   TOTAL=104  PASS=104  FAIL=0   CONSOLE_ERRORS=0
+regression19   TOTAL=103  PASS=103  FAIL=0
+regression20   TOTAL=26   PASS=26   FAIL=0
+regression21   TOTAL=211  PASS=211  FAIL=0   CONSOLE_ERRORS=0
+regression22   TOTAL=131  PASS=131  FAIL=0   CONSOLE_ERRORS=0
+regression23   TOTAL=111  PASS=111  FAIL=0   CONSOLE_ERRORS=0
+regression24   TOTAL=104  PASS=104  FAIL=0   CONSOLE_ERRORS=0
+regression25   TOTAL=119  PASS=119  FAIL=0   CONSOLE_ERRORS=0
+regression26   TOTAL=95   PASS=95   FAIL=0   CONSOLE_ERRORS=0
+===================
+ALL TOTAL=1896 PASS=1945 FAIL=0
+BAD: none
+------------------------------------------------------------
+TOTAL 少算 regression6 的 49 项（该套只输出 PASS n / FAIL n，
+无 TOTAL= 字段），以 PASS=1945 为准。
+相对 FX2.4（20 套 / PASS 1850）净增 regression26 的 95 项，
+老套无一退化。EXIT=0，耗时 2m22s。
+
+============================================================
+二、新增独立回归 test/regression26.js
+============================================================
+初跑  TOTAL=95 PASS=92 FAIL=3
+  G.throttleNoReentry
+      测试替换 U25.injectBookCard，但 afterRender 实际调 injectForestCard；
+      且未制造重入。改为替换 injectForestCard、首次调用内部再调
+      afterRender()，断言 calls === 1。
+  I.noTriggerHints :: ["触发条件"]
+      data22.js 注释写了「不写任何触发条件」，静态扫描扫到注释自身。
+      新增 d22body = strip(d22)，只查正文。
+  I.pkgVersion :: "2.4.0"
+      执行 node test/_bumpver.js 2.4.0 2.5.0 FX2.4 FX2.5
+复跑  TOTAL=95 PASS=95 FAIL=0
+
+_bumpver.js 加固：跳过含 FX\d+_VERSION|FX\d+\.version 的断言行，
+避免第二次 bump 把 regression25 的 D.FX25_VERSION === '2.4.0' 改坏。
+核对：
+  test/regression25.js:119  ok('A.version', D.FX25_VERSION === '2.4.0', ...)
+  test/regression26.js:110  ok('A.version', D.FX26_VERSION === '2.5.0', ...)
+
+============================================================
+三、打包版实机 CDP 校验（build-FX2.5/win-unpacked，端口 9339）
+============================================================
+_pkgcheck19.js   PASS=44 FAIL=0
+                 SAVE_SNAPSHOT {"day":34,"coins":1301,"scene":"community",
+                 "hadFx18":true,"abyssFloor":1,"inBattle":false}
+_pkgcheck21.js   GATE {"hasSnap":true} / PASS=28 FAIL=0
+                 SAVE_SNAPSHOT {"day":34,"coins":1301,"scene":"community","homes":35}
+                 GATE_CLOSE reloaded
+_pkgcheck22.js   PASS=35 FAIL=0
+                 DBG {"nodes":3,"route":"","vault":0,"sheets":15,"wrapped":17,
+                 "after":{"route":"","floor":1,"hp":0,"active":false}}
+                 GATE_CLOSE reloaded
+_pkgcheck23.js   PASS=49 FAIL=0
+                 DBG {"letters":4,"outings":25,"people":33,"sheets":15}
+                 GATE_CLOSE reloaded
+_pkgcheck24.js   PASS=56 FAIL=0
+                 DBG {"profile":{"branches":4,"chains":1}}
+                 GATE_CLOSE reloaded
+_pkgcheck25.js   PASS=35 FAIL=0
+                 DBG {"chip":"FX2.5",
+                 "sheetsTail":["style24.css","style25.css","style26.css"],
+                 "maskSkipped":78625}
+                 GATE_CLOSE reloaded
+_pkgcheck26.js   GATE {"hasSnap":true,"len":26091}
+                 PASS=34 FAIL=0
+                 DBG {"chip":"FX2.5",
+                 "sheetsTail":["style24.css","style25.css","style26.css"],
+                 "opened":1}
+                 GATE_CLOSE reloaded
+------------------------------------------------------------
+合计 7 套 / 281 项 / FAIL=0
+版本三连：FX26_VERSION=2.5.0 / FX25_VERSION=2.4.0 / FX24_VERSION=2.3.0
+FX2.4 回归保护：dishNameIntact / maskExactKept / toastWrapped /
+                queueWrapped / forestCardHelper 全过
+自我优化：nounSetCached / nounSetIdentity / collidedCached /
+          drainWrapped / afterRenderWrapped / npcDetailWrapped /
+          filterStillCorrect 全过
+手札：bookCardShown / bookCardOneOnly / bookOpened / fourEntries /
+      replayBtns / goBtns / bookNoHints / replayOpensIntro / replayText /
+      jumpScene / jumpSub / forestCardAfterJump / jumpBadRejected 全过
+
+============================================================
+四、版本与 asar 核对
+============================================================
+package.json           2.5.0
+nsis.artifactName      星洛谷狂想曲-FX2.5-安装包.${ext}
+portable.artifactName  星洛谷狂想曲-FX2.5.exe
+build.files 样式表     style23.css,style24.css,style25.css,style26.css
+index.html             ver-chip / help-ver = FX2.5，style26.css 在 link 末位
+
+ASAR FILES=119（@electron/asar，listPackage 路径带反斜杠前缀）
+OK  \js\data21.js  \js\world21.js  \js\ui21.js  \style25.css
+OK  \js\data22.js  \js\world22.js  \js\ui22.js  \style26.css
+OK  \style24.css   \index.html
+样式表顺序 … style23 -> style24 -> style25 -> style26
+
+============================================================
+五、产物、进程与存档
+============================================================
+95278156  build-FX2.5/星洛谷狂想曲-FX2.5-安装包.exe
+88050820  build-FX2.5/星洛谷狂想曲-FX2.5.exe
+
+校验前后各执行一次 taskkill //F //IM "星洛谷狂想曲.exe"，
+残留进程 0。后台启动任务因 exe 被 taskkill 正常终止而报 exit code 1，
+属预期，非失败。
+
+存档（CDP 只读快照）：day 34 / coins 1301 / scene community /
+abyssFloor 1 / inBattle false / homes 35 / fx25 已初始化 /
+unlocked { yiluo:true, fengge:true }
+天数沿 16 -> 20 -> 30 -> 34 变化，来自离线补算（4 分钟 = 1 游戏日）
+与真实游玩；ledger 无断档。一律未回滚（回滚等于篡改玩家进度）。
+存档无损坏迹象，勿「修」。
+maskSkipped 78625 为内存态累计计数，不是落盘字段。

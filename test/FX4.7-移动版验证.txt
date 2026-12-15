@@ -1,0 +1,40 @@
+FX4.7 移动版验证
+==================
+
+命令：env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE ./node_modules/.bin/electron mobile/verify.js
+结果：MOBILE_VERIFY PASS=298 FAIL=0
+
+六视口：phonePortrait / phoneLandscape / fullOn / fullOff / tabletPortrait / tabletLandscape
+  phonePortrait   scale=0.8728  rect=[0,126,398,600]     viewport=[398,852]
+  phoneLandscape  scale=0.6017  rect=[321,0,274,414]     viewport=[916,414]
+  fullOn          scale=0.6017  rect=[321,0,274,414]     viewport=[916,414]
+  fullOff         scale=0.6017  rect=[321,0,274,414]     viewport=[916,414]
+  tabletPortrait  scale=1.7544  rect=[0,36,800,1207]     viewport=[800,1280]
+  tabletLandscape scale=1.1628  rect=[375,0,530,800]     viewport=[1280,800]
+
+副本构建：python mobile/build.py（最终源码重建过两次，最后一次为交付版）
+  WWW rebuilt: 207 files, 207 precache entries
+  cache = xingluogu-mobile-825b3f696d7e
+  size  = 14.31 MB
+  桌面宽屏全屏规则已隔离: 190 处
+  四层新文件与工程源逐字节一致：
+    js/data47.js 2720 B / js/world47.js 7196 B / js/ui47.js 3658 B / style47.css 244 B
+  style47.css 全文零 !important / @keyframes / is-full
+
+FX4.7 新增静态断言：
+  fx47DataModule / fx47WorldModule / fx47UiModule / fx47StyleLast
+  fx47StyleIsolated / fx47Order / fx47BuildFile
+  verChip 优先级已切到 DATA.FX47_VERSION
+FX4.7 新增页面内断言（六视口各一份）：
+  fx47Loaded / fx47Version / fx47Wraps / fx47GossipNoLeak
+  fx47ObsCap / fx47TextKeys / fx47BoothRejectsProto
+  另有 _artifacts40.js 的 asar.order47 / asar.index47 / asar.filesStyle47
+
+APK：output/星洛谷狂想曲-FX4.7-Android.apk 13,086,255 B
+  versionCode=470 / versionName=4.7.0（aapt2 dump badging 实测）
+  APK 条目 221 / assets/www 209 / 五档 mipmap 齐全
+  签名 v1/v2/v3 = true，单签署人（构建脚本输出 APK_BUILD_OK）
+  assets/www/index.html 内 ver-chip = FX4.7，含 js/data47.js 与 style47.css
+  24 个增量层文件在 asar 与 APK 内均与工程源逐字节一致
+
+遗留：本机无 adb / 模拟器，未做真机验证。

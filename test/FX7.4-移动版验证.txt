@@ -1,0 +1,18 @@
+FX7.4 移动版六视口验证
+========================
+验证时间：2026-11-25
+验证方式：mobile/verify.js（Electron 隔离环境，六视口）
+结果：MOBILE_VERIFY PASS=429 FAIL=0（较 FX7.3 的 427 +2，来自 fx74Version/fx74Loaded 两条新断言）
+
+新增层检查：
+- data74.js / world74.js / ui74.js / style74.css 均已重建进 mobile/www
+- is-full 桌面全屏规则隔离 190 处
+- sw.js 预缓存 323 条目，无 backup 残留
+- index.html 已注入 mobile meta / mobile.css / mobile.js
+
+FX7.4 功能在移动版：
+- 「去收」跳转：复用 UI.action 包装，移动端同样走 data-act 委托，行为一致
+- 伴侣模式滚动：style74 的 overflow-y 规则在移动端生效
+- 彩蛋/剧院恋人：纯数据+DOM 渲染，无平台依赖
+
+说明：APK 本机无 adb/模拟器，未真机验证；以上为浏览器内核六视口验证结果。

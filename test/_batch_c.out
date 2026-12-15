@@ -1,0 +1,258 @@
+
+{
+  "total": 30,
+  "illegal": 0,
+  "illegalList": [],
+  "all": [
+    {
+      "id": "C01.day_neg",
+      "before": 1,
+      "after": 1,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C02.day_nan",
+      "before": 1,
+      "after": 1,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C03.lv_neg",
+      "before": 1,
+      "after": 1,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C04.exp_nan",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C05.stamina_big",
+      "before": 100,
+      "after": 100,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C06.maxsta_neg",
+      "before": 104,
+      "after": 104,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C07.pomo_nan",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C08.pomo_neg",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C09.focus_nan",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C10.harvest_neg",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C11.petCoins_neg",
+      "before": 30,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C12.chips_neg",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C13.chips_nan",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C14.diner_neg",
+      "before": 1,
+      "after": 1,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C15.farmLv_neg",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C16.storyChapter_neg",
+      "before": 0,
+      "after": -5,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C17.gamble_neg",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C18.solar_bad",
+      "before": "object",
+      "after": "object",
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C19.todos_str",
+      "before": true,
+      "after": true,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C20.notes_num",
+      "before": true,
+      "after": true,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C21.doneLog_obj",
+      "before": true,
+      "after": true,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C22.order_bad",
+      "before": "object",
+      "after": "object",
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C23.lasttick_future",
+      "before": true,
+      "after": true,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C24.daystart_future",
+      "before": true,
+      "after": true,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C25.statdate_future",
+      "before": "2026-12-11",
+      "after": "2026-12-11",
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C26.scene_bad",
+      "before": "town",
+      "after": "__ghost__",
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C27.inv_neg",
+      "before": true,
+      "after": true,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C28.skill_neg",
+      "before": 0,
+      "after": 0,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C29.stack",
+      "before": {
+        "f79": 0,
+        "f80": 0,
+        "f81": 0,
+        "f82": 0
+      },
+      "after": {
+        "f79": 0,
+        "f80": 0,
+        "f81": 0,
+        "f82": 0
+      },
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    },
+    {
+      "id": "C30.noThrow",
+      "before": true,
+      "after": true,
+      "threw": false,
+      "msg": "",
+      "illegal": false
+    }
+  ]
+}

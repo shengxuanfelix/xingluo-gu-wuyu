@@ -1,0 +1,14 @@
+/* FX5.3 回响挑战：纯静态样式，只做静态排布 */
+
+.fx53-card{margin-top:8px;border-left:3px solid #6c5ce7;}
+.fx53-body{margin:6px 0 8px;color:#5b5566;font-size:11px;line-height:1.7;}
+.fx53-line{margin:2px 0;}
+.fx53-btns{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;}
+.fx53-notice{margin:4px 0;padding:5px 8px;background:#f0edfb;border-radius:5px;color:#4b3f8a;font-size:11px;}
+.fx53-sheet{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9300;display:flex;align-items:center;justify-content:center;background:rgba(20,18,40,.62);}
+.fx53-panel{width:min(360px,90%);max-height:80%;overflow:auto;background:#fdfbff;border:1px solid #d8d0f0;border-radius:12px;padding:18px;}
+.fx53-ph{font-size:14px;font-weight:bold;color:#3c3489;margin-bottom:12px;}
+.fx53-bets{display:flex;flex-direction:column;gap:8px;}
+.fx53-bet{display:block;width:100%;text-align:left;padding:10px 12px;border:1px solid #cfc6ec;border-radius:8px;background:#f6f3ff;cursor:pointer;}
+.fx53-bet-n{font-size:13px;font-weight:bold;color:#3c3489;}
+.fx53-bet-d{font-size:11px;color:#6a6480;margin-top:3px;line-height:1.6;}

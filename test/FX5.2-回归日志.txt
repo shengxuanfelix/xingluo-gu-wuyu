@@ -1,0 +1,166 @@
+# FX5.2 回归日志
+
+执行环境
+- Windows 10.0.26200 x64
+- Electron 33.4.11 / Node 22.22.2
+- 批量 `SUITE_TIMEOUT=150 bash test/_runall.sh`（每套独立 `--user-data-dir`）
+- 单套 `env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE ./node_modules/.bin/electron test/regressionNN.js --user-data-dir=<tmp>`
+
+## 一、全量 43 套
+
+```
+regression     TOTAL=67    PASS=67    FAIL=0
+regression6    TOTAL=—     PASS=49    FAIL=0      （该套只输出 PASS/FAIL）
+regression7    TOTAL=83    PASS=83    FAIL=0
+regression8    TOTAL=94    PASS=94    FAIL=0
+regression9    TOTAL=67    PASS=67    FAIL=0
+regression10   TOTAL=46    PASS=46    FAIL=0
+regression11   TOTAL=44    PASS=44    FAIL=0
+regression12   TOTAL=66    PASS=66    FAIL=0
+regression13   TOTAL=130   PASS=130   FAIL=0
+regression15   TOTAL=157   PASS=157   FAIL=0
+regression16   TOTAL=83    PASS=83    FAIL=0
+regression17   TOTAL=57    PASS=57    FAIL=0
+regression18   TOTAL=104   PASS=104   FAIL=0
+regression19   TOTAL=103   PASS=103   FAIL=0
+regression20   TOTAL=26    PASS=26    FAIL=0
+regression21   TOTAL=211   PASS=211   FAIL=0
+regression22   TOTAL=131   PASS=131   FAIL=0
+regression23   TOTAL=111   PASS=111   FAIL=0
+regression24   TOTAL=104   PASS=104   FAIL=0
+regression25   TOTAL=119   PASS=119   FAIL=0
+regression26   TOTAL=95    PASS=95    FAIL=0
+regression27   TOTAL=135   PASS=135   FAIL=0
+regression28   TOTAL=119   PASS=119   FAIL=0
+regression29   TOTAL=185   PASS=185   FAIL=0
+regression30   TOTAL=114   PASS=114   FAIL=0
+regression31   TOTAL=124   PASS=124   FAIL=0
+regression32   TOTAL=186   PASS=186   FAIL=0
+regression33   TOTAL=101   PASS=101   FAIL=0
+regression34   TOTAL=66    PASS=66    FAIL=0
+regression35   TOTAL=68    PASS=68    FAIL=0
+regression36   TOTAL=75    PASS=75    FAIL=0
+regression37   TOTAL=125   PASS=125   FAIL=0
+regression38   TOTAL=235   PASS=235   FAIL=0
+regression39   TOTAL=99    PASS=99    FAIL=0
+regression40   TOTAL=98    PASS=98    FAIL=0
+regression41   TOTAL=123   PASS=123   FAIL=0
+regression45   TOTAL=121   PASS=121   FAIL=0   CONSOLE_ERRORS=0
+regression46   TOTAL=118   PASS=118   FAIL=0   CONSOLE_ERRORS=0
+regression47   TOTAL=81    PASS=81    FAIL=0   CONSOLE_ERRORS=0
+regression48   TOTAL=67    PASS=67    FAIL=0   CONSOLE_ERRORS=0
+regression49   TOTAL=94    PASS=94    FAIL=0   CONSOLE_ERRORS=0
+regression50   TOTAL=73    PASS=73    FAIL=0   CONSOLE_ERRORS=0
+regression51   TOTAL=63    PASS=63    FAIL=0   CONSOLE_ERRORS=0
+===================
+ALL TOTAL=4368  PASS=4417  FAIL=0
+BAD: none
+```
+
+## 二、中间过程（值得记下来的一轮）
+
+版本连锁到 5.2.0 后第一次全量，`regression51` 出现 2 条 FAIL：
+
+```
+A.versionConstant :: ["5.1.0","5.2.0"]
+B.version         :: ["5.1.0","5.2.0"]
+```
+
+根因：`_bumpver` 会跳过含 `FX\d+_VERSION` 的行，所以这两条把**历史层常量**绑在**当前版本**上的断言没被更新。
+
+修法（按项目惯例）：历史层常量锁 `5.1.0`，当前版本一致性交给最新层：
+
+```
+ok('A.versionConstant', D51.FX51_VERSION === '5.1.0', ...)
+a('B.version52',        DD.FX52_VERSION === '${VER}', ...)
+```
+
+改的过程中踩了两个坑，都记在这里：
+
+1. **主进程侧没有 `DATA`**。我一开始把新断言写成 `DATA.FX52_VERSION`，那是 `executeJavaScript` 之外的作用域，直接 ReferenceError → promise reject → 进程挂住不退出（不是报错退出，是挂住）。
+2. **主进程的 vm 沙箱只加载到 data51**。用 `D51.FX52_VERSION` 取不到（`null`），当前版本的断言只能放在注入侧（页面里 `DATA` 才是完整的）。
+
+## 三、工具链问题：regression51 偶发挂住
+
+**现象**：单跑与全量跑都开始偶发 >7 分钟不返回，日志只有 `Network service crashed` / `GPU process exited: exit_code=143`。
+
+**定位过程**：
+- 查进程：无残留 electron
+- 查 `%APPDATA%\stardew-pet-farm`：无 `Partitions` 目录（测试 partition 是内存 session）
+- 用 `--user-data-dir=/tmp/el51` 单跑 → **7 秒完成，63/63 全绿**
+
+结论：反复 SIGTERM 强杀 Electron 后，共享 userData 下的 GPU/Network 缓存进入坏状态，Electron 卡在启动，`loadFile` 永不返回。
+
+**修法**（`test/_runall.sh`）：
+
+```bash
+UD="${TMPDIR:-/tmp}/fxrun-$s"
+rm -rf "$UD" 2>/dev/null || true
+out=$(timeout "${SUITE_TIMEOUT:-240}" env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE \
+      ./node_modules/.bin/electron "test/$s.js" --user-data-dir="$UD" 2>&1)
+rc=$?
+rm -rf "$UD" 2>/dev/null || true
+```
+
+- 每套独立 `--user-data-dir` → 顺带彻底隔离玩家真实存档（原来所有套共用玩家 userData）
+- 单套超时 → 一套卡住不再拖死整批，输出 `TIMEOUT(>150s)` 并继续
+
+改完复跑：`regression51` 独立 63/63、全量 63/63，未再挂住。
+
+## 四、移动版六视口
+
+```
+MOBILE_VERIFY PASS=362 FAIL=0
+```
+
+较 FX5.1（349）新增 FX5.2 断言：`fx52DataModule` / `fx52Order` / `fx52Version` /
+`fx52DayInt`（天数恒为 ≥1 的整数）/ `fx52NameClean`（`PlayerName.get()` 剔掉尖括号）。
+
+## 五、打包 asar 实机
+
+```
+PKG_TOTAL=112 PASS=112 FAIL=0
+CONSOLE_ERRORS=0
+```
+
+中途出现两条 FAIL，都是版本断言没跟上新层：
+
+```
+✗ asarVersion :: "5.1.0"     → 链首缺 DATA.FX52_VERSION
+✗ fx51Version :: undefined   → 断言把历史层常量绑当前版本
+```
+
+修法：`asarVersion` 链首加 `FX52`；`fx51Version` 锁 `5.1.0`，另加 `fx52Version`。
+**这两行含 `FX\d+_VERSION`，以后每次 bump 都要手改**，`_bumpver` 不会碰。
+
+## 六、修复复现（`_verify52.js`，11 项）
+
+```
+PASS A1.dayString      day:"x"  → 1（number）
+PASS A2.dayZero        day:0    → 1
+PASS A3.dayFloat       day:1.5  → 1（整数）
+PASS A4.notesFiltered  [null,合法] → 剩 1 条
+PASS A4.tabAlive       标签页可点（boot 没被打断）
+PASS A5.plotsKept      50 块全种 → 50 块全留、50 块都有作物
+PASS A6.noXss          名字塞 HTML → __XSS 0、img[src=x] 0
+PASS B1.sleepOnce      连点 5 次 → 只推 1 天
+PASS B2.barrelCleared  未知配方 → 桶清空、不抛错
+PASS B3.importNoDiskPollute  导入中途炸 → 磁盘字节不变
+PASS B3.importRollback       内存回到导入前
+errors= 1  ["[import] Error: boom"]   ← B3 故意注入，属预期
+```
+
+探针坑（写在这里省下次的时间）：
+
+- 作物 id 是 `parsnip` 不是 `crop_parsnip`（后者是物品 id）。用错 id 会被清洗逻辑按"认不出的作物"清成空地，看起来像 bug。
+- 酒桶字段是 `b.start` 不是 `b.started`。字段名错会让 `barrelState` 算出 NaN，`collectBarrel` 提前 return，看起来像"清桶失败"。
+- 标签页选择器是 `.tab[data-tab="world"]`，没有 `[data-act="tab"]`。
+- 注入存档后 reload 前必须把 `window.save` 与 `window.saveSoon` 掐成空函数，否则 `beforeunload` 一次保存就把注入内容覆盖回去（会假绿）。
+
+## 七、产物
+
+```
+NSIS  build-FX5.2/星洛谷狂想曲-FX5.2-安装包.exe   99,697,940 B
+APK   output/星洛谷狂想曲-FX5.2-Android.apk      13,148,860 B
+APK 条目 239 / assets/www 226 / versionCode 520 / versionName 5.2.0
+```

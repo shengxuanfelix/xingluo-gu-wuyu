@@ -1,0 +1,142 @@
+/* =========================================================
+   style20.css —— FX2.0 UI 加固层
+   ---------------------------------------------------------
+   解决的是一类结构性问题，不是某个页面的补丁：
+
+   1) 图片压文字
+      头像/立绘的图片层 z-index 必须低于同一张卡片里的文字层，
+      并给文字列建立独立的层叠上下文。图片一律 flex:none，
+      文字列 min-width:0，长文本自己换行而不是被图挤到图底下。
+
+   2) 头像溢出
+      头像容器不再用 overflow:hidden 裁图（会连带把右下角徽章裁掉），
+      改为图片自身 border-radius:50% + 容器 isolation:isolate，
+      图片永远不超出布局盒。
+
+   3) 圆里取景偏上
+      方图脸特写放进正圆时，50% 14% 会把头顶切掉，统一收到 50% 20%。
+
+   必须挂在 style19.css 之后。
+   ========================================================= */
+
+/* ========== 一、头像 / 立绘：层级与溢出 ========== */
+.dva,
+.sx-av,
+.fx17-face,
+.art-pt-frame{
+  isolation:isolate;          /* 图片与徽章的 z-index 只在框内比较 */
+  flex:none;                  /* 任何 flex 行里都不被压缩 */
+}
+
+/* 图片层的基准层；徽章统一抬到最上面 */
+.dva .dva-img,
+.sx-av .dva-img,
+.fx17-face img,
+.art-pt-img{
+  z-index:1;
+}
+.dva-badge,
+.sx-badge,
+.art-pt-aff,
+.art-pt-label{
+  z-index:6;
+}
+
+/* 取消 style17 给的 overflow:hidden —— 它会把 right/bottom 为负的角标裁掉。
+   图片本身是 100% + border-radius:50%，不需要靠父级裁切也不会溢出。 */
+.sx-av{ overflow:visible; }
+
+/* ========== 二、头像 + 文字同排：文字永远在上面 ========== */
+/* 这些容器都是「左头像、右文字」的行，统一给文字列建立层叠上下文。
+   头像侧不用动，只要文字列 z-index 更高，任何情况下文字都不会被图压住。 */
+.dv-hero > .dv-hero-main,
+.stage-card > .stage-main,
+.sx-hero > *:not(.sx-av),
+.gx-hero > *:not(.sx-av),
+.pc-head > *:not(.dva):not(.art-pt-frame),
+.dv-speak > .dvs-bubble,
+.row > .r-main,
+.art-rel-row > *:not(.dva),
+.fx16-post .fx16p-main,
+.fx16w-row .fx16w-main,
+.fx-npc .fx17-face-txt{
+  position:relative;
+  z-index:2;
+  min-width:0;
+}
+
+/* 行内头像不要被文字挤压，行本身可以被压 */
+.dv-hero,
+.stage-card,
+.sx-hero,
+.gx-hero,
+.pc-head,
+.dv-speak,
+.art-rel-row{
+  min-width:0;
+}
+
+/* 头像与文字的间距给个下限，避免贴边看起来像"压住" */
+.dv-hero{gap:10px;}
+.stage-card{gap:9px;}
+.sx-hero{gap:9px;}
+.gx-hero{gap:9px;}
+
+/* ========== 三、圆里取景 ========== */
+/* 方图脸特写（<id>_face.png，512×512）放进正圆时统一往下收一点，
+   避免头顶被切；全身立绘（512×720）保持原来的偏上取景。 */
+.dva .dva-img[src*="_face"],
+.sx-av .dva-img[src*="_face"],
+.fx17-face img[src*="_face"]{
+  object-position:50% 20%;
+}
+
+/* 立绘框内的名字条不参与文字遮挡计算，但它也不能被图片盖住 */
+.art-pt-label{ position:absolute; z-index:7; }
+
+/* ========== 四、交代清楚：长文本换行策略 ========== */
+/* 原来是 nowrap + ellipsis，长名字会把后面的说明挤没；
+   这里只对"名字行"保留省略，说明文字允许换行。 */
+.dv-hero-role,
+.gx-hero-t,
+.art-rel-meta{
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+
+/* ========== 五、浮层提示不再留残影 ========== */
+/* toast 原来只靠 opacity 过渡隐藏。桌宠窗口常在后台，rAF 被节流时
+   过渡不推进，就会留下一个空胶囊挂在内容上，看起来像"挡住了文字"。
+   这里补一条 visibility：不显示时彻底不参与绘制。 */
+.toast{
+  visibility:hidden;
+  /* 关键：原来的 transition:.24s 是 all，visibility 也在过渡列表里，
+     摘掉 .show 之后它要等过渡结束才真的变 hidden；后台窗口过渡不推进，
+     空胶囊就永远挂着。这里只过渡 opacity/transform，visibility 立即切换。 */
+  transition:opacity .24s ease, transform .24s ease;
+}
+.toast.show{ visibility:visible; }
+.toast:empty{ display:none; }
+
+/* =========================================================
+   六、剧院：相处值与解锁条件要写清楚
+   ---------------------------------------------------------
+   歌姬的心不是一次对话就涨，锁定卡也必须说明真正卡住的那一条，
+   否则「第 14 / 2 天」的进度条是满的、卡还是锁着，看起来就是 bug。
+   ========================================================= */
+.dv-bond{
+  margin-top:3px;
+  font-size:11px;
+  line-height:1.55;
+  color:#8a7a66;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.diva-card.locked .dv-tag{ color:#8a7a66; }
+.diva-card.locked .dv-lockbar{ white-space:normal; overflow-wrap:anywhere; }
+.story-sub{
+  display:inline-block;
+  margin-top:2px;
+  font-size:11px;
+  color:#8a7a66;
+}

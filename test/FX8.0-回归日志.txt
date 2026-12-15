@@ -1,0 +1,28 @@
+星洛谷狂想曲 FX8.0 全量回归日志（2026-12-15）
+环境：Electron，每套隔离 userData，单套 timeout 180s，两批串行
+
+批次1（42 套）：T=4307 P=4356 F=0 BAD=none
+  （P>T 因 regression6 少算 49 项，以 PASS 为准，历史已知口径）
+批次2（45 套）：T=922 P=922 F=0 BAD=regression51(NO-TOTAL)
+  regression51 单独复跑 2 次：TOTAL=63 PASS=63 FAIL=0 CONSOLE_ERRORS=0
+  → 批次偶发输出问题，非真 FAIL（历史已知 GPU 抖动，隔离复跑绿）
+
+新增套：
+  regression101.js  TOTAL=12 PASS=12 FAIL=0
+  regression102.js  TOTAL=10 PASS=10 FAIL=0 CONSOLE_ERRORS=0
+
+静态/纯 Node 门禁：
+  _static79.js      PASS=339 FAIL=0 TOTAL=339
+  _wrapscan.js      PASS=297 FAIL=0 TOTAL=297
+  _designcheck.js   PASS=35  FAIL=0 TOTAL=35
+  _hp69_story_check.js  TOTAL=19 PASS=19 FAIL=0
+  _actscan.js       疑似无响应按钮 1（ui70 历史注释误报，实际 0）
+
+Electron 门禁/验证：
+  mobile/verify.js（六视口）  PASS=448 FAIL=0
+  _diag41.js（实机体检）      bugs=0 consoleErrors=0
+  _pkgcheck38.js（产物）      PKG_TOTAL=185 PASS=185 FAIL=0 CONSOLE_ERRORS=0
+  _artifacts40.js（产物）     PASS=397 FAIL=0 TOTAL=397
+  _probe_hunt3.js（动态证红→修复复测）errs=[] buffs=null→[] buffVal=0 shift=ok
+
+全量结论：88 套回归 FAIL=0，门禁与产物校验全绿。

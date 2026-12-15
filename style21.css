@@ -1,0 +1,199 @@
+/* =========================================================
+   style21.css —— FX2.0 补丁新增样式
+   ---------------------------------------------------------
+   由主理人挂在 index.html（style20.css 之后）。
+   只新增 .fx21-* / #fx21* 命名空间，复用既有 .card / .btn-s /
+   .fx-dialog / .fxd-* / .guide-row 视觉语言，不覆盖任何旧规则。
+
+   硬约束：不使用透明度或位移类的入场动画，也不使用带 both 填充模式的
+   动画声明（后台窗口 rAF 节流会把元素钉死在首帧）。
+   长文本一律 white-space:normal / overflow:visible，不裁字。
+   ========================================================= */
+
+/* ---------- 通用 ---------- */
+.fx21-hidden{ display:none !important; }
+.fx21-chip{
+  display:inline-block; margin-left:5px; padding:1px 6px; border-radius:8px;
+  font-size:10px; font-weight:600; color:#6f4a22;
+  background:rgba(240,200,140,.24); border:1px solid rgba(190,145,80,.3);
+  white-space:normal; overflow:visible;
+}
+.fx21-acts{ display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+.fx21-acts .btn-s{ flex:0 1 auto; }
+.fx21-card{ border-left:3px solid #a8793c; }
+.fx21-sub-h{ margin:10px 0 6px; font-size:11.5px; font-weight:700; color:#7a4b18; }
+.fx21-story-list{ display:flex; flex-wrap:wrap; gap:6px; }
+.fx21-story-list .btn-s{ flex:1 1 44%; }
+
+/* ---------- 深渊场景头（追加在 ui10.abyssHead 之后） ---------- */
+.fx21-abyss-head{
+  display:flex; gap:9px; align-items:flex-start; margin-top:6px;
+  padding:7px 9px; border-radius:10px;
+  background:rgba(255,248,232,.72); border:1px solid rgba(190,150,90,.32);
+  border-left:3px solid #6d5a8c;
+}
+.fx21-ah-em{ flex:none; width:30px; height:30px; border-radius:8px; font-size:19px;
+  display:flex; align-items:center; justify-content:center; background:rgba(120,100,150,.14); }
+.fx21-ah-m{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.fx21-ah-m b{ font-size:11.5px; color:#4b3a63; }
+.fx21-ah-m span{ font-size:10px; line-height:1.55; color:#6d5a7c;
+  white-space:normal; overflow:visible; }
+.fx21-ah-m .fx21-ah-floor{ color:#8a5f2c; font-weight:700; }
+
+/* ---------- 第七区地图卡 ---------- */
+.fx21-region-card{ background:linear-gradient(135deg,#faf6ff,#f2ecfa 72%); }
+.fx21-region-meta{ display:flex; flex-wrap:wrap; gap:6px; margin-top:7px; }
+.fx21-region-meta span{
+  padding:2px 7px; border-radius:8px; font-size:10px; color:#59456f;
+  background:rgba(140,115,175,.12); border:1px solid rgba(140,115,175,.22);
+  white-space:normal; overflow:visible;
+}
+.fx21-floor-line{
+  margin-top:8px; padding:6px 8px; border-radius:8px; font-size:10.5px; line-height:1.6;
+  color:#4b3a63; background:rgba(255,255,255,.6);
+  white-space:normal; overflow:visible;
+}
+
+/* ---------- 下潜前的回合外选择 ---------- */
+.fx21-route-card{ background:linear-gradient(135deg,#fffaf0,#f7f0e2 74%); }
+.fx21-route-h{ margin:9px 0 5px; font-size:11px; font-weight:700; color:#7a4b18; }
+.fx21-route-list{ display:flex; flex-direction:column; gap:5px; }
+.fx21-route{
+  display:grid; grid-template-columns:24px 1fr; gap:2px 7px; text-align:left;
+  padding:7px 9px; border-radius:10px; cursor:pointer;
+  background:rgba(255,255,255,.66); border:1px solid rgba(190,150,90,.26);
+}
+.fx21-route:hover{ background:rgba(255,247,226,.9); }
+.fx21-route.on{ border-color:#c8933f; background:rgba(255,235,190,.72); }
+.fx21-route span{ grid-row:1 / span 2; font-size:18px; line-height:1.4; }
+.fx21-route b{ font-size:11.5px; color:#5a3c18; }
+.fx21-route i{ font-style:normal; font-size:10px; line-height:1.55; color:#8b6a42;
+  white-space:normal; overflow:visible; }
+.fx21-relic-list{ display:flex; flex-wrap:wrap; gap:5px; }
+.fx21-relic{
+  padding:4px 8px; border-radius:9px; font-size:10.5px; cursor:pointer;
+  background:rgba(255,255,255,.7); border:1px solid rgba(190,150,90,.26); color:#5a3c18;
+}
+.fx21-relic:hover{ background:rgba(255,247,226,.95); }
+.fx21-relic.on{ border-color:#c8933f; background:rgba(255,235,190,.8); font-weight:700; }
+.fx21-relic span{ margin-right:4px; }
+.fx21-comp{
+  margin-top:9px; padding:6px 8px; border-radius:8px; font-size:10.5px; line-height:1.6;
+  color:#7a4b18; background:rgba(255,236,196,.5);
+  white-space:normal; overflow:visible;
+}
+
+/* ---------- 社区：每家每户 ---------- */
+.fx21-homes-card{ background:linear-gradient(135deg,#fffaf0,#fdf3e2 70%); }
+.fx21-homes{ display:flex; flex-direction:column; gap:6px; margin-top:8px; }
+.fx21-home{
+  display:flex; gap:8px; align-items:flex-start; padding:8px 9px; border-radius:11px;
+  background:rgba(255,255,255,.68); border:1px solid rgba(190,150,90,.24);
+}
+/* 挡门状态只用虚线边框与文字区分，不靠透明度 */
+.fx21-home.shut{ border-style:dashed; }
+.fx21-home.open{ border-left:3px solid #c8933f; }
+.fx21-home-em{
+  flex:none; width:34px; height:34px; border-radius:9px; font-size:20px;
+  display:flex; align-items:center; justify-content:center; background:rgba(240,214,160,.34);
+}
+.fx21-home-m{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.fx21-home-t{ font-size:11.5px; color:#5a3c18; }
+.fx21-home-sub{ font-size:10px; color:#8a5f2c; }
+.fx21-home-note{ font-size:10px; line-height:1.6; color:#8b6a42;
+  white-space:normal; overflow:visible; word-break:break-word; }
+.fx21-home-prog{ height:5px; border-radius:999px; background:rgba(190,150,90,.18); overflow:hidden; margin-top:3px; }
+.fx21-home-prog i{ display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#e8bf6a,#c8933f); }
+.fx21-home-b{ flex:none; display:flex; flex-direction:column; gap:4px; }
+.fx21-home-b .btn-s{ padding:3px 7px; font-size:10.5px; min-width:0; }
+
+/* ---------- 进家详情 / 台词 / 留白亲密 ---------- */
+.fx21-indoor{ padding:9px 10px; border-radius:11px; background:rgba(255,251,240,.86);
+  border:1px solid rgba(200,165,110,.3); }
+.fx21-indoor-head{ font-size:11.5px; font-weight:700; color:#7a4b18; margin-bottom:6px;
+  white-space:normal; overflow:visible; }
+.fx21-indoor-line{ font-size:11px; line-height:1.75; color:#5a4026;
+  white-space:normal; overflow:visible; word-break:break-word; }
+.fx21-talk{ margin:7px 0; font-size:10.5px; line-height:1.7; color:#9a7040; font-style:italic;
+  white-space:normal; overflow:visible; }
+
+/* ---------- 字条模板 ---------- */
+.fx21-letter-list{ display:flex; flex-direction:column; gap:6px; margin-top:8px; }
+.fx21-letter-tpl{
+  display:flex; flex-direction:column; gap:2px; text-align:left; cursor:pointer;
+  padding:8px 10px; border-radius:10px;
+  background:rgba(255,253,246,.92); border:1px solid rgba(200,165,110,.34);
+}
+.fx21-letter-tpl:hover{ background:rgba(255,244,220,.96); }
+.fx21-letter-tpl b{ font-size:11px; color:#6b4720; }
+.fx21-letter-tpl span{ font-size:10.5px; line-height:1.7; color:#7a5c38;
+  white-space:normal; overflow:visible; word-break:break-word; }
+
+/* ---------- 引导收编 ---------- */
+.fx21-help-block{ margin-top:14px; padding-top:10px; border-top:1px dashed rgba(190,150,90,.45); }
+.fx21-help-block h4{ margin:0 0 8px; font-size:12px; color:#5a3c18; }
+.fx21-help-row{ margin-bottom:7px; font-size:10.5px; line-height:1.7; color:#5a4026; }
+.fx21-help-row b{ display:block; color:#7a4b18; font-size:11px; }
+.fx21-help-row span{ white-space:normal; overflow:visible; word-break:break-word; }
+.fx21-guide-block{ margin-top:11px; padding-top:9px; border-top:1px dashed rgba(190,150,90,.4); }
+.fx21-guide-h{ margin-bottom:7px; font-size:11.5px; font-weight:700; color:#5a3c18; }
+.fx21-guide-block .guide-row{ cursor:default; }
+.fx21-guide-block .gr-main span{ white-space:normal; overflow:visible; word-break:break-word; }
+.fx21-tip-entry{ margin-top:10px; padding-top:8px; border-top:1px dashed rgba(190,150,90,.4); }
+
+/* ---------- 事件弹层 ---------- */
+.fx21-dialog .fxd-line{ line-height:1.75; white-space:normal; overflow:visible; }
+.fx21-dialog .fxd-note{ font-size:10.5px; color:#9a7040; }
+.fx21-dialog .fxd-portrait .art-pt-frame,
+.fx21-dialog .fxd-portrait .fx-pt-frame{ margin:0; }
+
+/* ---------- 常驻 HUD 入口（避开 FX1.5 的 #fx15HudEntry） ---------- */
+/* z-index 62：高于 #app::after(60) 的装饰阴影，低于 scrim(65)/sheet(70) */
+.fx21-hud-entry{ position:absolute; right:38px; top:38px; z-index:62; }
+.fx21-hud-btn{
+  width:26px; height:26px; padding:0; font-size:14px; line-height:1; cursor:pointer;
+  background:linear-gradient(180deg,#efe4ff,#d8c6f0);
+  border:1px solid rgba(110,85,150,.4); border-radius:8px;
+  box-shadow:0 2px 5px rgba(80,60,110,.2);
+}
+
+/* ---------- 动效降级 ---------- */
+@media (prefers-reduced-motion: reduce){
+  .fx21-route, .fx21-relic, .fx21-letter-tpl, .fx21-hud-btn{ transition:none !important; }
+}
+
+/* ---------- 全屏三列：#app.is-full 由主程切换，art21-homes-wide 已弃用 ---------- */
+#app.is-full .art21-homes{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+
+/* ---------- 视觉桥接辅助（只补 fx21 前缀，不与 art 层同签名） ---------- */
+.fx21-homes-foot{ margin-top:7px; font-size:10px; color:#8a5f2c;
+  white-space:normal; overflow:visible; }
+.fx21-theatre-card{ background:linear-gradient(135deg,#fffaf0,#f7f0e2 74%); }
+.fx21-theatre-list{ display:flex; flex-direction:column; gap:5px; }
+.fx21-theatre-story{
+  display:flex; flex-direction:column; gap:2px; text-align:left;
+  padding:7px 9px; border-radius:10px; background:rgba(255,255,255,.72);
+  border:1px solid rgba(190,150,90,.26); white-space:normal; overflow:visible;
+}
+.fx21-theatre-story b{ font-size:11px; color:#5a3c18; }
+.fx21-theatre-story span{ font-size:10px; line-height:1.6; color:#8b6a42;
+  white-space:normal; overflow:visible; }
+.fx21-theatre-story[disabled]{ cursor:default; }
+.fx21-theatre-story em, .fx21-route em, .fx21-relic em{
+  font-style:normal; font-size:9.5px; color:#a8793c; font-weight:700;
+}
+.fx21-ah-floor.art21-abyss-floor{ margin-right:6px; }
+
+/* ---------- 8 个裸类最小规则（与 data-extra 标记一一对应） ---------- */
+.fx21-indoor-desc{ font-style:italic; color:#8a6338; }
+.fx21-placed{ outline:1px dashed rgba(190,150,90,.30); }
+.fx21-placement{ outline:1px dashed rgba(190,150,90,.26); }
+.fx21-egg-gate{ outline:1px dashed rgba(120,100,150,.26); }
+.fx21-help{ font-size:10.5px; line-height:1.7; }
+.fx21-guide{ font-size:10.5px; line-height:1.7; }
+.fx21-tip{ font-size:10.5px; line-height:1.7; }
+.fx21-text{ font-size:10.5px; line-height:1.7; }
+[data-fx21-placed="1"],
+[data-extra="fx21-placement"], [data-extra="fx21-egg-gate"],
+[data-extra="fx21-help"], [data-extra="fx21-guide"],
+[data-extra="fx21-tip"], [data-extra="fx21-text"]{ font-size:10.5px; line-height:1.7; }

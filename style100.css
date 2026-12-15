@@ -1,0 +1,51 @@
+/* =========================================================
+   style100.css —— FX10.0 专注页 / 记录页设计收口
+   承接六色 token。只改颜色与边框，不引入任何动效属性
+   （圆环进度是主样式既有的功能反馈，原样保留）。
+   ========================================================= */
+
+/* ---- 专注页：珊瑚红圆环 -> 低饱和木棕系，收敛到暖色基调 ---- */
+.ring-prog{stroke:#8A5A35;}
+.ring-track{stroke:rgba(74,48,24,.16);}
+.ring-mode{color:#6A5238;}
+.ring-time{color:#4A3018;text-shadow:0 2px 0 rgba(255,249,236,.7);}
+.ring-sub{color:#6A5238;}
+
+/* 专注页番茄钟/计时器切换条：激活态统一到木棕，未激活奶油 */
+.segmented .seg{
+  border:1px solid #C9B48F;
+  background:#F3E4C4;
+  color:#6A5238;
+}
+.segmented .seg.active{
+  background:#8A5A35;
+  color:#FFF9EC;
+  border-color:#4A3018;
+  text-shadow:none;
+}
+
+/* ---- 记录页：待办/便签切换条与 Tab 语言一致（木棕激活）---- */
+.segmented .seg.active{box-shadow:0 2px 0 #4A3018;}
+
+/* 待办输入框：木棕细框，去掉过重的橙框 */
+.addbar input{
+  border:1px solid #C9B48F;
+  border-radius:8px;
+  background:#FFF9EC;
+  color:#4A3018;
+}
+.addbar input:focus{border-color:#8A5A35;box-shadow:0 0 0 2px rgba(138,90,53,.16);}
+.addbar input::placeholder{color:#9C8A70;}
+/* 新增按钮：主色底 */
+.addbar button{
+  background:#8A5A35;
+  color:#FFF9EC;
+  border-color:#4A3018;
+  border-radius:8px;
+}
+.addbar button:hover{background:#6E4425;}
+/* 列表底部按钮：奶油底木棕框 */
+.listfoot button{border:1px solid #C9B48F;background:#F3E4C4;color:#4A3018;border-radius:6px;}
+
+/* 空态引导：加深一档，避免浅底浅字 */
+.empty{color:#6A5238;}

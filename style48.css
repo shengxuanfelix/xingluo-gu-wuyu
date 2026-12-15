@@ -1,0 +1,35 @@
+/* FX4.8 岁时 · 河湾与广场。静态版式，不带动效。 */
+.fx48-wrap{padding:0 2px 8px;}
+.fx48-head{border:1px solid #e2d7c0;border-radius:12px;background:#fbf6ea;padding:10px 12px;margin:8px 0 10px;}
+.fx48-head-t{font-size:14px;font-weight:700;color:#5a4632;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.fx48-water{margin-top:7px;font-size:12px;color:#6d5b45;line-height:1.7;}
+.fx48-sub{margin-top:6px;font-size:11px;color:#8a7a63;line-height:1.7;}
+.fx48-line{margin:5px 0;font-size:11px;color:#6d5b45;line-height:1.75;}
+.fx48-note{font-size:11px;color:#8a7a63;line-height:1.7;margin:4px 0 8px;}
+.fx48-dim{font-size:11px;color:#b0a189;line-height:1.7;}
+.fx48-tag{display:inline-block;padding:1px 7px;border:1px solid #e2d7c0;border-radius:9px;background:#f3ead8;color:#8a7250;font-size:10px;line-height:1.7;margin-left:6px;}
+.fx48-tag.gold{border-color:#d9bd82;background:#f7e9c8;color:#8a6630;}
+.fx48-river,.fx48-square,.fx48-journal{border:1px solid #e6dcc7;border-radius:12px;background:#fffdf7;padding:10px 12px;margin-bottom:10px;}
+.fx48-stones{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:8px 0;}
+.fx48-stone{border:1px solid #e8dec8;border-radius:10px;background:#faf5e9;padding:8px;min-height:64px;}
+.fx48-stone.open{border-color:#cdb98f;background:#f4ead2;}
+.fx48-stone-n{font-size:11px;color:#5a4632;font-weight:600;margin-bottom:5px;}
+.fx48-find{font-size:10px;color:#6d5b45;line-height:1.65;}
+.fx48-find b{display:block;margin-top:4px;color:#9a6b2f;font-size:11px;}
+.fx48-foot{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:11px;color:#8a7a63;border-top:1px dashed #e2d7c0;padding-top:7px;}
+.fx48-event{border:1px solid #e8d9b6;border-radius:10px;background:#fdf5e2;padding:9px 10px;margin-bottom:9px;}
+.fx48-riddle{border:1px solid #e6dcc7;border-radius:10px;background:#faf7ee;padding:9px 10px;}
+.fx48-quote{font-size:13px;color:#5a4632;line-height:1.8;padding:7px 9px;border-left:3px solid #d9bd82;background:#fffdf7;margin:7px 0 9px;}
+.fx48-opts{display:flex;flex-wrap:wrap;gap:6px;}
+.fx48-last{border:1px dashed #d9c9a7;border-radius:9px;background:#fbf5e6;padding:8px 10px;margin-top:9px;font-size:11px;color:#6d5b45;line-height:1.7;}
+.fx48-last.hit{border-color:#c9ac72;background:#f8ebcd;}
+.fx48-last b{display:block;margin-top:3px;color:#9a6b2f;}
+.fx48-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.fx48-journal .fx48-line{border-bottom:1px dotted #ece2ce;padding-bottom:4px;}
+.fx48-town{margin-top:8px;}
+
+/* 常驻行从四颗入口加到六颗，把每颗收紧一点，滑动区才留得下。
+   只作用于常驻行直属 chip；滑动区里的快捷 chip 仍是原来的尺寸。 */
+.fx17-bar-row{gap:3px;}
+.fx17-bar-row > .scene-chip{height:24px;padding:0 4px;font-size:9px;border-width:1px;box-shadow:none;gap:2px;}
+.fx17-bar-row > .scene-bar{padding:1px 0 6px;}

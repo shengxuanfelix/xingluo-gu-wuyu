@@ -1,0 +1,56 @@
+/* FX7.3 番茄钟伴侣模式 —— 纯静态样式，零动效属性 */
+
+/* 专注页在 HUD 多一行心情签时，居中会把 segmented 顶进 HUD，改为顶部对齐 */
+#page-focus{justify-content:flex-start;padding-top:4px;}
+
+/* 伴侣模式开时隐藏旧的小伴侣挂件，避免与看板娘重复 */
+#app.fx73-mate-on .pdock{display:none;}
+
+.fx73-switch{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin:6px 10px 2px;font-size:11px;color:#6a5a44;
+}
+.fx73-slabel{font-weight:700;color:#8a5a35;}
+.fx73-toggle{
+  border:1px solid #cbb892;background:#f4ead2;color:#6a5a40;
+  border-radius:6px;padding:2px 12px;cursor:pointer;font-size:11px;
+}
+.fx73-toggle.on{background:#f0c987;border-color:#c99a3f;color:#4a3410;font-weight:700;}
+.fx73-shint{color:#9a8a72;font-size:10px;}
+
+.fx73-stage{
+  margin:6px 10px;padding:8px 10px;
+  border:1px solid #d9c9a5;border-radius:10px;background:#fffdf6;
+}
+.fx73-stage.hidden{display:none;}
+
+.fx73-mate{
+  display:flex;align-items:center;gap:10px;cursor:pointer;
+  padding:4px 6px;border-radius:8px;
+}
+.fx73-mate:hover{background:#f7efdc;}
+.fx73-emoji{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:74px;height:74px;border-radius:50%;font-size:44px;
+  background:radial-gradient(circle,#fff6e2,#f0dcc0);
+  border:2px solid var(--c,#e8a13a);flex:none;
+}
+.fx73-mate .dva,.fx73-mate .dva-svg{width:74px;height:74px;flex:none;}
+.fx73-meta{display:flex;flex-direction:column;gap:2px;font-size:12px;color:#5a4a32;}
+.fx73-meta b{font-size:13px;color:#4a3410;}
+.fx73-heart{color:#c55b6b;}
+.fx73-status{color:#9a8a72;font-size:10px;}
+
+.fx73-bubble{
+  margin:6px 2px 2px;padding:6px 10px;
+  background:#fff6e2;border:1px solid #e5c98a;border-radius:8px;
+  font-size:11px;color:#6a4a12;line-height:1.6;
+}
+.fx73-bubble.quiet{background:#faf6ee;border-color:#e2d8c2;color:#9a8a72;}
+
+.fx73-acts{display:flex;gap:6px;margin-top:5px;justify-content:flex-end;}
+.fx73-acts button{
+  border:1px solid #d9c9a5;background:#fbf6ea;color:#6a5a44;
+  border-radius:6px;padding:2px 9px;cursor:pointer;font-size:10px;
+}
+.fx73-nomate{padding:10px;text-align:center;color:#9a8a72;font-size:11px;}

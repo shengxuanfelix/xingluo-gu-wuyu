@@ -1,0 +1,76 @@
+/* =========================================================
+   style98.css —— FX9.8 设计感收口 · 第一层（HUD 明度阶梯 / Tab 激活态 / 田地色阶）
+   纯静态样式，零动效属性；所有色号/圆角/描边引用风格提案 token：
+     纸白 #FFF9EC / 奶油 #F3E4C4 / 木棕 #8A5A35 / 深褐 #4A3018 /
+     草绿 #6FA34A / 天青 #8FB8D0
+   圆角阶梯 6/10/14/16px；描边统一 1px 细 / 2px 主按钮；阴影两种。
+   ========================================================= */
+
+/* ---- HUD：主体高对比，次级降噪。用明度而非边框数量分主次 ---- */
+.coin{
+  background:#FFF9EC;
+  border:2px solid #8A5A35;
+  border-radius:8px;
+  color:#4A3018;
+  box-shadow:0 2px 0 #8A5A35;
+}
+.coin b{color:#4A3018;}
+.dayinfo,.clock{
+  background:rgba(255,249,236,.72);
+  border:1px solid rgba(143,184,208,.55);
+  border-radius:6px;
+  color:#3F5A6B;
+  box-shadow:none;
+}
+.clock{color:#4A3018;text-shadow:0 1px 0 #FFF9EC;}
+#weatherIcon{color:#3F5A6B;}
+/* 体力/经验条去粗框，改细轨道 + 同色系填充 */
+.bar{
+  border:1px solid rgba(74,48,24,.18);
+  border-radius:6px;
+  background:rgba(74,48,24,.14);
+}
+.bar.stamina i{background:#6FA34A;}
+.bar.exp i{background:#E0A93C;}
+.bar span{color:#4A3018;text-shadow:0 1px 0 rgba(255,249,236,.65);font-size:10px;}
+
+/* ---- Tab：激活态加重，未激活态减重，重量差一眼可辨 ---- */
+.tabs{gap:6px;}
+.tab{
+  border:2px solid #C9B48F;
+  border-radius:8px;
+  background:#F3E4C4;
+  color:#8A6A45;
+  box-shadow:none;
+  font-size:11.5px;
+}
+.tab:hover{background:#FFF9EC;border-color:#8A5A35;}
+.tab.active{
+  background:#8A5A35;
+  color:#FFF9EC;
+  border-color:#4A3018;
+  box-shadow:0 2px 0 #4A3018;
+  text-shadow:none;
+}
+.tab:active{box-shadow:none;}
+
+/* ---- 田地：同色系明度阶梯区分状态，不靠加图标 ---- */
+/* 空地：中等暖棕 */
+.plot{
+  border:1px solid rgba(74,48,24,.28);
+  border-radius:6px;
+  background:linear-gradient(#A8784C,#8A5A35);
+}
+/* 已浇水：冷一档深棕，靠明度而非叠加图层区分 */
+.plot.wet{background:linear-gradient(#6E5236,#523A22);}
+/* 成熟：草绿描边提示（正向色），保留既有高亮动画作为功能反馈 */
+.plot.ready{border-color:#6FA34A;}
+/* 订单条：主色描边统一到木棕，进度数字用纸白底 */
+.orderbar{
+  border:2px solid #8A5A35;
+  border-radius:10px;
+  box-shadow:0 2px 0 rgba(138,90,53,.55);
+  color:#4A3018;
+}
+.orderbar .oprog{background:#FFF9EC;border:1px solid #C9B48F;border-radius:6px;color:#4A3018;}
+.orderbar .oreward{color:#8A5A35;}

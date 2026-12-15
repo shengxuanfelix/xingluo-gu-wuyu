@@ -1,0 +1,11 @@
+FX6.6 移动版六视口验证
+========================
+执行时间：2026-11-23
+命令：env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE ./node_modules/.bin/electron mobile/verify.js
+结果：MOBILE_VERIFY PASS=414 FAIL=0
+
+说明：
+- 本版为希望峰剧情架构重构（段级定义取代逐拍补丁），内容零退化，移动版构建 298 文件。
+- 六视口（含窄屏/宽屏）检查 #app 固定 456×688 缩放、页签/场景栏/播片层不裁切不溢出。
+- UI66 才能标签沿用 style65 的 ::after 静态实现，CSS 禁词 0，移动版无新增动画/透明度依赖。
+- APK 本机无 adb/模拟器，未真机验证。

@@ -1,0 +1,54 @@
+/* FX5.6 希望峰学园：16 名角色卡位网格。纯静态样式，无禁用属性。 */
+
+.fx56-scene{padding:8px 10px 18px;color:#2c2a35;}
+.fx56-head{background:#f2eef8;border:1px solid #d8cfe8;border-radius:10px;padding:10px 12px;margin-bottom:10px;}
+.fx56-h-t{font-size:17px;font-weight:500;color:#3c3489;}
+.fx56-h-s{font-size:12px;color:#6b6480;margin-top:3px;}
+.fx56-h-d{font-size:12px;color:#8a8499;margin-top:5px;}
+.fx56-head-small{font-size:15px;font-weight:500;color:#3c3489;}
+.fx56-roster-t{font-size:13px;font-weight:500;color:#3c3489;margin:6px 2px 8px;}
+
+.fx56-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;}
+.fx56-card{position:relative;width:168px;height:236px;box-sizing:border-box;background:#fff;border:1px solid #d8cfe8;border-radius:10px;padding:6px;overflow:hidden;}
+.fx56-card-empty{background:#faf9fc;border-style:dashed;border-color:#c9c4d4;}
+.fx56-no{position:absolute;top:6px;left:7px;z-index:2;font-size:11px;color:#fff;background:#534ab7;border-radius:8px;padding:1px 6px;}
+.fx56-card-empty .fx56-no{background:#9a95a8;}
+
+.fx56-art{width:100%;height:150px;box-sizing:border-box;border-radius:6px;overflow:hidden;background:#eeeaf4;display:flex;align-items:flex-start;justify-content:center;}
+.fx56-img{width:100%;height:100%;object-fit:contain;object-position:center top;display:block;}
+.fx56-art-empty{flex-direction:column;align-items:center;justify-content:center;background:#f0eef4;border:1px dashed #bdb7c9;color:#8a8499;text-align:center;padding:8px;}
+.fx56-empty-mark{font-size:13px;font-weight:500;color:#6f6a7d;}
+.fx56-empty-hint{font-size:11px;color:#9a95a8;margin-top:6px;}
+.fx56-empty-hint2{font-size:10px;color:#aaa5b4;margin-top:4px;line-height:1.4;}
+
+.fx56-tag{position:absolute;top:6px;right:7px;z-index:2;font-size:10px;border-radius:8px;padding:1px 6px;}
+.fx56-tag-built{background:#e1f5ee;color:#0f6e56;}
+.fx56-tag-empty{background:#eceaf0;color:#6f6a7d;}
+.fx56-name{font-size:13px;font-weight:500;color:#2c2a35;margin-top:5px;white-space:nowrap;overflow:hidden;}
+.fx56-title{font-size:10px;color:#8a8499;margin-top:1px;white-space:nowrap;overflow:hidden;}
+.fx56-afford{font-size:10px;color:#534ab7;margin-top:3px;}
+.fx56-acts{display:flex;gap:5px;margin-top:4px;}
+.fx56-btn{font-size:11px;padding:2px 7px;}
+.fx56-card-empty .fx56-acts{visibility:hidden;}
+.fx56-chip{border-color:#d8cfe8;}
+/* 播片浮层：JS 逐字，纯静态样式。 */
+.fx56-cine{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9200;background:#211c26;color:#f2e9f6;display:flex;flex-direction:column;font-size:12px;line-height:1.8;}
+.fx56-top{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid #3d3449;font-size:10.5px;color:#cbb9d6;flex:none;}
+.fx56-fold{border:1px solid #5a4a66;background:none;color:#cbb9d6;border-radius:8px;padding:2px 9px;font-size:10px;cursor:pointer;}
+.fx56-stage{height:44%;min-height:180px;display:flex;align-items:flex-end;justify-content:center;flex:none;}
+.fx56-pt{height:100%;max-height:340px;max-width:84%;object-fit:contain;object-position:center bottom;}
+.fx56-pt.is-dim{filter:brightness(0.68);}
+.fx56-box{flex:1;min-height:0;padding:8px 14px 14px;display:flex;flex-direction:column;overflow:hidden;}
+.fx56-who{min-height:20px;font-size:12px;color:#d8b6f2;letter-spacing:1px;flex:none;}
+.fx56-who.is-on{border-bottom:1px solid #6a5678;padding-bottom:2px;margin-bottom:4px;}
+.fx56-txt{min-height:58px;font-size:12.5px;line-height:1.85;white-space:pre-wrap;}
+.fx56-txt.narr{color:#c7bcd2;}
+.fx56-tip{font-size:10px;color:#8f85a0;text-align:right;flex:none;}
+.fx56-choices{margin-top:6px;max-height:46%;overflow:auto;}
+.fx56-q{font-size:11px;color:#cbb9d6;margin-bottom:6px;}
+.fx56-opt{display:block;width:100%;text-align:left;border:1px solid #6a5678;background:#332a3e;color:#f2e9f6;border-radius:9px;padding:6px 10px;margin-bottom:5px;font-size:11.5px;cursor:pointer;}
+.fx56-prog{font-size:10px;color:#7d76a0;margin-top:2px;}
+.fx56-prog-done{color:#0f6e56;}
+/* 顶栏固定宽，第 9 颗入口会挤压餐饮 chip；收紧直属 chip，滑动区不收。 */
+.fx17-bar-row > .scene-chip{height:22px;padding:0 2px;font-size:8px;gap:1px;border-width:1px;box-shadow:none;}
+.fx17-bar-row > .scene-bar{padding:1px 0 5px;}

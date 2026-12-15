@@ -1,0 +1,24 @@
+星洛谷狂想曲 FX8.0 移动版验证（2026-12-15）
+命令：electron mobile/verify.js（六视口 + 静态产物检查）
+
+结果：MOBILE_VERIFY PASS=448 FAIL=0
+
+版本链相关（本版新增）：
+  fx103VersionMark / fx103Loaded：DATA.FX103_VERSION === '8.0.0' PASS
+  verChip：FX8.0 PASS（修复过 bumpver 只改桌面 index 导致移动版显示 FX7.9 的问题）
+  apk35：AndroidManifest versionCode=800 / versionName=8.0.0 PASS
+  pkg35：package.json 8.0.0 且无 portable PASS
+
+移动版专有断言：
+  mobile.css / mobile.js 隔离 is-full（desk-full-off）PASS
+  PWA 首装 hadController 卫兵 PASS
+  六视口（phonePortrait/phoneLandscape/tablet 等）布局无溢出 PASS
+  world102/ui100/data103 等新层已同步到 mobile/www 且 SW 缓存哈希一致
+
+APK 产物：
+  output/星洛谷狂想曲-FX8.0-Android.apk 23,267,469 B
+  versionCode=800 versionName=8.0.0，372 条目 / assets/www 360 文件
+  stale=0 missing=0
+  11 个新层（world96/97/101/102、ui97/100、data97/103、style98/99/100）逐个确认在包内
+
+限制：本机无 adb/模拟器，APK 未真机运行验证，仅做构建产物结构与内容校验。

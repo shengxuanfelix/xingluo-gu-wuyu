@@ -1,0 +1,126 @@
+/* =========================================================
+   style28.css —— FX2.7「回响」
+   FX2.7 后续由 style29.css / style30.css 接在后面。纯静态排版：无关键帧、无淡入淡出、
+   无强制覆盖，后台窗口低帧率下也不会被钉在看不见的状态。
+   ========================================================= */
+
+.fx28-day-card,
+.fx28-echo-card{
+  background:linear-gradient(180deg,#fffaf0,#f7ead2);
+  border:1px solid #dfc197;
+  border-radius:12px;
+  padding:10px 11px;
+  margin:9px 0;
+  box-shadow:0 2px 7px rgba(88,58,24,.09);
+}
+.fx28-echo-card{ background:linear-gradient(180deg,#fdf5e6,#f2e0c2); }
+
+/* 两栏之间的细分隔，不用伪元素动画 */
+.fx28-sec + .fx28-sec{
+  border-top:1px dashed #dcc49c;
+  margin-top:9px;
+  padding-top:9px;
+}
+
+.fx28-sec-h{
+  display:flex;align-items:center;gap:6px;min-width:0;margin-bottom:5px;
+}
+.fx28-sec-h > span{ font-size:15px;line-height:1;flex:none; }
+.fx28-sec-h > b{
+  font-size:12px;font-weight:900;color:#5b3a18;flex:none;
+}
+.fx28-sec-h > i{
+  font-size:9.5px;font-style:normal;color:#9d7b50;
+  min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+}
+
+.fx28-lead{
+  font-size:10.5px;line-height:1.65;color:#7b5a33;
+  margin:3px 0 6px;
+}
+.fx28-lead.sub{ margin:2px 0;color:#8a6a43; }
+
+.fx28-lines{
+  display:flex;flex-direction:column;gap:5px;
+  padding:6px 8px;margin:2px 0 7px;
+  background:rgba(255,255,255,.58);
+  border:1px solid #ead6b5;border-radius:8px;
+}
+.fx28-line{
+  display:flex;gap:6px;align-items:flex-start;min-width:0;
+  font-size:10.5px;line-height:1.6;
+}
+.fx28-line b{
+  flex:none;max-width:64px;color:#a2733d;font-weight:700;
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+}
+.fx28-line span{ flex:1;min-width:0;color:#5f452a; }
+
+.fx28-acts{
+  display:flex;flex-wrap:wrap;gap:5px;margin-top:3px;
+}
+.fx28-acts .btn-s{ font-size:10px;padding:4px 9px; }
+.fx28-acts .btn-s.quiet{
+  background:#f0e2c9;border-color:#d8bd93;color:#876644;
+}
+.fx28-hint{
+  font-size:9.5px;color:#a5885f;margin-top:5px;line-height:1.5;
+}
+.fx28-answer{
+  display:flex;gap:6px;align-items:flex-start;
+  font-size:10.5px;line-height:1.65;color:#5a421f;
+  background:#f8ecd5;border-left:3px solid #c99a5f;
+  border-radius:0 7px 7px 0;padding:6px 8px;margin:3px 0 6px;
+}
+.fx28-answer > span{ flex:none;color:#b58449; }
+.fx28-empty{
+  font-size:10.5px;color:#9a7b53;padding:7px 2px;line-height:1.6;
+}
+
+/* 家园：只列已经发生过的事 */
+.fx28-echo-list{
+  display:flex;flex-direction:column;gap:3px;margin:4px 0 7px;
+}
+.fx28-echo-row{
+  display:flex;gap:7px;align-items:baseline;min-width:0;
+  font-size:10px;line-height:1.55;
+}
+.fx28-echo-row i{
+  flex:none;font-style:normal;color:#a37d49;font-size:9.5px;
+}
+.fx28-echo-row span{
+  flex:1;min-width:0;color:#6b4c2b;
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+}
+
+/* 翻开的回顾 */
+.fx28-book{ display:flex;flex-direction:column;gap:8px; }
+.fx28-book-intro{
+  font-size:10.5px;color:#8a6a43;line-height:1.6;margin:0 0 2px;
+}
+.fx28-book-row{
+  background:rgba(255,255,255,.6);
+  border:1px solid #e6d0aa;border-radius:9px;
+  padding:8px 9px;display:flex;flex-direction:column;gap:4px;
+}
+.fx28-book-t{ display:flex;gap:7px;align-items:baseline;min-width:0; }
+.fx28-book-t i{ font-style:normal;font-size:9.5px;color:#a37d49;flex:none; }
+.fx28-book-t b{ font-size:11.5px;color:#5b3a18;min-width:0; }
+.fx28-book-do{ font-size:10px;color:#96703f; }
+.fx28-book-ans{ font-size:10.5px;line-height:1.65;color:#5f452a; }
+
+/* 聊天面板里的「记得你」 */
+.fx28-recall{
+  margin-top:9px;padding:8px 9px;
+  background:linear-gradient(180deg,#fff7e7,#f3e2c4);
+  border:1px solid #dfc197;border-radius:9px;
+}
+.fx28-recall-t{
+  font-size:10px;font-weight:900;color:#9a6c33;margin-bottom:4px;
+}
+.fx28-recall-line{
+  font-size:11px;line-height:1.7;color:#574022;
+}
+.fx28-recall-sub{
+  font-size:9.5px;color:#a08257;margin-top:3px;
+}

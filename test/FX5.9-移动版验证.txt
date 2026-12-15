@@ -1,0 +1,7 @@
+MOBILE_VERIFY PASS=401 FAIL=0
+运行：2026-11-19
+构建：python mobile/build.py → 276 files / 276 precache entries，cache=xingluogu-mobile-5a971dd4de8b
+
+DBG {"phonePortrait.scale":0.8728,"phonePortrait.rect":[0,126,398,600],"phonePortrait.viewport":[398,852],"phonePortrait.device":"phone","phonePortrait.orient":"portrait","phonePortrait.full":false,"phonePortrait.locked":false,"phonePortrait.saveLen":18054,"phoneLandscape.scale":0.6017,"phoneLandscape.rect":[321,0,274,414],"phoneLandscape.viewport":[916,414],"phoneLandscape.device":"phone","phoneLandscape.orient":"landscape","phoneLandscape.full":false,"phoneLandscape.locked":false,"fullOn.scale":0.6017,"fullOn.rect":[321,0,274,414],"fullOn.viewport":[916,414],"fullOn.device":"phone","fullOn.orient":"landscape","fullOn.full":true,"fullOn.locked":false,"fullOff.scale":0.6017,"fullOff.rect":[321,0,274,414],"fullOff.viewport":[916,414],"fullOff.device":"phone","fullOff.orient":"landscape","fullOff.full":false,"fullOff.locked":false,"tabletPortrait.scale":1.7544,"tabletPortrait.rect":[0,36,800,1207],"tabletPortrait.viewport":[800,1280],"tabletPortrait.device":"tablet","tabletPortrait.orient":"portrait","tabletPortrait.full":false,"tabletPortrait.locked":false,"tabletLandscape.scale":1.1628,"tabletLandscape.rect":[375,0,530,800],"tabletLandscape.viewport":[1280,800],"tabletLandscape.device":"tablet","tabletLandscape.orient":"landscape","tabletLandscape.full":false,"tabletLandscape.locked":false}
+
+结论：六视口全部通过。FX5.9 版本标记、脏档 seen 自愈、16 人好感终值一致。

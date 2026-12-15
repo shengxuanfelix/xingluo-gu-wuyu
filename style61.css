@@ -1,0 +1,42 @@
+/* FX6.1 希望峰 / Lab 界面深化样式。纯静态，零禁用属性。 */
+
+/* 3. Lab 场景头深色底板：让浅色标题落在 night 底上，不再压在浅绿场景背景。 */
+.fx57-scene .fx57-head{
+  background:#2c2636;
+  border:1px solid #4a4256;
+  border-radius:12px;
+  padding:10px 12px;
+}
+
+/* 8. 按钮点击区加大：主行动与次级按钮都给到 24px 高，视觉与命中同尺寸。 */
+.fx58-card .fx56-btn,
+.fx58-btn-mini,
+.fx57-btn{
+  min-height:24px;
+  padding:4px 9px;
+  line-height:16px;
+}
+
+.fx58-plan-card .fx58-btn-mini{
+  width:100%;
+  text-align:center;
+}
+
+/* 5. 上次见面行：放在进度行与按钮区之间，用辅助字阶。 */
+.fx61-last{
+  font-size:9px;
+  color:#9a93a8;
+  margin-top:3px;
+  line-height:1.4;
+}
+
+.fx57-scene .fx61-last{
+  color:#8f85a0;
+}
+
+/* 6. 会议已见人数：紧跟描述行，用琥珀数字。 */
+.fx61-mt-seen{
+  font-size:10px;
+  color:#c08a3e;
+  margin:2px 0 8px;
+}

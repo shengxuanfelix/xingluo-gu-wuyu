@@ -1,0 +1,157 @@
+/* =========================================================
+   星洛谷狂想曲 FX1.9 · 深渊不确定性扩展
+   ---------------------------------------------------------
+   配色沿用深渊的深紫底 + 米色卡片。
+   注意：所有入场都不用 opacity / transform 动画 —— 桌宠窗口
+   经常在后台，rAF 被节流，动画不推进会把元素卡在初始态。
+   ========================================================= */
+
+/* ---------- 岔路：问号与商店 ---------- */
+.fx18-ch.unknown{
+  border-color:#5f5a86;background:linear-gradient(165deg,#efeaf7,#d6cfe6);
+  box-shadow:0 3px 0 #3f3a5c;
+}
+.fx18-ch.unknown .fx18-ch-tag{background:#3d3760;}
+.fx18-ch.unknown .fx18-ch-s{color:#5c5680;}
+.fx18-ch.unknown .fx18-ch-em{filter:saturate(.6);}
+
+.fx18-ch.shop{
+  border-color:#8a6a2f;background:linear-gradient(165deg,#fdf3d9,#e6cf9f);
+  box-shadow:0 3px 0 #6b4f1e;
+}
+.fx18-ch.shop .fx18-ch-tag{background:#6b4a12;}
+
+/* 精英词缀小标签 */
+.fx19-af{
+  font-style:normal;margin-left:3px;padding:0 3px;border-radius:3px;
+  background:#7d2626;color:#ffd9c8;font-size:7px;font-weight:900;
+}
+
+/* ---------- 诅咒提示条 ---------- */
+.fx19-curse-line{
+  display:flex;flex-wrap:wrap;align-items:center;gap:4px;
+  margin:6px 0 2px;padding:5px 7px;border-radius:7px;
+  background:rgba(120,30,40,.42);border:1px solid rgba(220,120,120,.38);
+  font-size:8px;font-weight:900;color:#ffd0c8;line-height:1.5;
+}
+.fx19-curse-line span{
+  color:#e8b0a8;font-weight:700;font-size:7px;
+}
+
+/* ---------- 卡组面板里的诅咒 / 已升级 ---------- */
+.fx-card-mini.curse{
+  background:#f6dcdc;border-color:#b06a6a;color:#7a2a2a;
+}
+.fx-card-mini.up{
+  background:#e6f2de;border-color:#7a9a5a;color:#2f4a1c;
+}
+.fx19-warn{color:#a03a2a;}
+
+/* ---------- 商店 ---------- */
+.fx19-shop{display:flex;flex-direction:column;gap:6px;}
+
+.fx19-shop-bar{
+  display:flex;align-items:center;gap:6px;
+  padding:6px 8px;border-radius:8px;
+  background:linear-gradient(180deg,rgba(40,30,60,.9),rgba(28,20,44,.9));
+  border:1px solid rgba(190,160,220,.28);
+  font-size:9px;font-weight:800;color:#d8c8f0;
+}
+.fx19-shop-bar b{color:#ffd98a;font-size:11px;}
+.fx19-tag{
+  margin-left:auto;padding:1px 5px;border-radius:4px;
+  background:rgba(255,215,120,.2);color:#ffd98a;font-size:7px;font-weight:900;
+}
+
+.fx19-sec{
+  margin-top:2px;font-size:8px;font-weight:900;letter-spacing:.12em;
+  color:#8a6f4a;text-transform:uppercase;
+}
+
+.fx19-goods{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+.fx19-goods .fx19-good.wide{grid-column:1/-1;}
+
+.fx19-good{
+  display:grid;grid-template-columns:16px 1fr;grid-template-rows:auto auto auto;
+  gap:1px 4px;text-align:left;cursor:pointer;font:inherit;
+  padding:6px 7px;border-radius:8px;
+  background:linear-gradient(165deg,#fdf6e6,#e8d7b7);
+  border:1px solid #a8895c;box-shadow:0 2px 0 #7b6038;
+  color:#3a2a17;
+}
+.fx19-good:active{transform:translateY(1px);box-shadow:0 1px 0 #7b6038;}
+.fx19-good.rare{
+  border-color:#8b6a2a;background:linear-gradient(165deg,#fff6d8,#eddbab);
+  box-shadow:0 2px 0 #6d521c;
+}
+.fx19-good.sold,.fx19-good[disabled]{
+  filter:grayscale(.72);opacity:.62;cursor:default;box-shadow:none;
+}
+.fx19-g-em{grid-row:1/4;font-size:14px;align-self:center;text-align:center;}
+.fx19-good b{font-size:9px;line-height:1.2;}
+.fx19-g-d{
+  font-size:7px;line-height:1.35;color:#6a5334;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.fx19-good em{
+  font-style:normal;font-size:8px;font-weight:900;color:#8a5a10;
+}
+
+.fx19-shop-f{display:flex;gap:6px;align-items:center;margin-top:4px;}
+.fx19-mini{
+  flex:0 0 auto;cursor:pointer;font:inherit;font-size:8px;font-weight:800;
+  padding:6px 10px;border-radius:7px;
+  background:linear-gradient(180deg,#fff8e6,#eddbb2);
+  border:1px solid #c8a878;color:#6a4a20;
+}
+.fx19-mini:active{background:linear-gradient(180deg,#f3e8cc,#e2cd9a);}
+
+/* ---------- 选牌面板 ---------- */
+.fx19-pick-note{
+  font-size:8px;line-height:1.5;color:#7a6242;margin-bottom:6px;
+}
+.fx19-pick-note b{color:#8a5a10;}
+
+.fx19-pick{display:flex;flex-direction:column;gap:4px;max-height:52vh;overflow:auto;}
+
+.fx19-pick-row{
+  display:grid;grid-template-columns:16px 1fr auto;grid-template-rows:auto auto;
+  gap:0 5px;text-align:left;cursor:pointer;font:inherit;
+  padding:5px 7px;border-radius:7px;
+  background:linear-gradient(165deg,#fdf6e6,#e8d7b7);
+  border:1px solid #a8895c;color:#3a2a17;
+}
+.fx19-pick-row:active{transform:translateY(1px);}
+.fx19-pick-row[disabled]{filter:grayscale(.7);opacity:.55;cursor:default;}
+.fx19-pick-row.curse{background:linear-gradient(165deg,#f8e0e0,#e6c6c6);border-color:#b06a6a;}
+.fx19-pick-row.up{background:linear-gradient(165deg,#ecf5e4,#d6e6c6);border-color:#7a9a5a;}
+.fx19-p-em{grid-row:1/3;font-size:13px;align-self:center;text-align:center;}
+.fx19-pick-row b{font-size:9px;}
+.fx19-p-cost{
+  font-size:8px;font-weight:900;color:#8a5a10;justify-self:end;
+}
+.fx19-p-d{
+  grid-column:2/4;font-size:7px;line-height:1.35;color:#6a5334;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+}
+.fx19-empty{
+  font-size:8px;color:#8a7355;padding:10px 4px;text-align:center;
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width:380px){
+  .fx19-goods{grid-template-columns:1fr;}
+  .fx19-goods .fx19-good.wide{grid-column:1;}
+}
+
+/* =========================================================
+   诅咒牌：手牌里不能显示「99 费」，用「—」+ 暗红描边表达不可打出
+   ========================================================= */
+.fx17-card.is-curse{
+  border-color:#8d3b4a;
+  background:linear-gradient(180deg,#3a2028,#2a161d);
+}
+.fx17-card.is-curse b{ color:#e8b8c2; }
+.fx17-card.is-curse .fx17-cost{
+  color:#f0c2cc;background:#5c2634;border-radius:6px;
+}

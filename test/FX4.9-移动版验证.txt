@@ -1,0 +1,47 @@
+FX4.9 移动版验证
+==================
+
+命令：env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE ./node_modules/.bin/electron mobile/verify.js
+结果：MOBILE_VERIFY PASS=330 FAIL=0
+
+六视口：phonePortrait / phoneLandscape / fullOn / fullOff / tabletPortrait / tabletLandscape
+  phonePortrait   scale=0.8728  rect=[0,126,398,600]     viewport=[398,852]
+  phoneLandscape  scale=0.6017  rect=[321,0,274,414]     viewport=[916,414]
+  fullOn          scale=0.6017  rect=[321,0,274,414]     viewport=[916,414]
+  fullOff         scale=0.6017  rect=[321,0,274,414]     viewport=[916,414]
+  tabletPortrait  scale=1.7544  rect=[0,36,800,1207]     viewport=[800,1280]
+  tabletLandscape scale=1.1628  rect=[375,0,530,800]     viewport=[1280,800]
+
+副本构建：python mobile/build.py（最终源码重建，交付版）
+  WWW rebuilt: 215 files, 215 precache entries
+  cache = xingluogu-mobile-53e86c2ca523
+  size  = 14.43 MB
+  桌面宽屏全屏规则已隔离: 190 处
+  四层新文件与工程源逐字节一致：
+    js/data49.js 55851 B / js/world49.js 10303 B / js/ui49.js 10573 B / style49.css 2634 B
+  style49.css 全文零 !important / @keyframes / opacity / animation / transition /
+    transform / is-full（连注释也避开）
+  注：style49.css 只放卡片、播片、打字机框、选项与立绘静态样式；
+      逐字显示走 JS 计时器，不依赖 CSS 动效，后台窗口不会被钉在不可见状态。
+
+FX4.9 新增静态断言：
+  fx49DataModule / fx49WorldModule / fx49UiModule / fx49StyleLast
+  fx49StyleIsolated / fx49Order / fx49BuildFile
+  verChip 优先级已切到 DATA.FX49_VERSION
+FX4.9 新增页面内断言（六视口各一份）：
+  fx49Loaded / fx49Version / fx49Wraps / fx49Chapters / fx49Rewrites
+  fx49Acts / fx49HardTables
+  另有 _artifacts40.js 的 index49 / asar.order49 / asar.filesStyle49
+  以及 _pkgcheck38.js 的 7 条打包版断言
+
+APK：output/星洛谷狂想曲-FX4.9-Android.apk 13,127,763 B
+  versionCode=490 / versionName=4.9.0（aapt2 dump badging 实测）
+  APK 条目 229 / assets/www 217 / 五档 mipmap 齐全
+  签名 v1/v2/v3 = true，单签署人（构建脚本输出 APK_BUILD_OK）
+  assets/www/index.html 内 ver-chip = FX4.9，无残留 FX4.8，
+    含 js/data49.js / js/world49.js / js/ui49.js / style49.css，
+    style49.css 排在 style48.css 之后
+  四层在 APK 内与 mobile/www 逐字节一致（各 55851 / 10303 / 10573 / 2634 B）
+  asar 内同样四层齐全（221 条目），_artifacts40.js 89/89 逐字节比对全绿
+
+遗留：本机无 adb / 模拟器，未做真机验证。

@@ -1,0 +1,247 @@
+/* =========================================================
+   style41.css —— FX4.0「酒馆」
+   最后一张样式表。纯静态：无强制标记、无关键帧、无入场淡入、
+   无动效、无位移，也不碰桌面全屏规则。
+   颜色沿用柜台的暖木与米纸，不另起一套。
+   ========================================================= */
+
+.fx41-counter,
+.fx41-last,
+.fx41-guests,
+.fx41-mix,
+.fx41-note,
+.fx41-town {
+  border-left: 3px solid #b98b52;
+}
+
+.fx41-tag {
+  float: right;
+  font-size: 11px;
+  font-weight: 700;
+  color: #8a6234;
+  background: #f3e7d6;
+  border-radius: 9px;
+  padding: 1px 8px;
+  margin-top: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fx41-foot {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #907962;
+}
+
+.fx41-btns {
+  margin-top: 8px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ---------------- 柜台 ---------------- */
+.fx41-gus {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+  background: #faf3e8;
+  border: 1px solid #e6d5bd;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.fx41-gus-em {
+  font-size: 18px;
+  line-height: 1.3;
+  flex: none;
+}
+
+.fx41-gus-line {
+  font-size: 12px;
+  line-height: 1.75;
+  color: #4b3b2c;
+  min-width: 0;
+  flex: 1;
+}
+
+/* ---------------- 客人 ---------------- */
+.fx41-guest {
+  margin-top: 8px;
+  border: 1px solid #e6d5bd;
+  border-radius: 9px;
+  padding: 8px 10px;
+  background: #fffdf8;
+}
+
+.fx41-guest.done {
+  background: #f6f1e8;
+  border-color: #ddd0bb;
+}
+
+.fx41-guest-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #4b3b2c;
+}
+
+.fx41-guest-em {
+  font-size: 17px;
+  line-height: 1;
+  flex: none;
+}
+
+.fx41-guest-done {
+  margin-left: auto;
+  font-size: 10.5px;
+  color: #907962;
+  background: #efe4d2;
+  border-radius: 8px;
+  padding: 1px 7px;
+}
+
+.fx41-guest-hint {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #5c4a38;
+}
+
+.fx41-guest-hint span {
+  color: #907962;
+}
+
+.fx41-guest-recall {
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: #8a6234;
+  background: #f7ecda;
+  border-radius: 7px;
+  padding: 3px 8px;
+}
+
+.fx41-guest-btns {
+  margin-top: 7px;
+}
+
+/* ---------------- 调酒 ---------------- */
+.fx41-row {
+  margin-top: 8px;
+}
+
+.fx41-row-t {
+  display: block;
+  font-size: 11px;
+  color: #907962;
+  margin-bottom: 4px;
+}
+
+.fx41-opts {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.fx41-opt {
+  font-size: 11.5px;
+  padding: 3px 8px;
+}
+
+.fx41-opt.on {
+  background: #e9d3a9;
+  border-color: #a8804f;
+  color: #5a3f1e;
+  font-weight: 700;
+}
+
+.fx41-cup {
+  margin-top: 9px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #4b3b2c;
+  background: #faf3e8;
+  border: 1px dashed #d8c1a0;
+  border-radius: 8px;
+  padding: 7px 10px;
+  min-height: 18px;
+}
+
+/* ---------------- 刚递出去那杯 ---------------- */
+.fx41-last {
+  border-left-color: #7a6a94;
+}
+
+.fx41-last.is-story {
+  border-left-color: #c07a52;
+}
+
+.fx41-last-line {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: #4b3b2c;
+}
+
+/* ---------------- 手札 ---------------- */
+.fx41-note {
+  border-left-color: #8a9a70;
+}
+
+.fx41-note-list {
+  margin-top: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fx41-note-row {
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+  font-size: 11.5px;
+  line-height: 1.7;
+  border-bottom: 1px dotted #e2d3bd;
+  padding-bottom: 5px;
+}
+
+.fx41-note-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.fx41-note-row b {
+  color: #6b5236;
+  flex: none;
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fx41-note-row span {
+  color: #5c4a38;
+  min-width: 0;
+  flex: 1;
+}
+
+/* ---------------- 小镇那扇门 ---------------- */
+.fx41-town {
+  border-left-color: #a9784a;
+}
+
+.fx41-chip.active {
+  background: #e9d3a9;
+  border-color: #a8804f;
+  color: #5a3f1e;
+}
+
+/* 常驻行里那颗入口：比滑动区里的 chip 矮一点，别把快捷门挤没 */
+.fx17-bar-row > .fx41-chip {
+  flex: 0 0 auto;
+  height: 25px;
+  padding: 0 7px;
+  font-size: 10px;
+}

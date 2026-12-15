@@ -1,0 +1,17 @@
+/* FX6.8 演绎增强：情绪氛围层。纯静态规则，无动态效果属性。
+   只读播片根节点的 data-mood / data-kind，做克制的视觉区分。 */
+
+/* 台词行与旁白行的字幕色差，比旧版更清晰一点。 */
+.fx56-cine[data-kind="n"] .fx56-txt{color:#bdb2c9;}
+
+/* 害羞：说话人前加一枚柔化圆点，字幕偏暖。 */
+.fx56-cine[data-mood="shy"] .fx56-who::before{
+  content:"·";
+  color:#e6b8d8;
+  margin-right:5px;
+}
+.fx56-cine[data-mood="shy"] .fx56-txt{color:#f0dbe8;}
+
+/* 思考：字幕两侧加细引号，字距略开。 */
+.fx56-cine[data-mood="think"] .fx56-txt{letter-spacing:0.6px;color:#d9d2ea;}
+.fx56-cine[data-mood="think"] .fx56-who{color:#c9b6e8;}

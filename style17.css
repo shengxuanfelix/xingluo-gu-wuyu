@@ -1,0 +1,409 @@
+/* =========================================================
+   style17.css —— FX1.7
+   ---------------------------------------------------------
+   1. 小圆头像（新面孔 / 关系网通用）
+   2. 晟轩头像叠图层
+   3. 谷底深渊：背景、战斗面板、行动点、手牌、飘字
+   4. 下潜进度轨道
+   5. 手感与流畅度（hover / active / reduced-motion）
+   ========================================================= */
+
+/* =========================================================
+   一、小圆头像
+   ========================================================= */
+.fx17-face{
+  position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;
+  width:var(--s,40px);height:var(--s,40px);border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 50% 28%,#fffaf0,#efe0c6 72%,#dcc8a6);
+  box-shadow:0 1px 4px rgba(80,50,20,.22),0 0 0 2px #fffdf6,0 0 0 3px rgba(190,150,90,.55);
+}
+.fx17-face-em{
+  font-style:normal;font-size:calc(var(--s,40px) * .46);line-height:1;
+  opacity:.9;pointer-events:none;
+}
+.fx17-face-img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;
+  opacity:0;transition:none;
+}
+.fx17-face-img.is-ready{opacity:1;}
+.fx17-face.is-dim{filter:grayscale(.85) brightness(.94);opacity:.6;}
+
+/* 新面孔卡片：头像比原来的 emoji 大一点，卡片不变高 */
+.fx-npc .fx17-face{--s:40px;margin-right:1px;}
+@container (min-width:520px){ .fx-npc .fx17-face{--s:44px;} }
+
+/* =========================================================
+   二、晟轩：sx-av 容器里叠真实图
+   ========================================================= */
+.sx-av{overflow:hidden;}
+.sx-av .dva-img{object-position:50% 14%;}
+.sx-av .sx-badge{z-index:4;}
+
+/* =========================================================
+   三、谷底深渊 · 背景
+   ========================================================= */
+.scene-body:has(.fx17-battle),
+.scene-body:has(.fx17-prep){ background:linear-gradient(180deg,#221a2e,#161222 68%,#120f1c); }
+
+.fx17-battle{
+  position:relative;isolation:isolate;
+  display:flex;flex-direction:column;gap:6px;
+  padding:8px;border-radius:14px;
+  border:1px solid rgba(150,120,190,.28);
+  background:linear-gradient(180deg,rgba(44,34,60,.9),rgba(26,20,38,.94));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 22px rgba(10,6,20,.35);
+  color:#efe6d8;
+  /* 刻意不用 opacity 入场：桌宠窗口常在后台，rAF 被节流时
+     animation-fill-mode:both 会把整块面板永久停在 opacity:0。 */
+}
+
+.fx17-bg{position:absolute;inset:0;overflow:hidden;border-radius:14px;z-index:-1;pointer-events:none;}
+/* 缝隙里的光：按层数换色相 */
+.fx17-battle[data-floor="1"]  .fx17-bg-glow{--h:196;} .fx17-battle[data-floor="2"]  .fx17-bg-glow{--h:206;}
+.fx17-battle[data-floor="3"]  .fx17-bg-glow{--h:216;} .fx17-battle[data-floor="4"]  .fx17-bg-glow{--h:228;}
+.fx17-battle[data-floor="5"]  .fx17-bg-glow{--h:240;} .fx17-battle[data-floor="6"]  .fx17-bg-glow{--h:252;}
+.fx17-battle[data-floor="7"]  .fx17-bg-glow{--h:266;} .fx17-battle[data-floor="8"]  .fx17-bg-glow{--h:278;}
+.fx17-battle[data-floor="9"]  .fx17-bg-glow{--h:292;} .fx17-battle[data-floor="10"] .fx17-bg-glow{--h:306;}
+.fx17-battle[data-floor="11"] .fx17-bg-glow{--h:318;} .fx17-battle[data-floor="12"] .fx17-bg-glow{--h:334;}
+.fx17-bg-glow{
+  position:absolute;left:50%;top:-30%;width:150%;height:90%;transform:translateX(-50%);
+  background:radial-gradient(ellipse at 50% 0%,hsl(var(--h,240) 62% 46% / .5),transparent 62%);
+  filter:blur(12px);
+}
+.fx17-bg-dust{
+  position:absolute;inset:0;opacity:.5;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 24%,rgba(255,240,210,.55),transparent 60%),
+    radial-gradient(1.2px 1.2px at 32% 68%,rgba(255,240,210,.4),transparent 60%),
+    radial-gradient(1.6px 1.6px at 68% 32%,rgba(255,245,220,.45),transparent 60%),
+    radial-gradient(1.2px 1.2px at 84% 76%,rgba(255,240,210,.35),transparent 60%),
+    radial-gradient(1.1px 1.1px at 52% 12%,rgba(255,240,210,.3),transparent 60%),
+    radial-gradient(1.3px 1.3px at 22% 84%,rgba(255,240,210,.3),transparent 60%);
+  animation:fx17Dust 9s ease-in-out infinite alternate;
+}
+@keyframes fx17Dust{ from{transform:translateY(0);opacity:.34;} to{transform:translateY(-7px);opacity:.6;} }
+.fx17-bg-veil{
+  position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(180deg,rgba(255,255,255,.028) 0 1px,transparent 1px 4px),
+    radial-gradient(120% 60% at 50% 108%,rgba(8,6,16,.86),transparent 60%);
+}
+
+/* 顶部状态条 */
+.fx17-hud{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;
+  padding:6px 8px;border-radius:10px;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+  border:1px solid rgba(190,165,225,.22);
+}
+.fx17-loc{display:flex;flex-direction:column;line-height:1.25;min-width:0;}
+.fx17-loc b{font-size:10px;font-weight:900;color:#f3e7d2;letter-spacing:.2px;}
+.fx17-loc b em{font-style:normal;color:#b9a8d6;font-weight:800;}
+.fx17-loc span{font-size:8px;color:#a294c0;font-weight:700;}
+.fx17-turn{font-size:8.5px;color:#c8b8e2;font-weight:800;
+  background:rgba(255,255,255,.07);border-radius:20px;padding:2px 7px;}
+.fx17-turn b{color:#fff3dd;}
+
+/* 行动点 */
+.fx17-ap{
+  margin-left:auto;display:flex;align-items:center;gap:6px;
+  padding:3px 8px;border-radius:20px;
+  background:linear-gradient(180deg,rgba(240,196,90,.22),rgba(240,196,90,.08));
+  border:1px solid rgba(240,196,90,.42);
+}
+.fx17-ap-l{font-size:8.5px;font-weight:800;color:#f0dcb4;letter-spacing:.2px;}
+.fx17-ap-l b{font-size:12px;color:#ffd66b;}
+.fx17-pips{display:inline-flex;gap:3px;}
+.fx17-pips i{
+  width:9px;height:9px;border-radius:50%;
+  background:rgba(255,255,255,.16);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
+  transition:background .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.fx17-pips i.on{
+  background:radial-gradient(circle at 36% 30%,#ffe7a6,#efb644);
+  box-shadow:0 0 6px rgba(240,190,90,.8),inset 0 0 0 1px rgba(255,246,220,.7);
+}
+.fx17-piles{display:inline-flex;gap:5px;font-size:8px;font-weight:800;color:#b7a9cf;}
+.fx17-piles span{background:rgba(255,255,255,.06);border-radius:6px;padding:2px 5px;}
+
+/* 敌人 */
+.fx17-foes{display:flex;gap:7px;flex-wrap:wrap;}
+.fx17-foe{
+  position:relative;flex:1 1 140px;min-width:132px;
+  padding:6px 7px;border-radius:10px;
+  background:linear-gradient(180deg,rgba(96,74,120,.55),rgba(54,40,74,.62));
+  border:1px solid rgba(190,160,225,.34);
+  transition:border-color .18s ease,transform .18s ease;
+}
+.fx17-foe.dead{opacity:.34;filter:grayscale(1);}
+.fx17-foe-h{display:flex;align-items:center;gap:6px;min-width:0;}
+.fx17-foe-em{
+  font-size:24px;line-height:1;flex:none;
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.22),rgba(255,255,255,.06));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));
+}
+.fx17-foe-n{min-width:0;display:flex;flex-direction:column;line-height:1.3;}
+.fx17-foe-n b{font-size:9.5px;color:#f6ecd9;font-weight:900;}
+.fx17-intent{font-size:8px;font-weight:800;color:#ffd9a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fx17-intent.idle{color:#9c8fb4;}
+.fx17-intent.i-attack{color:#ff9c86;}
+.fx17-intent.i-defend{color:#8fd0ff;}
+.fx17-intent.i-buff{color:#ffe08a;}
+.fx17-intent.i-debuff{color:#d0a6ff;}
+
+/* HP 条 */
+.fx17-hp{
+  position:relative;height:11px;border-radius:6px;margin-top:4px;overflow:hidden;
+  background:rgba(16,10,24,.7);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.fx17-hp i{
+  display:block;height:100%;width:0;
+  background:linear-gradient(180deg,#f0705c,#c2321f);
+  transition:width .32s cubic-bezier(.22,1,.36,1);
+}
+.fx17-hp span{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:7.5px;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.65);
+  letter-spacing:.3px;
+}
+.fx17-hp.big{height:14px;}
+.fx17-hp.big span{font-size:8.5px;}
+.fx17-foe-tags{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px;}
+.fx17-block{
+  font-size:8px;font-weight:900;color:#cfe6ff;
+  background:rgba(90,140,200,.24);border:1px solid rgba(140,190,240,.36);
+  border-radius:5px;padding:1px 5px;
+}
+.fx17-buffs{display:inline-flex;gap:3px;flex-wrap:wrap;}
+.fx17-buff{
+  font-size:7.5px;font-weight:900;border-radius:5px;padding:1px 4px;
+  background:rgba(255,255,255,.1);color:#e6d9f4;border:1px solid rgba(255,255,255,.14);
+}
+.fx17-buff.b-vulnerable{background:rgba(230,110,80,.26);color:#ffcdbb;border-color:rgba(255,150,120,.4);}
+.fx17-buff.b-weak{background:rgba(120,140,220,.24);color:#cfd8ff;border-color:rgba(150,170,255,.36);}
+.fx17-buff.b-strength{background:rgba(240,170,70,.24);color:#ffe0af;border-color:rgba(250,190,110,.4);}
+.fx17-buff.b-poison{background:rgba(130,200,110,.22);color:#cdf0bd;border-color:rgba(160,220,140,.36);}
+
+/* 玩家 */
+.fx17-me{
+  position:relative;display:flex;align-items:center;gap:8px;
+  padding:6px 8px;border-radius:10px;
+  background:linear-gradient(180deg,rgba(120,150,190,.18),rgba(60,80,120,.16));
+  border:1px solid rgba(150,190,235,.3);
+}
+.fx17-me-l{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.fx17-me-l > b{font-size:9px;color:#dceaf8;font-weight:900;}
+.fx17-me-r{display:flex;align-items:center;gap:4px;}
+
+/* 手牌：单行横向滑动（折成两行会把面板顶出视野） */
+.fx17-hand{
+  display:flex;gap:6px;flex-wrap:nowrap;align-items:flex-start;
+  overflow-x:auto;overflow-y:hidden;padding:2px 10px 7px 2px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 94%,transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 94%,transparent 100%);
+  scroll-snap-type:x proximity;scrollbar-width:none;
+}
+.fx17-hand::-webkit-scrollbar{display:none;height:0;}
+.fx17-card{
+  flex:0 0 auto;scroll-snap-align:start;
+  position:relative;width:74px;min-height:90px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:7px 5px 6px;border-radius:10px;cursor:pointer;
+  background:linear-gradient(180deg,#fdf6e6,#ead9ba);
+  border:2px solid #c8ab7c;
+  box-shadow:0 3px 8px rgba(10,6,20,.35);
+  font-family:inherit;color:#3b2a14;
+  transition:transform .13s ease,box-shadow .13s ease,border-color .13s ease,filter .13s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.fx17-card:hover{transform:translateY(-6px) scale(1.04);box-shadow:0 10px 18px rgba(240,190,90,.32);border-color:#f0c05a;}
+.fx17-card:active{transform:translateY(-2px) scale(.99);}
+.fx17-card.k-attack{border-color:#c9735c;background:linear-gradient(180deg,#fbeade,#f0d4c2);}
+.fx17-card.k-power{border-color:#9a7cc4;background:linear-gradient(180deg,#f2e8fa,#e2d3f2);}
+.fx17-card.no-pay{filter:grayscale(.5) brightness(.92);opacity:.62;}
+.fx17-card.no-pay .fx17-cost{background:linear-gradient(180deg,#9a8f84,#6f665c);}
+.fx17-cost{
+  position:absolute;left:-4px;top:-4px;
+  width:19px;height:19px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9.5px;font-weight:900;color:#3a2410;
+  background:radial-gradient(circle at 36% 30%,#ffe9b0,#e8b23c);
+  box-shadow:0 1px 4px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,246,214,.8);
+}
+.fx17-key{
+  position:absolute;right:3px;top:2px;font-size:7px;font-weight:900;color:#a08a68;opacity:.8;
+}
+.fx17-card-em{font-size:19px;line-height:1.1;}
+.fx17-card b{font-size:8.5px;font-weight:900;line-height:1.25;text-align:center;}
+.fx17-card-d{font-size:7px;line-height:1.35;color:#6d573a;text-align:center;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.fx17-empty{font-size:9px;color:#a698c0;padding:30px 10px;font-weight:700;min-height:96px;}
+
+/* 操作区 */
+.fx17-ctl{display:flex;align-items:center;gap:6px;}
+.fx17-end{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:8px 10px;border-radius:10px;cursor:pointer;font-family:inherit;
+  font-size:10.5px;font-weight:900;color:#3a2410;
+  background:linear-gradient(180deg,#ffd977,#e8ad34);
+  border:1px solid #b98c2b;box-shadow:0 3px 10px rgba(220,170,60,.34);
+  transition:transform .12s ease,filter .12s ease;
+}
+.fx17-end em{font-style:normal;font-size:8px;font-weight:800;color:#7a5510;
+  background:rgba(255,255,255,.5);border-radius:10px;padding:1px 6px;}
+.fx17-end:hover{filter:brightness(1.05);transform:translateY(-1px);}
+.fx17-end:active{transform:translateY(1px);}
+.fx17-flee{
+  padding:8px 12px;border-radius:10px;cursor:pointer;font-family:inherit;
+  font-size:9px;font-weight:800;color:#d6c6e8;
+  background:rgba(255,255,255,.08);border:1px solid rgba(210,190,235,.3);
+}
+.fx17-flee:hover{background:rgba(255,255,255,.14);}
+.fx17-keys{font-size:7.5px;color:#9b8db4;font-weight:700;text-align:center;letter-spacing:.2px;line-height:1.2;}
+.fx17-keys.empty{color:#efc07a;}
+
+/* 日志 */
+.fx17-log{
+  max-height:52px;overflow-y:auto;border-radius:8px;padding:4px 7px;
+  background:rgba(12,8,20,.5);border:1px solid rgba(160,140,200,.16);
+}
+.fx17-log-r{font-size:7.5px;color:#cbbde0;line-height:1.6;font-weight:700;}
+.fx17-log-r i{font-style:normal;color:#8d7fae;margin-right:4px;font-size:7px;}
+/* 日志分类标签：颜色区分动作类型，替代生硬的英文事件名 */
+.fx17-log-r i{display:inline-block;min-width:22px;text-align:center;border-radius:4px;
+  padding:0 3px;background:rgba(255,255,255,.07);letter-spacing:.2px;}
+.fx17-log-r i.k-play{color:#ffd479;background:rgba(255,212,121,.14);}
+.fx17-log-r i.k-dmg{color:#ff8f8f;background:rgba(255,110,110,.14);}
+.fx17-log-r i.k-blk{color:#8fd0ff;background:rgba(120,190,255,.14);}
+.fx17-log-r i.k-draw{color:#b9a8d8;background:rgba(185,168,216,.12);}
+.fx17-log-r i.k-buff{color:#b0f0c8;background:rgba(140,240,180,.12);}
+.fx17-log-r i.k-dead{color:#ff9ad0;background:rgba(255,140,200,.14);}
+.fx17-log-r i.k-turn{color:#ffe9a8;background:rgba(255,233,168,.12);}
+
+/* 飘字 */
+.fx17-pop{
+  position:absolute;left:50%;top:calc(50% - 8px);
+  transform:translateX(-50%);
+  font-size:16px;font-weight:900;pointer-events:none;z-index:9;
+  text-shadow:0 2px 4px rgba(0,0,0,.6);
+  animation:fx17Pop .95s cubic-bezier(.22,1,.36,1) forwards;
+}
+.fx17-pop.dmg{color:#ff8f78;}
+.fx17-pop.blk{color:#9fd0ff;font-size:13px;}
+@keyframes fx17Pop{
+  0%{opacity:0;transform:translate(-50%,6px) scale(.7);}
+  18%{opacity:1;transform:translate(-50%,-6px) scale(1.12);}
+  100%{opacity:0;transform:translate(-50%,-34px) scale(1);}
+}
+
+/* =========================================================
+   四、下潜进度轨道
+   ========================================================= */
+.fx17-prep{padding:2px 0;}
+.fx17-track{
+  padding:8px 10px;border-radius:12px;
+  background:linear-gradient(180deg,rgba(52,40,68,.92),rgba(32,25,46,.94));
+  border:1px solid rgba(160,135,200,.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  color:#eee4d6;
+}
+.fx17-track-h{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;}
+.fx17-track-h b{font-size:10.5px;font-weight:900;color:#f2e5d0;}
+.fx17-track-h span{font-size:8px;font-weight:700;color:#a99ac2;margin-left:auto;}
+.fx17-nodes{display:flex;align-items:center;gap:3px;margin:7px 0 5px;}
+.fx17-node{
+  flex:1;height:16px;border-radius:5px;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.07);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);
+}
+.fx17-node i{font-style:normal;font-size:7px;font-weight:900;color:#8f82a8;}
+.fx17-node.done{background:linear-gradient(180deg,rgba(150,120,200,.55),rgba(96,72,140,.55));}
+.fx17-node.done i{color:#e6d9f6;}
+.fx17-node.cur{
+  background:linear-gradient(180deg,#ffd977,#e0a52f);
+  box-shadow:0 0 9px rgba(240,190,90,.6),inset 0 0 0 1px rgba(255,246,214,.8);
+  transform:scaleY(1.18);
+}
+.fx17-node.cur i{color:#4a3210;}
+.fx17-node.mile::after{
+  content:'';position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);
+  width:3px;height:3px;border-radius:50%;background:#c9b6e6;
+}
+.fx17-track-n{
+  font-size:8px;font-weight:800;color:#f0d9a6;line-height:1.5;
+  background:rgba(240,196,90,.1);border:1px solid rgba(240,196,90,.22);
+  border-radius:6px;padding:3px 6px;margin-bottom:4px;
+}
+.fx17-track-w{
+  font-size:7.5px;font-weight:800;color:#c6e6bf;line-height:1.5;
+  background:rgba(130,190,120,.12);border:1px solid rgba(150,210,140,.24);
+  border-radius:6px;padding:3px 6px;margin-bottom:4px;
+}
+.fx17-track-f{font-size:7.5px;line-height:1.6;color:#9b8db4;font-weight:700;}
+
+/* =========================================================
+   五、宽屏 / 减少动效
+   ========================================================= */
+/* 宽屏是两列网格：战斗面板与进度条要横跨整行，否则右半边是一大片空黑 */
+#app.is-full .scene-body > .fx17-battle,
+#app.is-full .scene-body > .fx17-prep{grid-column:1/-1;}
+/* 横跨之后如果还是单列布局，血条会被拉成一米长的横线，很难看。
+   这里把面板内部也切成两栏：左边敌人、右边自己，手牌与按钮占满整行。 */
+#app.is-full .fx17-battle{
+  display:grid;padding:12px 14px;gap:9px 14px;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  grid-template-areas:
+    "hud  hud"
+    "foes me"
+    "hand hand"
+    "ctl  ctl"
+    "keys keys"
+    "log  log";
+  align-items:start;
+}
+#app.is-full .fx17-hud{grid-area:hud;gap:6px 14px;}
+#app.is-full .fx17-foes{grid-area:foes;gap:10px;}
+#app.is-full .fx17-me{grid-area:me;align-self:start;}
+#app.is-full .fx17-hand{grid-area:hand;justify-content:center;min-height:112px;}
+#app.is-full .fx17-ctl{grid-area:ctl;}
+#app.is-full .fx17-keys{grid-area:keys;}
+#app.is-full .fx17-log{grid-area:log;max-height:72px;}
+#app.is-full .fx17-card{width:104px;min-height:112px;}
+#app.is-full .fx17-hand{min-height:110px;}
+#app.is-full .fx17-foe{flex:1 1 200px;}
+
+@media (prefers-reduced-motion:reduce){
+  .fx17-battle{animation:none;}
+  .fx17-bg-dust{animation:none;}
+  .fx17-card,.fx17-end,.fx17-hp i{transition:none;}
+  .fx17-pop{animation-duration:.6s;}
+}
+
+/* =========================================================
+   六、整体协调性：场景栏可达性
+   ---------------------------------------------------------
+   当前场景不在六个快捷里时，UI 会额外插一个 chip 到最前面，
+   于是「🗺 全部场景」被挤出可视区——而这条栏本身没有
+   overflow-x，滑不动，等于 25 个场景的后半个彻底没入口。
+   这里让快捷 chip 可以横向滑动，并用 sticky 把「全部场景」
+   钉在右边缘常驻，不管当前场景换到哪都点得到。
+   ========================================================= */
+/* 「全部场景」从滑动区里搬出来钉在右侧（见 UI14.fixSceneBar）：
+   快捷 chip 可以横滑，但入口按钮常驻，不会随当前场景变成第 8 个被挤掉 */
+.fx17-bar-row{display:flex;align-items:center;gap:6px;width:100%;min-width:0;}
+.scene-bar{
+  /* 注意：这里是纵向 flex 的子项，写 flex:1 会变成「纵向拉伸」，
+     整条栏会被撑到几百像素高，把场景头挤下去 */
+  flex:1 1 auto;width:auto;min-width:0;
+  overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.scene-bar::-webkit-scrollbar{height:0;display:none;}
+.fx17-bar-row > .scene-chip.atlas{flex:0 0 auto;position:static;}
+/* 「全部场景」搬出去以后，右边缘渐隐只作用在滑动区上，
+   那块常驻按钮不会再被灰罩盖住，滚动暗示也回来了 */

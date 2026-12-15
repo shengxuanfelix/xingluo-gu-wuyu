@@ -1,0 +1,74 @@
+星洛谷狂想曲 FX4.2 · 回归日志
+版本 4.2.0 / FX4.2    运行环境 Electron（contextIsolation:false, 独立 partition）
+运行脚本 test/_runall.sh（逐套串行，36 套）
+
+=================== 逐套结果 ===================
+regression   TOTAL=67    PASS=67    FAIL=0
+regression6  TOTAL=—     PASS=49    FAIL=0
+regression7  TOTAL=83    PASS=83    FAIL=0
+regression8  TOTAL=94    PASS=94    FAIL=0
+regression9  TOTAL=67    PASS=67    FAIL=0
+regression10 TOTAL=46    PASS=46    FAIL=0
+regression11 TOTAL=44    PASS=44    FAIL=0
+regression12 TOTAL=66    PASS=66    FAIL=0
+regression13 TOTAL=130   PASS=130   FAIL=0
+regression15 TOTAL=157   PASS=157   FAIL=0
+regression16 TOTAL=83    PASS=83    FAIL=0
+regression17 TOTAL=57    PASS=57    FAIL=0
+regression18 TOTAL=—     PASS=104   FAIL=0
+regression19 TOTAL=—     PASS=103   FAIL=0
+regression20 TOTAL=—     PASS=26    FAIL=0
+regression21 TOTAL=211   PASS=211   FAIL=0
+regression22 TOTAL=131   PASS=131   FAIL=0
+regression23 TOTAL=111   PASS=111   FAIL=0
+regression24 TOTAL=104   PASS=104   FAIL=0
+regression25 TOTAL=119   PASS=119   FAIL=0
+regression26 TOTAL=95    PASS=95    FAIL=0
+regression27 TOTAL=135   PASS=135   FAIL=0
+regression28 TOTAL=119   PASS=119   FAIL=0
+regression29 TOTAL=185   PASS=185   FAIL=0
+regression30 TOTAL=114   PASS=114   FAIL=0
+regression31 TOTAL=124   PASS=124   FAIL=0
+regression32 TOTAL=186   PASS=186   FAIL=0
+regression33 TOTAL=101   PASS=101   FAIL=0
+regression34 TOTAL=66    PASS=66    FAIL=0
+regression35 TOTAL=68    PASS=68    FAIL=0
+regression36 TOTAL=75    PASS=75    FAIL=0
+regression37 TOTAL=125   PASS=125   FAIL=0
+regression38 TOTAL=232   PASS=232   FAIL=0
+regression39 TOTAL=99    PASS=99    FAIL=0
+regression40 TOTAL=—     PASS=98    FAIL=0
+regression41 TOTAL=—     PASS=123   FAIL=0
+
+=================== 汇总 ===================
+ALL TOTAL=3748  PASS=3797  FAIL=0
+（TOTAL 少算 regression6 的 49 项，以 PASS 为准）
+BAD: none
+
+=================== 其他校验 ===================
+MOBILE_VERIFY PASS=230 FAIL=0       六视口（手机竖/横 + 平板竖/横 + 全屏开关）
+mobile/build.py                      190 files / 14.09 MB / precache 190
+_pkgcheck38                          PKG_TOTAL=45 PASS=45 FAIL=0（打包版 asar 实机）
+test/_probe46.js                     四套彩蛋变体：kind / 拍数 / 角标 / 拥抱 / CG 逐项核对
+
+=================== 本版改动 ===================
+1. 【叙事】彩蛋第二次起按「第几次 × 关系」分四套本，不再所有人共用一段
+   第 2 次 repeat（20 拍）：纸巾是备好的（「上次哭了。这次先备着。」）
+   第 3 次起 repeatMore（18 拍）：机子开好、最后一关的最后一下留着等你按
+   恋人 repeatLover（16 拍）：她算过你几点到（早十一分钟）
+   婚后 repeatWife（16 拍）：「欢迎回来。这次不用想为什么了。」
+2. 【叙事】四套本各自保留拥抱，各配一张 CG 字幕，拥抱位置不同
+   （第二次她先拍背 / 第三次她往后靠 / 恋人她勾住脖子 / 婚后她转回身回抱）
+3. 【演绎】播片角标加「第 N 次」；`FX38.eggKind()` 按 seen × 关系选本
+4. 【回归】reg38 226 → 232：H.eggKindFlow / everyVariantHugs / everyVariantCg /
+   variantNoAmnesia / repeatRemembers；reg39 文本门纳入四套新本
+
+=================== 基线数字（未改动） ===================
+DATA.SCENES 25 / DATA.NPCS 20 / PERSONA 28 / 立绘 16 / DATA.MAPS 9
+ITEM_LIST 407 / ITEMS 383 / collectTotal 318 / 卡 60 / 遗物 29 / 事件 50 / 歌姬 8
+彩蛋正片 106 拍 / 第 2 次 20 拍 / 第 3 次起 18 拍 / 恋人 16 拍 / 婚后 16 拍 / 婚礼 24 拍
+
+=================== 产物 ===================
+build-FX4.2/星洛谷狂想曲-FX4.2-安装包.exe      99,554,215 B
+output/星洛谷狂想曲-FX4.2-Android.apk          12,949,898 B
+无 portable

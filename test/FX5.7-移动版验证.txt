@@ -1,0 +1,33 @@
+FX5.7 移动版验证记录
+运行日期 2026-11-19
+===================
+
+构建：python mobile/build.py
+  桌面宽屏全屏规则已隔离 190 处
+  WWW rebuilt: 270 files, 270 precache entries
+  cache=xingluogu-mobile-b969e6b34391（按内容 SHA-256，未写死）
+  size: 24.32 MB
+
+新层已进入 www 副本：
+  js/data55.js  js/world55.js  js/ui55.js  style55.css
+  js/data56.js  js/world56.js  js/ui56.js  style56.css
+  js/data56b.js js/data56b2.js js/data56b3.js（希望峰剧本）
+  js/data57.js  js/world57.js  js/ui57.js  style57.css
+  js/data57b.js js/data57b2.js（Lab 剧本）
+  assets/portraits/lab/{okarin,mayuri,darwin,kurisu}.png
+
+六视口验证：mobile/verify.js
+  结果 MOBILE_VERIFY PASS=397 FAIL=0
+  较上版 377 多 20 条，来自 fx55/56/57 静态结构断言、
+  fx57Order、labPortraits、fx57Version 与 verChip 链首更新。
+
+版本链移动侧：
+  AndroidManifest versionCode=570 versionName=5.7.0
+  build-apk.sh DELIVER=星洛谷狂想曲-FX5.7-Android.apk
+  APK 条目 284 / assets/www 272
+  APK 产物 output/星洛谷狂想曲-FX5.7-Android.apk (23,327,003 B)
+
+说明：
+  六视口脚本自带临时 HTTP 服务，show:false 不派发 resize，
+  由 helper 显式调 __fxFit()。本轮 www 为本版重建，验的是含新层的移动版。
+  本机无 adb 与模拟器，未做真机验证。

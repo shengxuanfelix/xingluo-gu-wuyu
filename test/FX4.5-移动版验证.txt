@@ -1,0 +1,33 @@
+FX4.5 移动版六视口验证
+========================================
+命令: env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE ./node_modules/.bin/electron mobile/verify.js
+结果: MOBILE_VERIFY PASS=262 FAIL=0
+
+视口与缩放（全部画布完整落在视口内、居中、body 保持 flex）
+------------------------------------------------------------
+phonePortrait    scale 0.8728  rect [0,126,398,600]   viewport 398x852   full=false
+phoneLandscape   scale 0.6017  rect [321,0,274,414]   viewport 916x414   full=false
+fullOn           scale 0.6017  rect [321,0,274,414]   viewport 916x414   full=true
+fullOff          scale 0.6017  rect [321,0,274,414]   viewport 916x414   full=false
+tabletPortrait   scale 1.7544  rect [0,36,800,1207]   viewport 800x1280
+tabletLandscape  scale 1.1628  rect [375,0,530,800]   viewport 1280x800
+
+FX4.5 新增断言
+------------------------------------------------------------
+静态: fx45DataModule / fx45WorldModule / fx45UiModule / fx45StyleLast /
+      fx45StyleIsolated / fx45Order / fx45BuildFile
+页面: fx45Loaded / fx45Version / fx45ExpWrapped / fx45FloorMarks /
+      fx45RenderMarks / fx45Scenes / fx45Chips / fx45Acts /
+      fx45Boards / fx45Sign / fx45ChipCompact / fx45Wallet
+版本: verChip 已从 DATA.FX45_VERSION 推导（FX4.5）
+APK:  versionCode=450 / versionName=4.5.0
+
+构建副本
+------------------------------------------------------------
+WWW rebuilt: 199 files, 199 precache entries, size 14.24 MB
+新层四件套均进入 mobile/www:
+  js/data45.js   8579 B
+  js/world45.js 23972 B
+  js/ui45.js    20891 B
+  style45.css    4110 B
+桌面宽屏全屏规则已隔离 190 处，副本内 is-full 归零。

@@ -1,0 +1,130 @@
+/* =========================================================
+   style37.css —— FX3.4 盘口之外（走势图 / 借条 / 放贷）
+   纪律：无 !important、无 @keyframes、无 animation、无 transition、
+        无 transform、无 opacity、无 is-full。类名统一 fx37- 前缀。
+   ========================================================= */
+
+.fx37-chart, .fx37-desk { margin-top: 8px; }
+
+/* ---------------- 走势 ---------------- */
+.fx37-head {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 6px; font-size: 13px; color: #4a4133;
+}
+.fx37-head b { flex: 1 1 auto; min-width: 0; }
+.fx37-head i { font-style: normal; font-size: 11px; color: #8c8172; }
+.fx37-chg { font-size: 12px; font-weight: 600; }
+.fx37-modes { display: flex; gap: 4px; flex: 0 0 auto; }
+.fx37-modes .btn-s { padding: 2px 8px; font-size: 11px; }
+.fx37-modes .btn-s.on, .fx37-btns .btn-s.on {
+  background: #6b4f1e; border-color: #6b4f1e; color: #fdf6e6; font-weight: 600;
+}
+.fx37-modes .btn-s, .fx37-btns .btn-s { background: #f7f3ea; border-color: #ded4c2; color: #6b6152; }
+
+.fx37-note { font-size: 11px; color: #8c8172; margin: 3px 0 5px; line-height: 1.5; }
+
+.fx37-svg { width: 100%; height: 150px; display: block; }
+.fx37-grid { stroke: #e2d8c6; stroke-width: 1; stroke-dasharray: 3 4; }
+.fx37-wick.up { stroke: #c0392b; stroke-width: 1; }
+.fx37-wick.dn { stroke: #2e8b57; stroke-width: 1; }
+.fx37-bar.up { fill: #c0392b; stroke: #c0392b; stroke-width: 0.6; }
+.fx37-bar.dn { fill: #2e8b57; stroke: #2e8b57; stroke-width: 0.6; }
+.fx37-line.up { stroke: #c0392b; stroke-width: 1.8; }
+.fx37-line.dn { stroke: #2e8b57; stroke-width: 1.8; }
+.fx37-dot.up { fill: #c0392b; }
+.fx37-dot.dn { fill: #2e8b57; }
+.fx37-axis { font-size: 8px; fill: #9a8f7d; }
+
+.fx37-stats {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  font-size: 11px; color: #8c8172; margin-top: 4px;
+}
+.fx37-stats b { color: #4a4133; font-weight: 600; }
+
+.fx37-empty {
+  font-size: 12px; color: #8c8172; padding: 10px 0;
+  border: 1px dashed #ded4c2; border-radius: 6px; text-align: center;
+}
+
+/* ---------------- 借条 ---------------- */
+.fx37-dhead { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #4a4133; }
+
+.fx37-sym {
+  display: flex; align-items: baseline; gap: 6px;
+  padding: 4px 0 2px; font-size: 12px; color: #4a4133;
+}
+.fx37-sym span { font-weight: 600; }
+.fx37-sym i { font-style: normal; font-size: 11px; color: #8c8172; }
+.fx37-sym b { margin-left: auto; }
+
+.fx37-btns { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+.fx37-btns .btn-s { padding: 3px 9px; font-size: 11px; }
+.fx37-btns .btn-s.off { color: #b0a695; border-color: #e2d8c6; background: #f7f3ea; }
+
+.fx37-levs { gap: 5px; }
+.fx37-levs .btn-s { min-width: 40px; }
+
+.fx37-quote {
+  font-size: 11px; color: #7f7466; line-height: 1.55;
+  padding: 4px 7px; border-left: 2px solid #e0d3b8; background: #f8f4ea;
+  border-radius: 0 4px 4px 0; margin: 2px 0 6px;
+}
+
+.fx37-preview {
+  display: flex; flex-wrap: wrap; gap: 4px 12px;
+  font-size: 11px; color: #8c8172; margin: 6px 0;
+}
+.fx37-preview div { display: flex; gap: 4px; align-items: baseline; }
+.fx37-preview b { color: #4a4133; font-weight: 600; }
+.fx37-preview b.down { color: #2e8b57; }
+.fx37-preview b.up { color: #c0392b; }
+
+.fx37-foot { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+
+.fx37-post {
+  font-size: 12px; color: #6b6152; margin: 8px 0 4px;
+  padding-top: 7px; border-top: 1px dashed #e2d8c6;
+}
+
+.fx37-pos {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 6px 8px; border-radius: 6px; background: #f7f3ea;
+  border: 1px solid #e2d8c6; margin-bottom: 5px;
+}
+.fx37-pos.danger { background: #fbf0ec; border-color: #e6c2b6; }
+.fx37-pos-l { display: flex; align-items: baseline; gap: 6px; }
+.fx37-pos-l b { font-size: 12px; color: #4a4133; }
+.fx37-pos-l i { font-style: normal; font-size: 11px; color: #8c8172; }
+.fx37-pos-m { display: flex; align-items: baseline; gap: 8px; font-size: 11px; color: #7f7466; }
+.fx37-pos-m b { margin-left: auto; font-size: 12px; }
+.fx37-pos-r { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #8c8172; }
+.fx37-pos-r .btn-s { margin-left: auto; padding: 2px 10px; font-size: 11px; }
+
+.fx37-pos b.up, .fx37-sym b.up { color: #c0392b; }
+.fx37-pos b.down, .fx37-sym b.down { color: #2e8b57; }
+.fx37-chg.up { color: #c0392b; }
+.fx37-chg.down { color: #2e8b57; }
+.fx37-chg.flat { color: #8c8172; }
+
+/* ---------------- 借钱 ---------------- */
+.fx37-loan {
+  margin-top: 8px; padding: 8px; border-radius: 7px;
+  background: #f8f4ea; border: 1px solid #e6dcc8;
+}
+.fx37-loan-t {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: #4a4133; font-weight: 600;
+}
+.fx37-loan-t span { margin-left: auto; font-weight: 400; font-size: 11px; color: #8c8172; }
+.fx37-loan-lines {
+  display: flex; flex-wrap: wrap; gap: 4px 10px;
+  font-size: 11px; color: #7f7466; margin: 4px 0 2px;
+}
+.fx37-loan-lines .down { color: #2e8b57; }
+
+@media (max-width: 420px) {
+  .fx37-head { font-size: 12px; }
+  .fx37-svg { height: 132px; }
+  .fx37-btns .btn-s { padding: 3px 7px; }
+  .fx37-levs .btn-s { min-width: 34px; }
+}

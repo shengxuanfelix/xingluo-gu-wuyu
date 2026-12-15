@@ -1,0 +1,19 @@
+/* FX6.5 希望峰演绎增强：说话人行与段标题带才能小字。纯静态，无禁用属性。 */
+
+.fx56-who[data-title]{padding-right:2px;}
+.fx56-who[data-title]::after{
+  content:attr(data-title);
+  font-size:10px;
+  letter-spacing:0;
+  margin-left:8px;
+  padding:1px 6px;
+  border:1px solid #6a5678;
+  border-radius:8px;
+  color:#cbb9d6;
+}
+.fx56-top span[data-title]::after{
+  content:attr(data-title);
+  font-size:9.5px;
+  color:#8f85a0;
+  margin-left:8px;
+}

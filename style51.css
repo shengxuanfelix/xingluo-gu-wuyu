@@ -1,0 +1,12 @@
+/* style51.css —— FX5.1 柜台账目与每日说明 */
+.fx51-card{margin:8px 0;padding:10px 12px;border:1px solid #6b5a44;border-radius:8px;background:#fbf5e8;color:#463a2c;font-size:11px;line-height:1.75;}
+.fx51-card .card-t{font-weight:700;font-size:12px;margin-bottom:6px;color:#5a4530;}
+.fx51-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px 8px;}
+.fx51-grid > div{display:flex;flex-direction:column;padding:3px 0;border-bottom:1px dotted #d9cbb2;}
+.fx51-grid span{color:#8a7a63;font-size:10px;}
+.fx51-grid b{color:#4a3a28;font-size:12px;}
+.fx51-line{padding:3px 0;color:#6b5a44;}
+.fx51-foot{margin-top:6px;color:#8a7a63;font-size:10px;}
+.fx51-notice{margin-top:6px;padding:4px 6px;border:1px solid #c8a46a;background:#fff4dc;color:#6b4f2a;}
+.fx51-btns{display:flex;gap:6px;margin-top:8px;}
+.fx51-btns .btn-s{font-size:10px;padding:3px 9px;}

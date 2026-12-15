@@ -1,0 +1,26 @@
+/* =========================================================
+   style30.css —— FX2.7 深渊进阶卡
+   纯静态排版：无关键帧、无淡入淡出、无强制覆盖、无 transition:all
+   ========================================================= */
+.fx30-asc{ background:linear-gradient(180deg,#2a2432,#1d1a26); border-color:#4b3f5c; color:#e8dfef; }
+.fx30-asc .card-t{ color:#d9c7ee; }
+.fx30-asc .card-d{ color:#a99fba; }
+.fx30-top{ display:flex; align-items:baseline; gap:9px; margin:3px 0 5px; }
+.fx30-num{ font-size:22px; font-weight:700; color:#f0d9a8; letter-spacing:1px; }
+.fx30-curname{ font-size:12px; color:#c9b8df; }
+.fx30-desc{ font-size:12px; line-height:1.7; color:#ddd2e8; }
+.fx30-next{ margin-top:7px; font-size:11px; line-height:1.6; color:#b9a9cf;
+  background:#332b40; border-radius:6px; padding:5px 8px; }
+.fx30-badge{ display:inline-block; font-size:10px; color:#f0d9a8;
+  border:1px solid #6a587c; border-radius:9px; padding:0 6px; margin-right:4px; }
+.fx30-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:5px; margin-top:8px; }
+.fx30-grid>div{ display:flex; flex-direction:column; background:#332b40;
+  border:1px solid #4b3f5c; border-radius:6px; padding:5px 7px; min-width:0; }
+.fx30-grid span{ font-size:10px; color:#a99fba; }
+.fx30-grid b{ font-size:13px; color:#f0d9a8; }
+.fx30-foes{ margin-top:8px; border-top:1px solid #4b3f5c; padding-top:7px; }
+.fx30-foe-list{ display:flex; flex-wrap:wrap; gap:4px; margin-top:5px; }
+.fx30-foe{ font-size:10px; border-radius:9px; padding:2px 7px; }
+.fx30-foe.elite{ background:#45304a; border:1px solid #7a527f; color:#e2c4ea; }
+.fx30-foe.boss{ background:#4a2c30; border:1px solid #8a4d52; color:#f0c9c9; }
+.fx30-hint{ margin-top:7px; font-size:10px; }

@@ -1,0 +1,92 @@
+/* =========================================================
+   style25.css —— FX2.4 登场演出 / 林场找人卡（覆盖式样式表，最后加载）
+   ---------------------------------------------------------
+   ★ 纪律：入场动画只用 transform，不用 opacity，也不写
+     animation-fill-mode:both。后台窗口 rAF 被节流时动画可能
+     根本不跑，纯 transform 的最坏结果只是「位置偏一点」，
+     不会像 opacity:0 + fill-mode:both 那样把弹层钉成全透明。
+   ========================================================= */
+
+/* ---------------- 一、登场浮层 ---------------- */
+.fx25-arrival{
+  position:absolute;inset:0;z-index:120;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(38,26,14,.46);
+  padding:14px;box-sizing:border-box;
+}
+.fx25-arrival-in{
+  width:100%;max-width:330px;
+  background:linear-gradient(180deg,#fff8ea 0%,#f6e6cd 100%);
+  border:2px solid #d9b57e;border-radius:16px;
+  box-shadow:0 14px 34px rgba(60,36,12,.36),inset 0 1px 0 #fffdf6;
+  padding:12px 14px 14px;text-align:center;
+  animation:fx25Pop .46s cubic-bezier(.2,.9,.3,1.12);
+}
+/* 不做淡入，只做「从下往上一跳」；没有 opacity、没有 fill-mode */
+@keyframes fx25Pop{
+  from{transform:translateY(22px) scale(.9);}
+  58%{transform:translateY(-4px) scale(1.02);}
+  to{transform:none;}
+}
+.fx25-tag{
+  display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;
+  color:#8a5a22;background:#f6e3bd;border:1px solid #e2c391;
+  border-radius:999px;padding:2px 10px;margin-bottom:6px;
+}
+.fx25-pts{
+  height:146px;max-height:146px;overflow:hidden;
+  display:flex;align-items:flex-end;justify-content:center;gap:0;
+  border-radius:10px;background:linear-gradient(180deg,#fdf4e2,#f0dcbd);
+  border:1px solid #e6cda5;margin-bottom:7px;
+}
+.fx25-pts:empty{display:none;}
+.fx25-pts img,.fx25-pts .dva-img,.fx25-pts .art-pt-img{
+  max-height:146px;max-width:100%;object-fit:contain;display:block;
+  pointer-events:none;
+}
+.fx25-pts > *{max-height:146px;overflow:hidden;}
+.fx25-pts > * + *{margin-left:-24px;}
+.fx25-name{
+  font-size:16px;font-weight:800;color:#5a3617;line-height:1.3;
+  margin-bottom:4px;
+}
+.fx25-line{
+  font-size:11.5px;line-height:1.7;color:#785537;
+  padding:0 6px;margin-bottom:5px;
+}
+.fx25-where{
+  font-size:10.5px;color:#a07a4a;margin-bottom:10px;
+}
+.fx25-btns{display:flex;gap:8px;justify-content:center;}
+.fx25-btns .btn-s{flex:1;max-width:150px;}
+
+/* ---------------- 二、农庄·林场找人卡 ---------------- */
+.fx25-forest-card{
+  background:linear-gradient(180deg,#fff6e6,#f7e9cf);
+  border-color:#e3c492;
+}
+.fx25-forest-row{display:flex;align-items:center;gap:9px;min-width:0;}
+.fx25-forest-pt{
+  flex:none;width:56px;height:64px;overflow:hidden;border-radius:9px;
+  background:linear-gradient(180deg,#fdf3df,#efd9b5);
+  border:1px solid #e6cda5;display:flex;align-items:flex-end;justify-content:center;
+}
+.fx25-forest-pt img,.fx25-forest-pt .dva-img,.fx25-forest-pt .art-pt-img{
+  max-height:64px;max-width:56px;object-fit:contain;pointer-events:none;
+}
+.fx25-forest-pt > *{max-height:64px;overflow:hidden;}
+.fx25-forest-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.fx25-forest-m b{font-size:12.5px;color:#5a3617;}
+.fx25-forest-m span{
+  font-size:10.5px;color:#856343;line-height:1.5;
+  overflow:hidden;text-overflow:ellipsis;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+}
+.fx25-forest-row .btn-s{flex:none;}
+
+/* ---------------- 三、窄窗兜底 ---------------- */
+@media (max-height:560px){
+  .fx25-pts{height:96px;max-height:96px;}
+  .fx25-pts img,.fx25-pts .dva-img,.fx25-pts .art-pt-img{max-height:96px;}
+  .fx25-pts > *{max-height:96px;}
+}

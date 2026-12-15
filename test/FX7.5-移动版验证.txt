@@ -1,0 +1,15 @@
+FX7.5 移动版六视口验证
+========================
+验证时间：2026-11-25
+验证方式：mobile/verify.js（Electron 隔离环境，六视口）
+结果：MOBILE_VERIFY PASS=431 FAIL=0（较 FX7.4 的 429 +2，来自 fx75Version/fx75Loaded 新断言）
+
+新增层：data75.js / world75.js / ui75.js（无 CSS 层），均已重建进 mobile/www
+- is-full 桌面全屏规则隔离正常
+- sw.js 预缓存 326 条目，无 backup 残留
+- index.html 已注入 mobile meta / mobile.css / mobile.js
+
+FX7.5 为纯性能层：UI72 归来面板渲染签名去重，移动端同样生效（平台无关）。
+bumpver 脚本根治：历史回归版本断言不再随版本升级误改。
+
+说明：APK 本机无 adb/模拟器，未真机验证。

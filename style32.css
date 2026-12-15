@@ -1,0 +1,43 @@
+/* =========================================================
+   style32.css —— FX2.9「扩充与流畅」· 静态排版
+   ---------------------------------------------------------
+   最后一张样式表，由主理人挂到 index.html 并写进 build.files。
+   纯静态排版：零强制覆盖、零关键帧、零透明度、零动效。
+   类名统一 fx32- 前缀，不引入任何全屏态选择器。
+   ========================================================= */
+
+/* 支线「撞见」卡 */
+.fx32-arc-card{ background:linear-gradient(180deg,#fffaf0,#f7efdd); border-color:#e0c79c; }
+.fx32-arc{ padding:8px 9px; border:1px solid #e8d7b8; border-radius:7px;
+  background:#fffdf7; margin-bottom:7px; }
+.fx32-arc:last-child{ margin-bottom:0; }
+.fx32-arc-t{ display:flex; align-items:baseline; gap:7px; flex-wrap:wrap;
+  font-size:13px; color:#4a3524; margin-bottom:4px; }
+.fx32-arc-t b{ font-weight:700; flex:1 1 auto; min-width:0; }
+.fx32-arc-gate{ font-size:9.5px; font-weight:700; color:#8a6a3c;
+  border:1px solid #dcc39a; border-radius:8px; padding:1px 6px; background:#f7ecd8; }
+.fx32-arc-meta{ font-size:10.5px; color:#9b8162; margin-bottom:5px; }
+.fx32-arc-line{ font-size:12.5px; line-height:1.85; color:#5a4634;
+  white-space:normal; overflow:visible; word-break:break-word; }
+.fx32-arc-when{ display:block; margin-top:5px; font-size:10.5px; color:#9b7040; }
+.fx32-arc-acts{ display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+.fx32-arc-acts .btn-s{ font-size:11px; padding:2px 8px; }
+
+/* 走完之后的回响 */
+.fx32-arc-echo{ padding:8px 9px; border:1px dashed #d8c7a8; border-radius:7px;
+  background:#fbf6ea; margin-bottom:7px; }
+.fx32-arc-echo:last-child{ margin-bottom:0; }
+.fx32-arc-echo b{ display:block; font-size:12.5px; color:#6a503a; margin-bottom:4px; }
+
+/* 自言自语：空 opts 的碎语不给按钮，只留一行字 */
+.fx32-no-opts{ margin-top:6px; padding:4px 7px; border-left:2px solid #e0cba6;
+  border-radius:0 4px 4px 0; background:#faf5e9;
+  font-size:10.5px; line-height:1.7; color:#9b8162;
+  white-space:normal; overflow:visible; }
+
+/* 弹层里的支线台词按钮 */
+.fx32-arc-card .fx32-arc-acts .btn-s.gold{ background:#f3e0bb; border-color:#d9b87e; color:#5a3f1e; }
+
+/* 说明文案覆盖后的长句容行 */
+.fx32-arc-card .card-t{ white-space:normal; overflow:visible; }
+.fx32-arc-card .card-d{ white-space:normal; overflow:visible; word-break:break-word; }

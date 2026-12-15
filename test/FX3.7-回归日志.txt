@@ -1,0 +1,69 @@
+星洛谷狂想曲 FX3.7 · 回归日志
+版本 3.7.0 / FX3.7    运行环境 Electron（contextIsolation:false, 独立 partition）
+运行脚本 test/_runall.sh（逐套串行，33 套）
+
+=================== 逐套结果 ===================
+regression      TOTAL=67    PASS=67    FAIL=0
+regression6     TOTAL=—     PASS=49    FAIL=0   （只报 PASS/FAIL，汇总 TOTAL 少算 49）
+regression7     TOTAL=83    PASS=83    FAIL=0
+regression8     TOTAL=94    PASS=94    FAIL=0
+regression9     TOTAL=67    PASS=67    FAIL=0
+regression10    TOTAL=46    PASS=46    FAIL=0
+regression11    TOTAL=44    PASS=44    FAIL=0
+regression12    TOTAL=66    PASS=66    FAIL=0
+regression13    TOTAL=130   PASS=130   FAIL=0
+regression15    TOTAL=157   PASS=157   FAIL=0
+regression16    TOTAL=83    PASS=83    FAIL=0
+regression17    TOTAL=57    PASS=57    FAIL=0
+regression18    TOTAL=104   PASS=104   FAIL=0
+regression19    TOTAL=103   PASS=103   FAIL=0
+regression20    TOTAL=26    PASS=26    FAIL=0
+regression21    TOTAL=211   PASS=211   FAIL=0
+regression22    TOTAL=131   PASS=131   FAIL=0
+regression23    TOTAL=111   PASS=111   FAIL=0
+regression24    TOTAL=104   PASS=104   FAIL=0
+regression25    TOTAL=119   PASS=119   FAIL=0
+regression26    TOTAL=95    PASS=95    FAIL=0
+regression27    TOTAL=135   PASS=135   FAIL=0
+regression28    TOTAL=119   PASS=119   FAIL=0
+regression29    TOTAL=185   PASS=185   FAIL=0
+regression30    TOTAL=114   PASS=114   FAIL=0
+regression31    TOTAL=124   PASS=124   FAIL=0
+regression32    TOTAL=186   PASS=186   FAIL=0
+regression33    TOTAL=101   PASS=101   FAIL=0
+regression34    TOTAL=66    PASS=66    FAIL=0
+regression35    TOTAL=68    PASS=68    FAIL=0
+regression36    TOTAL=75    PASS=75    FAIL=0
+regression37    TOTAL=125   PASS=125   FAIL=0
+regression38    TOTAL=212   PASS=212   FAIL=0   ← 184 → 212（新增 K 组与两条说话人断言）
+
+=================== 汇总 ===================
+ALL TOTAL=3408  PASS=3457  FAIL=0
+BAD: none
+
+=================== 其他校验 ===================
+MOBILE_VERIFY PASS=205 FAIL=0
+mobile/build.py                       176 files / 13.26 MB
+test/_probe40.js                      故事列表 / 播片说话人 / 婚礼说话人 / 婚后四段约会 / 背景加载
+test/_pkgcheck38.js                   打包版 asar：PKG_TOTAL=27 PASS=27 FAIL=0
+
+=================== 本版修的问题 ===================
+1. 【bug】婚礼台词说话人错位
+   `nextBeat` 只认「七海 vs 其他」，晟轩、伊洛的话一律挂到日向创名下。
+   改为直接读剧本 `b.w`。
+
+2. 【bug】走完彩蛋弹出空的「🎁 」
+   `DATA.FX38_TEXTS` 漏写 keepsakeGot / keepsakeOne 等键，`fmt()` 取不到返回空串。
+   补齐全部缺失键；一件、两件、零件分别措辞。
+
+3. 播片纯黑 + 抠图毛边
+   新增 assets/bg/nightcafe.jpg（吊灯光锥 / 三块屏幕 / 椅背 / 桌面），播片改用它，
+   婚礼本用暖色压色；抠图流程重写（边界 alpha 估计 + 去污 + 丢弃低 alpha + 裁到膝上 + 底部淡出）。
+
+4. 好感「点一下就涨」
+   聊天改为 0 好感；好感来源改为送礼 / 扫雷 / 看故事 / 约会。
+
+=================== 基线数字（未改动） ===================
+DATA.SCENES 25 / DATA.NPCS 20 / PERSONA 28 / 立绘 16 / DATA.MAPS 9
+ITEM_LIST 407 / ITEMS 383 / collectTotal 318 / 卡 60 / 遗物 29 / 事件 50 / 歌姬 8
+故事 3 段 / 婚后约会 4 段，全部走 DATA.FX38_STORY / DATA.FX38_DATES

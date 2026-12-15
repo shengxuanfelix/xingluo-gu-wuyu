@@ -1,0 +1,16 @@
+FX7.0 移动版六视口验证
+====================
+时间：2026-11-24
+命令：env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE ./node_modules/.bin/electron mobile/verify.js
+结果：MOBILE_VERIFY PASS=421 FAIL=0
+
+www 重建（幂等无删除方式，规避沙盒拦截）：
+- 复制 index.html + 50 CSS + 186 JS 到 mobile/www/
+- is-full 隔离 190 处 → desk-full-off
+- index.html 注入 mobile meta / mobile.css / mobile.js
+- sw.js 重建：307 条目，backup 引用 0，缓存 SHA-256
+- FX7.0 三层 data70/world70/ui70 均已入 www
+
+说明：本版修复 F1 肥料 / F2 harvestBy / F3 死标记 / F4 存储健康检查 / F5 lastTick 归一，
+均为规则层包装，不新增 CSS，移动版视觉与 FX6.9 一致。
+APK 无 adb/模拟器，未真机验证。

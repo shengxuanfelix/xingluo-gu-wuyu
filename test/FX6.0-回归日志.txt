@@ -1,0 +1,326 @@
+=============== regression ===============
+
+===== 断言结果 =====
+PASS globals
+PASS stateV6
+PASS dayMs
+PASS cropsExtended
+PASS seedsExtended
+PASS scenes23
+PASS collectTotal
+PASS storyRenamed
+PASS romanceRenamed
+PASS storyNoAICliché
+PASS eventsIntact
+PASS eventTextClean
+PASS bondScenes
+PASS termFound
+PASS termByRealDate
+PASS weatherTable
+PASS weatherWeighted
+PASS realFestival
+PASS seasonInit
+PASS solarItemGranted
+PASS seasonBarDom
+PASS bonusesSane
+PASS lazyWorld
+PASS setHTMLDiff
+PASS setTextDiff
+PASS tickLayered
+PASS craftStart
+PASS wheatChain
+PASS craftSpeed
+PASS craftCollect
+PASS craftSkill
+PASS craftUpgrade
+PASS foodCook
+PASS foodEat
+PASS buffEffect
+PASS dinerOrders
+PASS dinerServe
+PASS dinerLevel
+PASS shopStock
+PASS shopBuy
+PASS shopLimit
+PASS shopMember
+PASS shopSellAll
+PASS casBuy
+PASS casSlots
+PASS casDice
+PASS casRoulette
+PASS casRacing
+PASS casBJStart
+PASS casBJSettle
+PASS casMemStart
+PASS casMemFlip
+PASS casPity
+PASS casRedeem
+PASS casDailyLimit
+PASS casVip
+PASS saveV6
+PASS exportImport
+PASS migrateOld
+PASS migrateKeepsProgress
+PASS uiWorkshop
+PASS uiDiner
+PASS uiMarket
+PASS uiCasino
+PASS uiCalendar
+PASS snowParticles
+PASS clearParticles
+TOTAL=67 PASS=67 FAIL=0
+FAILED=
+DBG={"counts":{"crops":37,"items":383,"scenes":25},"dinerBefore":{"dish":"food_tofu","qty":1,"have":2,"done":false,"orders":3},"dinerAfter":{"done":true,"coins":999313,"coins0":999099,"rev":6793,"rev0":6579}}
+TEST_ERRS=[]
+CONSOLE_ERRORS=[]
+SHOTS_DONE
+=============== regression6 ===============
+
+==== RESULT ====
+PASS 49 / FAIL 0
+DBG {"scenes":25,"items":383,"collect":294,"pets":16,"romance":8,"homeLv":4,"comfort":33,"orePrice":29,"stamina":124,"clock":360,"petBond":65}
+PAGE ERRORS none
+=============== regression7 ===============
+
+TOTAL=83 PASS=83 FAIL=0
+DBG {"coins":106159,"day":2}
+CONSOLE_ERRORS=0
+=============== regression8 ===============
+
+TOTAL=94 PASS=94 FAIL=0
+DBG {"happy":57,"divaPartner":null,"partner":"kui"}
+CONSOLE_ERRORS=0
+=============== regression9 ===============
+
+TOTAL=67 PASS=67 FAIL=0
+DBG {"day":23,"partner":null,"tips":1}
+CONSOLE_ERRORS=0
+=============== regression10 ===============
+
+TOTAL=46 PASS=46 FAIL=0
+DBG {"day":24,"songs":33,"thr":1}
+CONSOLE_ERRORS=0
+=============== regression11 ===============
+
+TOTAL=44 PASS=44 FAIL=0
+DBG {"beforeDay":37,"hasSave":true,"afterDay":1,"keys":["petfarm_save_v5"]}
+CONSOLE_ERRORS=0
+=============== regression12 ===============
+
+TOTAL=66 PASS=66 FAIL=0
+DBG {"gossipTotal":15,"afterFirst":1,"picked":14,"uiRing":1,"day":1}
+CONSOLE_ERRORS=0
+=============== regression13 ===============
+
+==== RESULT ====
+TOTAL=130 PASS=130 FAIL=0
+DBG {"scenes":25,"items":383,"collect":294,"cards":60,"evtCount":4}
+CONSOLE_ERRORS=0
+=============== regression15 ===============
+
+==== RESULT ====
+TOTAL=157 PASS=157 FAIL=0
+SKIPS:
+  - page:D.relationGatedWhenLocked :: 晟轩日常对话池不可访问（待 ui12.js 集成后复测）
+CONCERNS=0 SKIP=1
+MOUNTED={"js/data12.js":true,"js/world12.js":true,"js/ui12.js":true,"js/portrait15.js":true,"style15.css":true,"style15-art.css":true}
+DBG {"globals":{"DATA":true,"World":true,"UI":true,"FX15":true,"Portrait15":true},"diagApiCount":54,"diagApi":["ensure","affinityCfg","bond","addBond","bondIds","realHearts","heartStory","grantHeart","affinityText","affinityProgress","affinityNeedText","displayName","displayEmoji","platonicEgg","xiangling","xianglingCfg","xianglingChat","xianglingGift","xianglingDate","xianglingHeartEvent","caibaoUnlocked","caibaoTalk","wedding","weddingCfg","weddingReminderText","weddingTick","inviteWedding","weddingAccept","weddingDecline","attendWedding","relations","relationUnlocked","relationLines","relationList","restaurantCfg","pushStory","nextStory","storyBusy","storyShown","closeStory","fastType","scheduleRender","execRender","softLeaves","reducedMotion","sampleFPS","portrait","dishIcon","profile","diagnostics","text","saveNow","saveQuiet","fire"],"heartStoryKeys":["tianyi","miku","teto","ling","yanhe","qingxian","longya","moke","caibao","yiluo","fengge","ju","shengxuan","xiangling","juzi"],"fx15StringCount":1363,"fx15TextStringCount":1351,"fx15DataKeys":["FX15_AFFINITY","FX15_HEART_STORIES","FX15_XIANGLING","FX15_RELATIONS","FX15_WEDDING_INVITE","FX15_TEXTS","FX15_RESTAURANT"],"buyDishApi":"UI.actions.fx15BuyDish","buyDish":{"invBefore":0,"invAfter":1,"coinsBefore":100000,"coinsAfter":99955},"xianglingApis":{"talk":"FX15.xianglingChat","gift":"FX15.xianglingGift","date":"FX15.xianglingDate"},"antiStarJump":{"before":0,"after":0,"pts":8,"calls":5},"fx15Actions":["fx15BuyDish","fx15Relations","fx15Friends","fx15XianglingChat","fx15XianglingGift","fx15XianglingGiftDo","fx15XianglingDate","fx15XianglingStory","fx15CaibaoTalk","fx15StoryNext","fx15WeddingAccept","fx15WeddingDecline","fx15WeddingAttend"],"portrait15Ids":["tianyi","miku","teto","ling","yanhe","qingxian","longya","moke","xiangling","caibao","juzi","yiluo","fengge","ju","shengxuan","caibao_god"],"perfCounters":{"before":{"renderCalls":6,"renderMerged":3,"renderExecuted":4,"profile.renderHookCalls":3,"profile.renderCalls":6,"profile.renderMerged":3,"profile.renderExecuted":4},"after":{"renderCalls":11,"renderMerged":8,"renderExecuted":4,"profile.renderHookCalls":3,"profile.renderCalls":11,"profile.renderMerged":8,"profile.renderExecuted":4},"keys":["renderCalls","renderMerged","renderExecuted","profile.renderHookCalls","profile.renderCalls","profile.renderMerged","profile.renderExecuted"],"minDelta":0},"baseline":{"scenes":25,"items":383,"itemList":383,"collect":294,"crops":37,"pets":16,"gossips":15,"divas":8,"songTotal":33},"pageConsoleErrors":0}
+CONSOLE_ERRORS=0
+=============== regression16 ===============
+
+==== RESULT ====
+TOTAL=83 PASS=83 FAIL=0
+DBG {"abyssEntry":"🕳️ 谷底深渊\n🏫 希望峰\n🎮 网吧\n🏘️ 小镇\n🍜 餐厅\n💌 广场\n🎭 星海剧院\n🎣 钓场\n🏡 家园\n📈 交易所\n🍻 酒馆\n📜 委托\n🔭 观星\n🎪 夜市\n🌊 河湾\n🎊 广场\n🗺️ 全部场景\n🕳️\n谷底深渊\n第 1/12 层 · 回声阶\n最深 1 层\n🕳️ 谷底深渊\n第七处 · 山","scenes":25,"groups":7,"mem":7,"items":383,"collect":294}
+CONSOLE_ERRORS=0
+=============== regression17 ===============
+
+==== RESULT ====
+TOTAL=57 PASS=57 FAIL=0
+DBG {"faces":{"faces":2,"imgs":["caibao.png","juzi.png"],"legacyEm":0},"detail":{"juzi":"juzi.png","yiluo":"yiluo.png","fengge":"fengge.png","caibao":"caibao.png"},"battle":{"energy":3,"maxEnergy":3,"hand":5,"floor":1,"turn":1},"chips":"abyss:10,community:10,forest:10"}
+CONSOLE_ERRORS=0
+=============== regression18 ===============
+
+==== RESULT ====
+PASS 104 / FAIL 0 / TOTAL 104
+CONSOLE_ERRORS=0
+[32140:1120/163717.749:ERROR:command_buffer_proxy_impl.cc(324)] GPU state invalid after WaitForGetOffsetInRange.
+=============== regression19 ===============
+
+==== RESULT ====
+PASS 103 / FAIL 0 / TOTAL 103
+=============== regression20 ===============
+
+==== RESULT ====
+PASS 26 / FAIL 0 / TOTAL 26
+DBG {"states":67,"panels":42}
+=============== regression21 ===============
+
+==== RESULT ====
+TOTAL=211 PASS=211 FAIL=0
+CONCERNS=0 SKIP=0
+MOUNTED={"js/data17.js":true,"js/world17.js":true,"js/ui17.js":true,"style21.css":true,"style21-art.css":true}
+MOUNT_ORDER={"js/data16.js":17207,"js/data17.js":17244,"js/core.js":18843,"js/ui16.js":20039,"js/world17.js":20074,"js/ui17.js":20112,"js/boot.js":22702,"style20.css":507,"style21.css":552,"style21-art.css":597}
+DBG {"hSelectors":{"total":67,"compliant":67},"globals":{"DATA":true,"World":true,"UI":true,"FX21":true,"FX15":true},"textDomHits":["游标进金色区域时点收竿或按空格→水面那道亮线走到中间，手腕一抬就正好。"],"baseline":{"scenes":25,"items":383,"itemList":383,"collect":294,"crops":37,"pets":16,"divas":8,"songTotal":33,"gossips":15},"pageConsoleErrors":0}
+CONSOLE_ERRORS=0
+=============== regression22 ===============
+
+---- FX2.1 regression ----
+TOTAL=131 PASS=131 FAIL=0
+CONSOLE_ERRORS=0 PAGE_ERRORS=0
+WALKS {"base":{"ok":true,"floor":12,"steps":35,"kinds":{"shop":1,"battle":10,"guard":11,"event":6,"rest":4,"treasure":1,"unknown":2},"deep":12,"deck":26,"relics":3},"steady":{"ok":true,"floor":12,"steps":48,"kinds":{"rest":8,"treasure":5,"shop":2,"guard":12,"unknown":7,"battle":8,"event":6},"deep":12,"deck":27,"relics":2},"deep":{"ok":true,"floor":12,"steps":24,"kinds":{"battle":6,"guard":12,"event":2,"unknown":1,"rest":2,"treasure":1},"deep":12,"deck":22,"relics":1},"listen":{"ok":true,"floor":12,"steps":36,"kinds":{"event":10,"guard":12,"battle":8,"treasure":1,"rest":3,"shop":1,"unknown":1},"deep":12,"deck":27,"relics":6}}
+=============== regression23 ===============
+
+---- FX2.2 regression (门口那张纸条) ----
+CONSOLE_ERRORS=0 PAGE_ERRORS=0
+COUNTS {"scenes":25,"maps":9,"items":383,"itemKeys":383,"collect":294,"relics":29,"events":50,"divas":8}
+ROUNDS0 [{"ok":true,"id":"tianyi:tianyi_o1","min":0,"title":"算早了","hearts":0},{"ok":true,"id":"tianyi:tianyi_o2","min":0,"title":"问着走过来的","hearts":0},{"ok":true,"id":"tianyi:tianyi_o2","min":0,"title":"问着走过来的","hearts":0}]
+PROFILE {"notes":0,"promises":0,"outings":0,"missed":0,"replies":0,"dropped":0}
+TOTAL=111 PASS=111 FAIL=0
+=============== regression24 ===============
+
+CONSOLE_ERRORS=0
+PAGE_ERRORS=0
+DBG {"data":{"scene":6,"kinds":3,"opts":36,"chain":4,"cold":5},"profile":{"branches":1,"chains":0,"expired":0}}
+TOTAL=104 PASS=104 FAIL=0
+=============== regression25 ===============
+
+CONSOLE_ERRORS=0
+PAGE_ERRORS=0
+DBG {"profile":{"maskSkipped":2335,"arrivals":0}}
+TOTAL=119 PASS=119 FAIL=0
+=============== regression26 ===============
+
+CONSOLE_ERRORS=0
+PAGE_ERRORS=0
+DBG {"opens":0,"replays":0,"jumps":"{}"}
+TOTAL=95 PASS=95 FAIL=0
+=============== regression27 ===============
+
+CONSOLE_ERRORS=0
+PAGE_ERRORS=0
+DBG {"day":4,"missed":1,"promise":{"id":"lewis","kind":"npc","day":4,"tplId":"t","place":""},"arrivals":2,"gate1":{"ok":true,"moved":0,"replied":0,"dropped":0,"missed":0}}
+TOTAL=135 PASS=135 FAIL=0
+=============== regression28 ===============
+
+CONSOLE_ERRORS=0
+PAGE_ERRORS=0
+DBG {"murmurs":18,"smalls":16,"scene":"town","chip":"FX6.0","talks":4}
+TOTAL=119 PASS=119 FAIL=0
+=============== regression29 ===============
+
+CONSOLE_ERRORS=0
+PAGE_ERRORS=0
+DBG {"stocks":8,"quotes":8,"map":38,"chip":"FX6.0"}
+TOTAL=185 PASS=185 FAIL=0
+=============== regression30 ===============
+
+CONSOLE_ERRORS=0
+PAGE_ERRORS=0
+CURVE 82.7 / 46.2 / 19.6  samples=42000
+DBG {"levels":20,"elites":6,"bosses":3,"nodeCurve":"see Node side"}
+TOTAL=114 PASS=114 FAIL=0
+=============== regression31 ===============
+
+CONSOLE_ERRORS=0
+PAGE_ERRORS=0
+DBG {"asc":0,"events":12,"arc":6}
+TOTAL=124 PASS=124 FAIL=0
+=============== regression32 ===============
+
+PERF {"mounted":true,"base_town":4.3,"base_community":7.2,"base_theatre":6.8,"base_abyss":3.3,"opt_town":3.2,"opt_community":4.9,"opt_theatre":4.5,"opt_abyss":2.5,"scanNoCacheMs":3.5,"scanCachedMs":1.5,"scanRunsCached":1,"scanSkippedCached":39}
+CONSOLE_ERRORS=0
+PAGE_ERRORS=0
+DBG {"newHits":35}
+TOTAL=186 PASS=186 FAIL=0
+=============== regression33 ===============
+
+TOTAL=101 PASS=101 FAIL=0
+CONSOLE_ERRORS=0
+DBG {"ev":{"sc3":0.848,"sc10":0.87,"sc30":0.828},"evSlots":-0.04799999999999993,"evRace":-0.09999999999999998,"evDice":-0.027777777777777735,"evRoulette":-0.027027027027026973,"evMem":-0.09291666666666144,"memBuckets":{"b1":0.018333333333333333,"b2":0.39166666666666666,"b3":0.59,"b4":0}}
+=============== regression34 ===============
+
+TOTAL=66 PASS=66 FAIL=0
+CONSOLE_ERRORS=0
+DBG {}
+=============== regression35 ===============
+
+TOTAL=68 PASS=68 FAIL=0
+CONSOLE_ERRORS=0
+DBG {}
+=============== regression36 ===============
+
+TOTAL=75 PASS=75 FAIL=0
+CONSOLE_ERRORS=0
+DBG {"diag":{"version":"3.4.0","hasSave":true,"regions":["mistport","saltflat"],"inMaps":["mistport","saltflat"],"mapTotal":9,"visits":{},"miles":[],"bestFloor":0}}
+=============== regression37 ===============
+
+TOTAL=125 PASS=125 FAIL=0
+CONSOLE_ERRORS=0
+DBG {"bars0":0,"seriesMs":23}
+=============== regression38 ===============
+
+TOTAL=235 PASS=235 FAIL=0
+CONSOLE_ERRORS=0
+DBG {"counterLen":127}
+=============== regression39 ===============
+
+TOTAL=99 PASS=99 FAIL=0
+CONSOLE_ERRORS=0
+DBG {"duelToday":3,"beats":782,"dom":{"ev":1,"life":1,"duel":1,"anniv":1,"buttons":10,"married":true,"evText":"✨ 今天有件事🎯"},"played":{"shown":true,"cls":"fx38-cine fx39-cine","txt":"fx38-cine-txt narr"},"closed":{"open":false,"toast":"♥ +6","aff":96}}
+=============== regression40 ===============
+
+PASS 98 / FAIL 0 / TOTAL 98
+CONSOLE_ERRORS=0
+DBG={"best":{"sym":"DEEP","i":0,"j":54,"g":0.201409737632163},"netTrade":-32.80000000000018,"sameDay":20,"exchangeActs":1}
+=============== regression41 ===============
+
+PASS 123 / FAIL 0 / TOTAL 123
+CONSOLE_ERRORS=0
+DBG={"dayRolls":["robin,clint,lewis","mina,robin,zhou"],"beats":[3,3,"他今天没多说，坐着把杯子喝完。"],"optCount":10,"guestCards":3,"acts":["fx41Serve","fx41Pick","fx41Clear","fx41Notebook"],"chipIdx":1,"barChips":9}
+=============== regression45 ===============
+
+DBG45 {"C.levelUp":4,"C.starPerLevel":[3,4],"C.lv11Reached":11,"C.lv11Coins":120,"C.toastFixed":["🎉 Lv.11 · 星尘 +1 · 120🪙"],"C.maxLevelStar":[2,2],"C.starCapped":[2,2],"D.fiveSteps":[5,5],"D.cost15":15,"D.starSpent":5,"D.respecOk":{"ok":true,"back":15,"cost":200},"D.respecCoins":[4920,5120,200],"D.respecReturnsStar":15,"D.respecPriceUp":[200,320],"E.firstRunUntouched":[0,1000],"E.decayGuardRed":650,"E.decayKeptTail":[350,650],"E.decayGuardGreen":0,"E.signpost3":["heal","star","coins"],"E.signChooseOk":{"ok":true,"id":"relic","line":"挑一件带走，剩下的还回箱子里。","relic":true},"E.relicChosen":{"ok":true,"id":"fx21_relic_frame","name":"空相框","full":false,"line":""},"F.boards3":3,"F.deliverNeedReject":{"ok":false,"why":"need","name":"清明·纪念","n":1},"F.deliverOk":{"ok":true,"coins":102,"star":1,"free":false,"line":"他把秤往边上一推：「不用称了，我信你。」","name":"清明·纪念"},"F.deliverCoinsExact":102,"F.deliverTookItems":0,"F.starDailyCap":1,"G.betOk":{"ok":true,"stake":150,"dir":"east"},"G.betCosts":4850,"G.resolveOnNewDay":{"day":1,"stake":150,"dir":"east","win":"east","hit":true,"back":270,"line":"果然是这边。他把铜钱推过来，没多话。"},"G_brightRate":0.5,"G.brightHalf":0.5,"G_returnRate":0.9,"G.negativeExpectation":0.9,"G.ledgerConsistent":[27000,27000],"H.chipCountOldGuard":10}
+TOTAL=121 PASS=121 FAIL=0 CONSOLE_ERRORS=0
+=============== regression46 ===============
+
+TOTAL=118 PASS=118 FAIL=0 CONSOLE_ERRORS=0
+=============== regression47 ===============
+
+TOTAL=81 PASS=81 FAIL=0 CONSOLE_ERRORS=0
+=============== regression48 ===============
+
+TOTAL=67 PASS=67 FAIL=0 CONSOLE_ERRORS=0
+=============== regression49 ===============
+
+TOTAL=94 PASS=94 FAIL=0 CONSOLE_ERRORS=0
+=============== regression50 ===============
+
+TOTAL=73 PASS=73 FAIL=0 CONSOLE_ERRORS=0
+=============== regression51 ===============
+
+[32484:1120/164532.906:ERROR:network_service_instance_impl.cc(613)] Network service crashed, restarting service.
+[32484:1120/164532.990:ERROR:gpu_process_host.cc(982)] GPU process exited unexpectedly: exit_code=143
+=============== regression53 ===============
+
+TOTAL=52 PASS=52 FAIL=0 CONSOLE_ERRORS=0
+=============== regression54 ===============
+
+TOTAL=30 PASS=30 FAIL=0 CONSOLE_ERRORS=0
+=============== regression55 ===============
+
+TOTAL=50 PASS=50 FAIL=0 CONSOLE_ERRORS=0
+=============== regression56 ===============
+
+TOTAL=30 PASS=30 FAIL=0 CONSOLE_ERRORS=0
+=============== regression57 ===============
+
+TOTAL=68 PASS=68 FAIL=0 CONSOLE_ERRORS=0
+=============== regression58 ===============
+
+TOTAL=34 PASS=34 FAIL=0 CONSOLE_ERRORS=0
+=============== regression59 ===============
+
+TOTAL=16 PASS=16 FAIL=0 CONSOLE_ERRORS=0
+=============== regression60 ===============
+
+TOTAL=26 PASS=26 FAIL=0 CONSOLE_ERRORS=0

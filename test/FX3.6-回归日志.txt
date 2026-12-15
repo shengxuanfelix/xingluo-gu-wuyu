@@ -1,0 +1,70 @@
+星洛谷狂想曲 FX3.6 · 回归日志
+版本 3.6.0 / FX3.6    运行环境 Electron（contextIsolation:false, 独立 partition）
+运行脚本 test/_runall.sh（逐套串行，33 套）
+
+=================== 逐套结果 ===================
+regression      TOTAL=67    PASS=67    FAIL=0
+regression6     TOTAL=—     PASS=49    FAIL=0   （只报 PASS/FAIL，汇总 TOTAL 少算 49，历史行为）
+regression7     TOTAL=83    PASS=83    FAIL=0
+regression8     TOTAL=94    PASS=94    FAIL=0
+regression9     TOTAL=67    PASS=67    FAIL=0
+regression10    TOTAL=46    PASS=46    FAIL=0
+regression11    TOTAL=44    PASS=44    FAIL=0
+regression12    TOTAL=66    PASS=66    FAIL=0
+regression13    TOTAL=130   PASS=130   FAIL=0
+regression15    TOTAL=157   PASS=157   FAIL=0
+regression16    TOTAL=83    PASS=83    FAIL=0
+regression17    TOTAL=57    PASS=57    FAIL=0
+regression18    TOTAL=104   PASS=104   FAIL=0
+regression19    TOTAL=103   PASS=103   FAIL=0
+regression20    TOTAL=26    PASS=26    FAIL=0
+regression21    TOTAL=211   PASS=211   FAIL=0
+regression22    TOTAL=131   PASS=131   FAIL=0
+regression23    TOTAL=111   PASS=111   FAIL=0
+regression24    TOTAL=104   PASS=104   FAIL=0
+regression25    TOTAL=119   PASS=119   FAIL=0
+regression26    TOTAL=95    PASS=95    FAIL=0
+regression27    TOTAL=135   PASS=135   FAIL=0
+regression28    TOTAL=119   PASS=119   FAIL=0
+regression29    TOTAL=185   PASS=185   FAIL=0
+regression30    TOTAL=114   PASS=114   FAIL=0
+regression31    TOTAL=124   PASS=124   FAIL=0
+regression32    TOTAL=186   PASS=186   FAIL=0
+regression33    TOTAL=101   PASS=101   FAIL=0
+regression34    TOTAL=66    PASS=66    FAIL=0
+regression35    TOTAL=68    PASS=68    FAIL=0
+regression36    TOTAL=75    PASS=75    FAIL=0
+regression37    TOTAL=125   PASS=125   FAIL=0
+regression38    TOTAL=184   PASS=184   FAIL=0   ← 本版从 150 涨到 184（新增 J 组）
+
+=================== 汇总 ===================
+ALL TOTAL=3380  PASS=3429  FAIL=0
+BAD: none
+
+=================== 其他校验 ===================
+MOBILE_VERIFY PASS=205 FAIL=0        六视口
+mobile/build.py                       175 files / 13.30 MB
+test/_probe39.js                     入口可见性 / 地图命中 / 镇内卡片 / 信物 / 求婚 / 婚礼 CG /
+                                     加粗台词 / 礼成状态，零控制台报错
+test/_pkgcheck38.js                   打包版 asar：PKG_TOTAL=27 PASS=27 FAIL=0
+
+=================== 本版修的问题 ===================
+1. 【交付级 bug】网吧入口不可见
+   FX3.5 把「🎮 网吧」追加在场景条末尾：条宽 336px、内容 467px，按钮落在可视区外；
+   地图的「全部场景」也没有它，玩家因此完全找不到。
+   修：① 改成紧跟当前场景插入（left 55 / right 106，在可视区内）；
+       ② 网吧进 FX29.mapEntries，搜「网吧/网咖/七海/扫雷/掌机」都能搜到；
+       ③ 镇子页面底部加「🎮 网吧」入口卡。
+   回归：C.chipVisible 用 getBoundingClientRect 量真实可见性，不是只看元素存在。
+
+2. _bumpver.js 仍不换 versionCode
+   手工 350 → 360，regression27/28/29/31 四处断言同步。
+
+3. _pkgcheck38.js 的 DATA.FX38_VERSION 断言没跟上版本
+   改 _bumpver 覆盖不到这行，手工补 3.6.0。
+
+=================== 基线数字（未改动） ===================
+DATA.SCENES 25 / DATA.NPCS 20 / PERSONA 28 / 立绘 16 / DATA.MAPS 9
+ITEM_LIST 407 / ITEMS 383 / collectTotal 318 / 卡 60 / 遗物 29 / 事件 50 / 歌姬 8
+深渊路线 4 / 契约 5 / CROPS 37
+两件信物走 DATA.FX38_KEEPSAKE，不进 DATA.ITEMS。

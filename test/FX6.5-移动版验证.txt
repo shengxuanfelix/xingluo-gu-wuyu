@@ -1,0 +1,23 @@
+FX6.5 移动版验证记录
+
+验证对象
+- 版本 6.5.0 / versionCode 650 / FX6.5
+- 移动版由 python mobile/build.py 重建，293 文件，293 条 precache，cache=xingluogu-mobile-9db2ab0be0bd，构建 24.45 MB，无报错。
+
+六视口验证
+- 命令 env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE ./node_modules/.bin/electron mobile/verify.js
+- 结果 MOBILE_VERIFY PASS=412 FAIL=0
+
+本轮新增层在移动版的表现
+- data65.js 随 js/**/* 进入 www，FX65_PATCH / FX65_INSERT 与 world65.js 包装在纯浏览器环境降级正常（无 petAPI 时 core 降级路径不受影响）。
+- world65.js 结构守卫在移动版同样生效，段数/门槛/好感/结局/选项 id 不一致即回退旧剧本。
+- ui65.js 才能标签与 style65.css 的 ::after 在固定 456×688 的 #app 缩放容器内随 --app-scale 缩放，不产生横向溢出。
+- style65.css 无 !important/@keyframes/opacity/animation/transition/transform/is-full 禁用属性。
+
+红线复核
+- 七海线禁词零命中，第三台/音量键呼应词保留。
+- 锚点字面（你写什么都行/开场白/当日锁提示）在移动版经回归 65 验证仍在。
+- 金币产出恒 0，好感只从剧情结算一次。
+
+说明
+- 本机无 adb 与模拟器，APK 未做真机验证。六视口为 Electron 内固定视口缩放模拟，覆盖移动布局但不等同真机。

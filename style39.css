@@ -1,0 +1,55 @@
+/* =========================================================
+   style39.css —— FX3.9 网吧追加卡：互动事件 / 婚后日常 / 纪念日 / 读招
+   纪律：不加 !important、@keyframes、animation、transition、transform、
+        opacity、is-full；类名统一 fx39- 前缀。
+   ========================================================= */
+
+.fx39-ev, .fx39-life, .fx39-anniv, .fx39-duel { margin-top: 8px; }
+
+.fx39-row {
+  display: flex; align-items: baseline; gap: 8px;
+  margin: 3px 0 6px; flex-wrap: wrap;
+}
+.fx39-row b { font-size: 13px; color: #6b3f52; font-weight: 700; }
+.fx39-sub { font-size: 10px; color: #a08b7e; }
+
+.fx39-btns { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 3px; }
+.fx39-btns .btn-s { font-size: 11px; padding: 4px 9px; }
+
+.fx39-done {
+  font-size: 10.5px; color: #8d9a86; background: #eef2e9;
+  border: 1px solid #d6dfcd; border-radius: 7px; padding: 3px 8px;
+}
+
+/* 读招 */
+.fx39-duel-score {
+  font-size: 12px; font-weight: 700; color: #6b3f52;
+  letter-spacing: 1px; margin: 2px 0 6px;
+}
+.fx39-duel-moves { display: flex; gap: 6px; margin: 2px 0 4px; }
+.fx39-move {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  border: 1.5px solid #d8b98c; background: #fdf6e6; color: #6b4a1a;
+  border-radius: 9px; padding: 7px 2px 6px; cursor: pointer;
+}
+.fx39-move:active { border-color: #a8792f; background: #f6e7c6; }
+.fx39-move-e { font-size: 16px; line-height: 1.1; }
+.fx39-move-n { font-size: 10px; font-weight: 700; letter-spacing: .5px; }
+
+/* 播片：只补一点和外层不一样的收边，其余沿用 fx38-cine */
+.fx39-cine .fx38-cine-txt.narr { font-style: normal; }
+
+/* 首屏入口条：柜台卡下面一排小按钮 */
+.fx39-bar {
+  display: flex; flex-wrap: wrap; gap: 5px;
+  margin: 0 0 8px; padding: 7px 9px;
+  background: rgba(255, 246, 228, .92);
+  border: 1px dashed #d8b98c; border-radius: 10px;
+}
+.fx39-chip {
+  border: 1.5px solid #c8ac80; background: #fdf6e6; color: #6b4a1a;
+  font-size: 10.5px; font-weight: 700; border-radius: 8px;
+  padding: 3px 8px; cursor: pointer; white-space: nowrap;
+}
+.fx39-chip:active { background: #f2e2c2; }
+.fx39-chip.is-off { color: #a99c8c; border-color: #ddd2c4; background: #f7f2e9; }

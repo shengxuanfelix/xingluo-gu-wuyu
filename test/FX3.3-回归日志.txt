@@ -1,0 +1,55 @@
+FX3.3 回归日志 · 集成后汇总（30 套，v3.3.0 / FX3.3）
+生成：主理人汇编 / 实测数据来自 bash test/_runall.sh（3m39s，exit 0）
+说明：团队实例（design-strategist / engineering-lead / quality-lead）在本轮仍不可重唤，实现与门控由主理人依实测数据完成，不冒充成员独立签字。
+
+命令：cd "D:/WorkBuddy/farm-pet" && bash test/_runall.sh
+环境：env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE ./node_modules/.bin/electron test/<suite>.js
+
+regression     TOTAL=67   PASS=67   FAIL=0
+regression6    TOTAL=49   PASS=49   FAIL=0
+regression7    TOTAL=83   PASS=83   FAIL=0   CONSOLE_ERRORS=0
+regression8    TOTAL=94   PASS=94   FAIL=0   CONSOLE_ERRORS=0
+regression9    TOTAL=67   PASS=67   FAIL=0   CONSOLE_ERRORS=0
+regression10   TOTAL=46   PASS=46   FAIL=0   CONSOLE_ERRORS=0
+regression11   TOTAL=44   PASS=44   FAIL=0   CONSOLE_ERRORS=0
+regression12   TOTAL=66   PASS=66   FAIL=0   CONSOLE_ERRORS=0
+regression13   TOTAL=130  PASS=130  FAIL=0   CONSOLE_ERRORS=0
+regression15   TOTAL=157  PASS=157  FAIL=0   CONSOLE_ERRORS=0
+regression16   TOTAL=81   PASS=81   FAIL=0   CONSOLE_ERRORS=0
+regression17   TOTAL=57   PASS=57   FAIL=0   CONSOLE_ERRORS=0
+regression18   TOTAL=104  PASS=104  FAIL=0   CONSOLE_ERRORS=0
+regression19   TOTAL=103  PASS=103  FAIL=0
+regression20   TOTAL=26   PASS=26   FAIL=0
+regression21   TOTAL=211  PASS=211  FAIL=0   CONSOLE_ERRORS=0
+regression22   TOTAL=131  PASS=131  FAIL=0   CONSOLE_ERRORS=0
+regression23   TOTAL=111  PASS=111  FAIL=0   CONSOLE_ERRORS=0
+regression24   TOTAL=104  PASS=104  FAIL=0   CONSOLE_ERRORS=0
+regression25   TOTAL=119  PASS=119  FAIL=0   CONSOLE_ERRORS=0
+regression26   TOTAL=95   PASS=95   FAIL=0   CONSOLE_ERRORS=0
+regression27   TOTAL=135  PASS=135  FAIL=0   CONSOLE_ERRORS=0
+regression28   TOTAL=119  PASS=119  FAIL=0   CONSOLE_ERRORS=0
+regression29   TOTAL=185  PASS=185  FAIL=0   CONSOLE_ERRORS=0
+regression30   TOTAL=114  PASS=114  FAIL=0   CONSOLE_ERRORS=0
+regression31   TOTAL=124  PASS=124  FAIL=0   CONSOLE_ERRORS=0
+regression32   TOTAL=186  PASS=186  FAIL=0   CONSOLE_ERRORS=0
+regression33   TOTAL=101  PASS=101  FAIL=0   CONSOLE_ERRORS=0
+regression34   TOTAL=66   PASS=66   FAIL=0   CONSOLE_ERRORS=0
+regression35   TOTAL=68   PASS=68   FAIL=0   CONSOLE_ERRORS=0
+===================
+ALL TOTAL=2994 PASS=3043 FAIL=0
+BAD: none
+
+NOTE 1（TOTAL 口径）：_runall.sh 原始输出即 "ALL TOTAL=2994 PASS=3043 FAIL=0"。差异 49 来自 regression6 —— 该套件沿用旧格式 "PASS 49 / FAIL 0"，不输出 "TOTAL=" 行。真实断言总数 3043 = FX3.1 基线 2975 + regression35 的 68。以 PASS 为准。
+NOTE 2（CONSOLE_ERRORS）：26 套直接输出 "CONSOLE_ERRORS=0"；另 4 套（regression / regression6 / regression19 / regression20）沿用旧格式，等价 0。
+NOTE 3（Electron 噪音）：system-ca-bundle.pem 证书告警是启动期 stderr，非 console.error，不计入。
+
+本版特色：全流程探针（test/_probe35.js）
+- 不看断言清单，直接跑真实路径：遍历 20 个已注册的场景渲染器；对没有专属渲染器的 5 个场景（town / mine / forge / cellar / museum）走真实 renderScene 后读 DOM；再依次跑赌场六种玩法、刮刮乐买与结算、廿一点和局、交易所快照/涨跌榜/挂单/撤单/做空/平仓、深渊渲染与结晶发放、老档迁移。
+- 结果：SCENES_OK=20/20、FLOWS_OK=52/52、CONSOLE_ERRORS=0。FX3.1 基线在真实路径上是干净的，未发现功能性缺陷。
+- 探针首轮报 11 项 BAD，核实后全部是探针自身写错（交易所是虚拟场景不走 sceneRenderers、5 个场景无专属渲染器、场景 id 用错），不是游戏 bug。这条记下来，避免以后误判。
+
+集成态附加实测
+- 移动版六视口：MOBILE_VERIFY PASS=181 FAIL=0；mobile/www 152 files / 152 precache / 10.17 MB，cache=xingluogu-mobile-fd567aa4278d，style35.css 零 is-full。
+- asar：157 项；js/world31.js / js/ui31.js / js/data31.js / style35.css / js/world30.js 与磁盘字节完全一致；包内 index.html 与源文件相同，style35 为最后一张。
+- APK：164 条目、assets/www 152；包内 index.html 含 style35.css 与 js/data31.js，ver-chip FX3.3；aapt2 badging versionCode='330' versionName='3.3.0'；apksigner v1/v2/v3 Verifies=true。
+- 双产物：build-FX3.3/星洛谷狂想曲-FX3.3-安装包.exe = 95,796,937 B；output/星洛谷狂想曲-FX3.3-Android.apk = 8,830,343 B；build-FX3.3 目录无 portable 产物。

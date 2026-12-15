@@ -1,0 +1,11 @@
+FX6.8 移动版六视口验证
+========================
+执行时间：2026-11-23
+命令：env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE ./node_modules/.bin/electron mobile/verify.js
+结果：MOBILE_VERIFY PASS=418 FAIL=0
+
+说明：
+- 本版追加 9 个伏笔回收拍（644→653），新增 ui68/style68 情绪氛围层。
+- www 重建 50 CSS / 186 JS / sw 303 文件，无备份垃圾；is-full 隔离 190 处。
+- style68 用 data-mood/data-kind 属性做纯静态字幕修饰，无禁用属性、无 is-full，移动版继承正常。
+- APK 本机无 adb/模拟器，未真机验证。

@@ -1,0 +1,22 @@
+FX6.2 移动版验证
+
+命令：env -u NODE_OPTIONS -u ELECTRON_RUN_AS_NODE electron mobile/verify.js
+结果：MOBILE_VERIFY PASS=406 FAIL=0
+
+版本：6.2.0 / FX6.2 / versionCode 620
+新增层：data62.js / style62.css（纯样式层，无 world/ui 逻辑）
+verChip：FX6.2，由 DATA.FX62_VERSION 前缀驱动。
+新增断言：fx62Version（6.2.0）。
+
+关键布局在固定 #app 456×688 下的表现：
+- #sceneBar 用 flex:1 1 100% + order:-1 独占首行铺满，常驻 chip 落到第二行。
+- 角色卡 .fx58-card 由固定 188px 改为 min-height:214px + height:auto，
+  按钮不再被 overflow:hidden 裁切；按钮完整在卡内。
+- 三档窗口实测（_btn_probe，探针已清理）：
+  sceneBar 宽 367 / 423 / 423px；常驻 chip 同一行；heroBtnInCard=true。
+
+构建：python mobile/build.py
+WWW rebuilt: 284 files, 284 precache entries, cache=xingluogu-mobile-c5a367739d99
+构建期桌面 is-full 规则已隔离 190 处。
+
+说明：本机无 adb / 模拟器，APK 未做真机验证。
